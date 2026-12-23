@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLSPL KPI / KRA Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<style>
+  :root{--bg:#f3f5f9;--card:#fff;--ink:#1c2433;--mute:#6b7689;--line:#e3e8f0;--brand:#1f4e78;--brand2:#2f7fc1;
+        --g:#1a9a5b;--a:#e0a100;--r:#d64545;--n:#9aa4b5;--gbg:#e4f5ec;--abg:#fdf3d6;--rbg:#fbe4e4;--nbg:#eef0f4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif}
+  header{background:linear-gradient(120deg,#16385a,#1f4e78 55%,#2f7fc1);color:#fff;padding:18px 28px;display:flex;
+         align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  header h1{margin:0;font-size:20px;letter-spacing:.2px}
+  header .sub{opacity:.8;font-size:12px;margin-top:2px}
+  .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{border:0;border-radius:9px;padding:9px 15px;font:600 13px inherit;cursor:pointer;background:#fff;color:var(--brand);
+       text-decoration:none;display:inline-block}
+  .btn.ghost{background:rgba(255,255,255,.15);color:#fff}
+  .btn[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+  main{max-width:1320px;margin:0 auto;padding:20px 24px 50px}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--card);padding:12px 14px;border-radius:14px;
+           box-shadow:0 1px 3px rgba(20,40,80,.07);position:sticky;top:8px;z-index:20}
+  .ms{position:relative}
+  .ms>button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;font:500 13px inherit;cursor:pointer;
+             min-width:130px;text-align:left;color:var(--ink)}
+  .ms>button b{color:var(--brand)}
+  .pop{position:absolute;top:110%;left:0;background:#fff;border:1px solid var(--line);border-radius:11px;min-width:230px;max-height:320px;
+       overflow:auto;box-shadow:0 10px 30px rgba(20,40,80,.15);padding:6px;display:none;z-index:30}
+  .pop.open{display:block}
+  .pop label{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:7px;cursor:pointer}
+  .pop label:hover{background:#f3f6fb}
+  .pop .tools{display:flex;gap:8px;padding:4px 8px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  .pop .tools a{font-size:12px;color:var(--brand2);cursor:pointer}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 2px 4px}
+  .chip{font-size:12px;padding:3px 10px;border-radius:99px;background:#e8eef7;color:var(--brand)}
+  .chip.mtd{background:var(--abg);color:#8a6500}
+  h2{font-size:15px;margin:24px 2px 10px;color:var(--brand);text-transform:uppercase;letter-spacing:.8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .card{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,40,80,.07);cursor:pointer;
+        border-top:4px solid var(--n);transition:transform .12s,box-shadow .12s;position:relative}
+  .card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(20,40,80,.12)}
+  .card.sel{outline:2px solid var(--brand2)}
+  .card.g{border-top-color:var(--g)}.card.a{border-top-color:var(--a)}.card.r{border-top-color:var(--r)}
+  .card .lab{font-weight:600;font-size:13px}
+  .card .sm{color:var(--mute);font-size:11.5px}
+  .card .big{font-size:28px;font-weight:700;margin:4px 0 2px}
+  .pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:11.5px;font-weight:600}
+  .pill.g{background:var(--gbg);color:var(--g)}.pill.a{background:var(--abg);color:#8a6500}
+  .pill.r{background:var(--rbg);color:var(--r)}.pill.n{background:var(--nbg);color:var(--mute)}
+  .brandrow{display:flex;justify-content:space-between;align-items:center;margin-top:5px;gap:8px}
+  .brandrow .v{font-weight:700}
+  .spark{margin-top:6px;height:26px;width:100%}
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  @media(max-width:900px){.panels{grid-template-columns:1fr}}
+  .panel{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,40,80,.07)}
+  .panel h3{margin:0 0 8px;font-size:14px}
+  .chartbox{position:relative;height:340px}
+  .def{background:var(--card);border-radius:14px;padding:12px 16px;margin-top:14px;font-size:13px;box-shadow:0 1px 3px rgba(20,40,80,.07)}
+  .tablewrap{background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgba(20,40,80,.07);overflow:auto;max-height:520px}
+  table{border-collapse:collapse;width:100%;font-size:12.5px}
+  th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th{position:sticky;top:0;background:#f7f9fc;color:var(--mute);font-weight:600;text-align:right}
+  th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff}
+  th:first-child{background:#f7f9fc;z-index:2}
+  td.g{background:var(--gbg);color:#116b3f}td.a{background:var(--abg);color:#7a5a00}td.r{background:var(--rbg);color:#a32a2a}
+  td.n{color:var(--mute)}
+  .note{color:var(--mute);font-size:12px;margin-top:18px}
+  .tabs{background:#16385a;padding:0 28px;display:flex;gap:4px}
+  .tabs button{border:0;background:transparent;color:#cfe0f2;font:600 13px inherit;padding:11px 18px;cursor:pointer;border-bottom:3px solid transparent}
+  .tabs button.on{color:#fff;border-bottom-color:#7fbdf0}
+  .rd{background:var(--card);border-radius:14px;padding:16px 20px;margin-top:14px;box-shadow:0 1px 3px rgba(20,40,80,.07)}
+  .rd h3{margin:0 0 6px;font-size:15px;color:var(--brand)}
+  .rd p,.rd li{font-size:13px;margin:4px 0}
+  .rd dl{margin:8px 0 0;display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:13px}
+  .rd dt{color:var(--mute);font-weight:600}.rd dd{margin:0}
+  .rd .tag{font-size:11px;padding:1px 8px;border-radius:99px;background:#e8eef7;color:var(--brand);margin-left:6px;vertical-align:middle}
+  #err{display:none;background:#fde8e8;color:#8a1f1f;border-radius:12px;padding:14px 18px;margin:16px 0}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>CLSPL KPI / KRA Dashboard</h1>
+    <div class="sub">ILH &amp; LOCAL &middot; Phase 1: Cribb data &middot; <span id="refreshed">loading&hellip;</span></div>
+  </div>
+  <div class="actions">
+    <a id="tenantBtn" class="btn ghost" target="_blank" rel="noopener">Tenant-level data (Google Sheet)</a>
+    <button id="xlsBtn" class="btn">Download Excel</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs"><button class="on" data-v="viewDash">Dashboard</button><button data-v="viewReadme">Read me</button></nav>
+<main>
+  <div id="err"></div>
+  <div id="viewDash">
+  <div class="filters" id="filters"></div>
+  <div class="chips" id="chips"></div>
+  <h2>KPIs</h2><div class="grid" id="kpis"></div>
+  <h2>KRAs</h2><div class="grid" id="kras"></div>
+  <h2>Information</h2><div class="grid" id="infos"></div>
+  <h2 id="trendTitle">Trend and property comparison</h2>
+  <div class="panels">
+    <div class="panel"><h3 id="t1"></h3><div class="chartbox"><canvas id="trend"></canvas></div></div>
+    <div class="panel"><h3 id="t2"></h3><div class="chartbox"><canvas id="bars"></canvas></div></div>
+  </div>
+  <div class="def" id="def"></div>
+  <h2>Property-wise view</h2>
+  <div class="tablewrap"><table id="ptable"></table></div>
+  <p class="note">Several months or properties combine as the sum of numerators over the sum of denominators, never an average of percentages.
+     Colours: green meets Expected, amber meets Qualifier, red is below, grey has no target or no data. Where ILH and LOCAL define a
+     metric differently, the two brands are shown separately and no combined figure is given. This page holds aggregated, property-level
+     numbers only.</p>
+  </div>
+  <div id="viewReadme" hidden></div>
+</main>
+
+<script>
+// ======================= CONFIG (edit these two blocks only) =======================
+const CONFIG = {
+  // Where the numbers come from. Demo / local: data.json next to this page.
+  // Live: paste the "Publish to web" CSV links of the three tabs of the AGGREGATED Google Sheet.
+  dataJson: "data.json",
+  sheets: { rows: "", tags: "", meta: "" },
+  metricsJson: "metrics.json",
+  // Link of the restricted tenant-level Google Sheet (people still need to be approved by Sourabh).
+  tenantSheetUrl: ""
+};
+// ====================================================================================
+const RAGCOL = {g:"#1a9a5b",a:"#e0a100",r:"#d64545",n:"#9aa4b5"};
+const state = { sel:{month:new Set(),brand:new Set(),region:new Set(),segment:new Set(),property:new Set()}, metric:null };
+let D = null, MET = [], charts = {};
+
+// ---------- loading ----------
+function parseCSV(text){            // small CSV reader: handles quoted cells and commas inside quotes
+  const rows=[]; let row=[],cell="",q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){ if(c=='"'){ if(text[i+1]=='"'){cell+='"';i++;} else q=false; } else cell+=c; }
+    else if(c=='"') q=true; else if(c==',') {row.push(cell);cell="";}
+    else if(c=="\n"||c=="\r"){ if(c=="\r"&&text[i+1]=="\n")i++; row.push(cell);cell="";if(row.length>1||row[0]!=="")rows.push(row);row=[]; }
+    else cell+=c; }
+  if(cell!==""||row.length){row.push(cell);rows.push(row);}
+  const h=rows.shift().map(x=>x.trim()); return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]??"").trim()])));
+}
+async function getText(u){const r=await fetch(u);if(!r.ok)throw new Error(u+" -> "+r.status);return r.text();}
+async function load(){
+  MET = (await (await fetch(CONFIG.metricsJson)).json());
+  if(CONFIG.sheets.rows){
+    const [rows,tags,meta]=await Promise.all([CONFIG.sheets.rows,CONFIG.sheets.tags,CONFIG.sheets.meta].map(getText)).then(a=>a.map(parseCSV));
+    const num=x=>({...x,num:+x.num,den:+x.den});
+    const m={}; rows.forEach(r=>m[r.month]={month:r.month,status:r.status});
+    const gen=(meta.find(x=>x.key==="generated")||{}).value||"";
+    D={generated:gen,months:Object.values(m).sort((a,b)=>a.month.localeCompare(b.month)),tags,rows:rows.map(num)};
+  } else D = await (await fetch(CONFIG.dataJson)).json();
+}
+
+// ---------- maths ----------
+const mDef = k => MET.find(m=>m.key===k);
+const isOn = t => (t.Include||"Yes").toLowerCase()!=="no";
+const pick = (set,all)=> set.size? [...set] : all;
+const allMonths = () => D.months.map(m=>m.month);
+function activeTags(){                                   // properties that pass brand/region/segment/property filters
+  const s=state.sel;
+  return D.tags.filter(t=>isOn(t) && (!s.brand.size||s.brand.has(t.Brand)) && (!s.region.size||s.region.has(t.Region))
+                      && (!s.segment.size||s.segment.has(t.Segment)) && (!s.property.size||s.property.has(t.Property)));
+}
+function agg(key, brand, months, props){                  // -> {num,den,value} for one metric, one brand
+  const m=mDef(key), ps=new Set(props.filter(t=>t.Brand===brand).map(t=>t.Property)), ms=new Set(months);
+  const per={};
+  for(const r of D.rows){ if(r.metric!==key||r.brand!==brand||!ms.has(r.month)||!ps.has(r.property))continue;
+    const o=per[r.property]||(per[r.property]={n:0,d:0}); o.n+=r.num; o.d+=r.den; }
+  const list=Object.values(per); if(!list.length) return {num:0,den:0,value:null,n:0};
+  if(m.type==="count"){ const v=list.reduce((a,o)=>a+(o.d?o.n/o.d:0),0); return {num:0,den:0,value:v,n:list.length}; }
+  const num=list.reduce((a,o)=>a+o.n,0), den=list.reduce((a,o)=>a+o.d,0);
+  return {num,den,value:den? num/den : null, n:list.length};
+}
+function rag(m,brand,v){
+  if(v==null) return "n"; const t=m.target[brand], q=m.qualifier[brand]; if(t==null||q==null) return "n";
+  return m.lower ? (v<=t?"g":v<=q?"a":"r") : (v>=t?"g":v>=q?"a":"r");
+}
+const fmt=(m,v)=> v==null? "No data" : m.type==="count"? v.toFixed(1) : (v*100).toFixed(1)+"%";
+const brandsShown = () => state.sel.brand.size? [...state.sel.brand] : ["ILH","LOCAL"];
+const monthsSel = () => pick(state.sel.month, allMonths()).sort();      // always in date order
+const lab = {g:"Meets Expected",a:"Meets Qualifier",r:"Below Qualifier",n:"No target"};
+
+// ---------- filters UI ----------
+function options(name){
+  if(name==="month") return allMonths().map(m=>[m,m+(D.months.find(x=>x.month===m).status==="Final"?"":" (month to date)")]);
+  const base=D.tags.filter(isOn); let src=base;
+  if(name==="property"){ const s=state.sel; src=base.filter(t=>(!s.brand.size||s.brand.has(t.Brand))&&(!s.region.size||s.region.has(t.Region))&&(!s.segment.size||s.segment.has(t.Segment))); }
+  const f={brand:"Brand",region:"Region",segment:"Segment",property:"Property"}[name];
+  return [...new Set(src.map(t=>t[f]))].sort().map(v=>[v,v]);
+}
+const FILTERS=[["month","Month"],["brand","Brand"],["region","Region"],["segment","Segment"],["property","Property"]];
+function buildFilters(){
+  const el=document.getElementById("filters"); el.innerHTML="";
+  FILTERS.forEach(([name,label])=>{
+    const w=document.createElement("div"); w.className="ms"; w.dataset.name=name;
+    const b=document.createElement("button"); const p=document.createElement("div"); p.className="pop";
+    b.onclick=e=>{e.stopPropagation(); const open=p.classList.contains("open"); closePops(); if(!open)p.classList.add("open");};
+    p.onclick=e=>e.stopPropagation();
+    w.append(b,p); el.append(w);
+  });
+  const clr=document.createElement("button"); clr.className="btn"; clr.style.background="#eef2f8"; clr.textContent="Clear filters";
+  clr.onclick=()=>{Object.values(state.sel).forEach(s=>s.clear()); render();}; el.append(clr);
+}
+function closePops(){document.querySelectorAll(".pop.open").forEach(p=>p.classList.remove("open"));}
+document.addEventListener("click",closePops);
+function refreshFilters(){
+  FILTERS.forEach(([name,label])=>{
+    const w=document.querySelector(`.ms[data-name=${name}]`), b=w.querySelector("button"), p=w.querySelector(".pop");
+    const opts=options(name), set=state.sel[name];
+    [...set].forEach(v=>{ if(!opts.some(o=>o[0]===v)) set.delete(v); });      // drop selections that no longer exist
+    b.innerHTML=`${label}: <b>${set.size? set.size+" selected":"All"}</b>`;
+    const open=p.classList.contains("open");
+    p.innerHTML=`<div class="tools"><a data-a="all">Select all</a><a data-a="none">Clear</a></div>`+
+      opts.map(([v,t])=>`<label><input type="checkbox" value="${v.replace(/"/g,"&quot;")}" ${set.has(v)?"checked":""}> ${t}</label>`).join("");
+    p.querySelectorAll("input").forEach(i=>i.onchange=()=>{ i.checked? set.add(i.value):set.delete(i.value); render(); });
+    p.querySelector("[data-a=all]").onclick=()=>{opts.forEach(o=>set.add(o[0]));render();};
+    p.querySelector("[data-a=none]").onclick=()=>{set.clear();render();};
+    if(open)p.classList.add("open");
+  });
+}
+
+// ---------- cards ----------
+function spark(key,brand,props){
+  const vals=allMonths().map(mo=>agg(key,brand,[mo],props).value); const ok=vals.filter(v=>v!=null); if(ok.length<2) return "";
+  const mn=Math.min(...ok), mx=Math.max(...ok), W=200, H=26, step=W/(vals.length-1);
+  const pts=vals.map((v,i)=>v==null?null:[i*step, H-3-((v-mn)/((mx-mn)||1))*(H-8)]).filter(Boolean);
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline fill="none" stroke="#2f7fc1" stroke-width="2" points="${pts.map(p=>p.join(",")).join(" ")}"/></svg>`;
+}
+function card(m,props){
+  const brands=brandsShown().filter(b=>m.brands.includes(b)); if(!brands.length) return "";
+  const res=brands.map(b=>({b,...agg(m.key,b,monthsSel(),props)})).filter(x=>x.n>0||brands.length===1);
+  if(!res.length) return "";
+  let body="", cls="n";
+  if(res.length===1){
+    const r=res[0], c=rag(m,r.b,r.value); cls=c;
+    const tgt=m.target[r.b]!=null? `Expected ${m.type==="pct"? (m.target[r.b]*100)+"%":m.target[r.b]} &middot; Qualifier ${(m.qualifier[r.b]*100)}%`+(m.lower?" &middot; lower is better":"") : "No target set";
+    body=`<div class="big">${fmt(m,r.value)}</div><span class="pill ${c}">${lab[c]}</span><div class="sm" style="margin-top:6px">${tgt}</div>`+spark(m.key,r.b,props);
+  } else {
+    if(m.combinable){ const num=res.reduce((a,x)=>a+x.num,0), den=res.reduce((a,x)=>a+x.den,0);
+      const v = m.type==="count"? res.reduce((a,x)=>a+(x.value||0),0) : (den? num/den:null);
+      body=`<div class="big">${fmt(m,v)}</div><div class="sm">Combined</div>`; }
+    else body=`<div class="sm" style="margin:6px 0">Defined differently for ILH and LOCAL - shown separately</div>`;
+    body+=res.map(r=>{const c=rag(m,r.b,r.value); return `<div class="brandrow"><span>${r.b}</span><span class="v">${fmt(m,r.value)}</span><span class="pill ${c}">${lab[c]}</span></div>`;}).join("");
+  }
+  return `<div class="card ${cls} ${state.metric===m.key?"sel":""}" data-k="${m.key}"><div class="lab">${m.label}</div>
+          <div class="sm">${m.kind==="INFO"?"Information":m.kind}${m.lower?" &middot; lower is better":""}</div>${body}</div>`;
+}
+function renderCards(props){
+  const put=(id,kind)=>{ const el=document.getElementById(id); el.innerHTML=MET.filter(m=>m.kind===kind).map(m=>card(m,props)).join("")||'<div class="sm">Nothing for this selection.</div>'; };
+  put("kpis","KPI"); put("kras","KRA"); put("infos","INFO");
+  document.querySelectorAll(".card").forEach(c=>c.onclick=()=>{state.metric=c.dataset.k; render();});
+}
+
+// ---------- charts ----------
+function renderCharts(props){
+  const m=mDef(state.metric)||MET[0]; state.metric=m.key;
+  const brands=brandsShown().filter(b=>m.brands.includes(b)), months=allMonths();
+  document.getElementById("t1").textContent=`${m.label} - monthly trend`;
+  document.getElementById("t2").textContent=`${m.label} - by property (${monthsSel().join(", ")})`;
+  const tgtLine=(b)=>m.target[b]!=null? m.target[b]:null;
+  const ds=brands.map((b,i)=>({label:b,data:months.map(mo=>{const v=agg(m.key,b,[mo],props).value; return v==null?null:(m.type==="pct"?v*100:v);}),
+        borderColor:i?"#e07b39":"#1f4e78",backgroundColor:i?"#e07b39":"#1f4e78",tension:.25,spanGaps:true,pointRadius:4}));
+  brands.forEach((b,i)=>{const t=tgtLine(b); if(t!=null) ds.push({label:b+" Expected",data:months.map(()=>m.type==="pct"?t*100:t),borderColor:i?"#e07b39":"#1f4e78",borderDash:[6,5],pointRadius:0,borderWidth:1.5});});
+  charts.trend&&charts.trend.destroy();
+  charts.trend=new Chart(document.getElementById("trend"),{type:"line",data:{labels:months,datasets:ds},
+     options:{maintainAspectRatio:false,animation:false,plugins:{legend:{position:"bottom"}},scales:{y:{beginAtZero:true,ticks:{callback:v=>m.type==="pct"?v+"%":v}}}}});
+  const rows=props.filter(t=>m.brands.includes(t.Brand)).map(t=>{const a=agg(m.key,t.Brand,monthsSel(),[t]);return {p:t.Property,b:t.Brand,v:a.value};}).filter(r=>r.v!=null);
+  rows.sort((a,b)=>m.lower? a.v-b.v : b.v-a.v);
+  charts.bars&&charts.bars.destroy();
+  charts.bars=new Chart(document.getElementById("bars"),{type:"bar",data:{labels:rows.map(r=>r.p),datasets:[{data:rows.map(r=>m.type==="pct"?r.v*100:r.v),
+     backgroundColor:rows.map(r=>RAGCOL[rag(m,r.b,r.v)])}]},
+     options:{indexAxis:"y",maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{callback:v=>m.type==="pct"?v+"%":v}}}}});
+  const bs=brands.map(b=>`<b>${b}:</b> ${m.definition[b]}`).join("<br>");
+  document.getElementById("def").innerHTML=`<b>${m.label}</b> - how it is calculated<br>${bs}`;
+}
+
+// ---------- property table ----------
+function renderTable(props){
+  const mets=MET.filter(m=>m.brands.some(b=>brandsShown().includes(b)));
+  let h=`<tr><th>Property</th><th>Brand</th>${mets.map(m=>`<th>${m.label}</th>`).join("")}</tr>`;
+  [...props].sort((a,b)=>a.Brand.localeCompare(b.Brand)||a.Property.localeCompare(b.Property)).forEach(t=>{
+    h+=`<tr><td>${t.Property}</td><td style="text-align:center">${t.Brand}</td>`+mets.map(m=>{
+      if(!m.brands.includes(t.Brand)) return `<td class="n">-</td>`;
+      const a=agg(m.key,t.Brand,monthsSel(),[t]); return `<td class="${rag(m,t.Brand,a.value)}">${a.value==null?"-":fmt(m,a.value)}</td>`; }).join("")+`</tr>`;
+  });
+  document.getElementById("ptable").innerHTML=h;
+}
+
+// ---------- main render ----------
+function render(){
+  refreshFilters();
+  const props=activeTags();
+  document.getElementById("chips").innerHTML=monthsSel().map(mo=>{const s=D.months.find(x=>x.month===mo).status;return `<span class="chip ${s==="Final"?"":"mtd"}">${mo} &middot; ${s}</span>`;}).join("")+
+     `<span class="chip">${props.length} properties</span>`;
+  renderCards(props); renderCharts(props); renderTable(props);
+}
+
+// ---------- Excel download (follows the current filters) ----------
+async function downloadExcel(){
+  const btn=document.getElementById("xlsBtn"); btn.textContent="Preparing..."; btn.disabled=true;
+  try{
+    const props=activeTags(), months=monthsSel(), wb=new ExcelJS.Workbook(); wb.creator="CLSPL KPI dashboard";
+    const FILL={g:"FFC6EFCE",a:"FFFFEB9C",r:"FFFFC7CE",n:"FFEDEFF3"}, HEAD={type:"pattern",pattern:"solid",fgColor:{argb:"FF1F4E78"}};
+    const head=(ws,row)=>{row.eachCell(c=>{c.fill=HEAD;c.font={bold:true,color:{argb:"FFFFFFFF"}};c.alignment={horizontal:"center",wrapText:true};});};
+    const metricRows=(list,brandOf)=>{ const out=[];
+      MET.forEach(m=>{ const bs=brandOf? [brandOf].filter(b=>m.brands.includes(b)) : brandsShown().filter(b=>m.brands.includes(b));
+        bs.forEach(b=>{const a=agg(m.key,b,months,list); if(a.n===0)return; const c=rag(m,b,a.value);
+          out.push({m,b,a,c});});}); return out; };
+    const fill=(ws,rows)=>{ ws.addRow(["Metric","Type","Brand","Value","Expected","Qualifier","Status","Numerator","Denominator"]); head(ws,ws.lastRow);
+      rows.forEach(({m,b,a,c})=>{ const r=ws.addRow([m.label,m.kind,b,a.value,m.target[b]??"",m.qualifier[b]??"",lab[c],m.type==="pct"?a.num:"",m.type==="pct"?a.den:""]);
+        r.getCell(4).numFmt=m.type==="pct"?"0.0%":"0.0"; if(m.type==="pct"){r.getCell(5).numFmt="0%";r.getCell(6).numFmt="0%";}
+        r.getCell(7).fill={type:"pattern",pattern:"solid",fgColor:{argb:FILL[c]}}; });
+      [34,8,9,11,11,11,18,16,16].forEach((w,i)=>ws.getColumn(i+1).width=w); };
+    // Combined tab
+    const ws=wb.addWorksheet("Combined");
+    ws.addRow(["CLSPL KPI / KRA - combined"]).font={bold:true,size:14};
+    ws.addRow([`Months: ${months.join(", ")} | Brand: ${brandsShown().join(", ")} | Properties: ${props.length}`]);
+    ws.addRow([`Data refreshed: ${D.generated} | Several months combine as sum of numerators / sum of denominators`]); ws.addRow([]);
+    fill(ws,metricRows(props,null));
+    const addImg=(sheet,id,col,row,w,h)=>{ const img=wb.addImage({base64:id,extension:"png"}); sheet.addImage(img,{tl:{col,row},ext:{width:w,height:h}}); };
+    addImg(ws,charts.trend.toBase64Image(),10,3,620,300); addImg(ws,charts.bars.toBase64Image(),10,19,620,420);
+    // one tab per property
+    const used=new Set(["Combined"]);
+    for(const t of [...props].sort((a,b)=>a.Brand.localeCompare(b.Brand)||a.Property.localeCompare(b.Property))){
+      let name=t.Property.replace(/[\\\/\?\*\[\]:]/g," ").slice(0,28), i=2; while(used.has(name)) name=name.slice(0,25)+" "+(i++); used.add(name);
+      const s=wb.addWorksheet(name); s.addRow([t.Property+" ("+t.Brand+") - Region: "+t.Region+" | Segment: "+t.Segment]).font={bold:true,size:13}; s.addRow([`Months: ${months.join(", ")}`]); s.addRow([]);
+      fill(s,metricRows([t],t.Brand));
+      s.addRow([]); const hr=s.addRow(["Monthly trend",...allMonths()]); head(s,hr);
+      const cv=document.createElement("canvas"); cv.width=760; cv.height=320; const ds=[];
+      MET.filter(m=>m.type==="pct"&&m.brands.includes(t.Brand)).forEach((m,ix)=>{
+        const vals=allMonths().map(mo=>agg(m.key,t.Brand,[mo],[t]).value); if(vals.every(v=>v==null))return;
+        const r=s.addRow([m.label,...vals]); for(let c=2;c<=vals.length+1;c++) r.getCell(c).numFmt="0.0%";
+        ds.push({label:m.label,data:vals.map(v=>v==null?null:v*100),tension:.25,spanGaps:true}); });
+      const ch=new Chart(cv,{type:"line",data:{labels:allMonths(),datasets:ds},options:{responsive:false,animation:false,plugins:{legend:{position:"bottom",labels:{boxWidth:10,font:{size:9}}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v+"%"}}}}});
+      addImg(s,ch.toBase64Image(),10,2,620,265); ch.destroy();
+    }
+    const buf=await wb.xlsx.writeBuffer(), a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+    a.download=`CLSPL_KPI_KRA_${months.join("_")}.xlsx`; a.click(); URL.revokeObjectURL(a.href);
+  } catch(e){ alert("Excel download failed: "+e.message); }
+  btn.textContent="Download Excel"; btn.disabled=false;
+}
+
+// ---------- Read me tab: how every number is calculated ----------
+const esc = t => String(t??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pctTxt = v => v==null? "-" : (Math.round(v*1000)/10)+"%";
+function renderReadme(){
+  const general = `
+    <div class="rd"><h3>Where the numbers come from</h3>
+      <p>Every figure is calculated from the Cribb <b>Custom Tenant-Level Raw Report</b>. It is downloaded automatically once a day: the current month is
+      pulled from the 1st up to today (shown as <b>Month to date</b> and replaced by the next day's pull), and on the 1st the previous month is pulled one last
+      time and marked <b>Final</b>. The numbers are added up per property, so this page holds no tenant-level rows.</p></div>
+    <div class="rd"><h3>Which tenants are counted</h3>
+      <ul><li>Test records are removed.</li>
+          <li>Only properties marked Include = Yes in the Tags tab are used.</li>
+          <li>Active in Period must be Yes.</li>
+          <li>Planned Move-In must be on or before the last day of the period.</li></ul></div>
+    <div class="rd"><h3>Brand, region and segment</h3>
+      <p>Each property has one Brand (ILH or LOCAL), one Region (North, South, East or West) and one Segment (B2B, B2C or B2B2C). They are set in the Tags tab of the
+      aggregated Google Sheet and drive the filters. Targets and definitions are per brand, so a property always uses its own brand's values.</p></div>
+    <div class="rd"><h3>Combining months, properties and brands</h3>
+      <p>A figure for several months or properties = <b>sum of numerators / sum of denominators</b>, never an average of percentages.
+      Where ILH and LOCAL define a metric differently, the brands are shown separately and no combined figure is given.</p></div>
+    <div class="rd"><h3>Colours</h3>
+      <p>Green meets Expected. Amber meets Qualifier. Red is below Qualifier. Grey has no target or no data. For lower-is-better metrics the comparison is reversed.</p></div>`;
+  const perMetric = MET.map(m=>{
+    const defs = m.brands.map(b=>`<dt>${b}</dt><dd>${esc((m.definition||{})[b]||"")}${m.target&&m.target[b]!=null?
+        ` <i>(Expected ${pctTxt(m.target[b])}, Qualifier ${pctTxt(m.qualifier[b])})</i>`:" <i>(no target)</i>"}</dd>`).join("");
+    return `<div class="rd"><h3>${esc(m.label)}<span class="tag">${esc(m.kind)}</span>${m.lower?'<span class="tag">lower is better</span>':""}</h3>
+      <dl><dt>Source</dt><dd>${esc(m.source||"Cribb Custom Tenant-Level Raw Report")}</dd>
+          <dt>Formula</dt><dd>${esc(m.formula||"(formula text not in metrics.json yet - run the daily job once to refresh it)")}</dd>${defs}</dl></div>`;}).join("");
+  document.getElementById("viewReadme").innerHTML = "<h2>Read me</h2>"+general+"<h2>Metrics</h2>"+perMetric+
+    `<p class="note">Metrics that need the budget files, the P&amp;L file or manual entries (revenue, occupancy against budget, EBITDA, CSAT, compliance) are added in later phases.</p>`;
+}
+document.getElementById("tabs").addEventListener("click", e=>{
+  const b=e.target.closest("button[data-v]"); if(!b) return;
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  ["viewDash","viewReadme"].forEach(id=>document.getElementById(id).hidden = id!==b.dataset.v);
+});
+
+// ---------- start ----------
+(async function(){
+  try{
+    await load();
+    document.getElementById("refreshed").textContent="Last refreshed "+(D.generated? new Date(D.generated).toLocaleString():"unknown");
+    const tb=document.getElementById("tenantBtn");
+    if(CONFIG.tenantSheetUrl){tb.href=CONFIG.tenantSheetUrl;} else {tb.setAttribute("aria-disabled","true");tb.title="Tenant-level sheet link not set yet";tb.onclick=e=>e.preventDefault();}
+    document.getElementById("xlsBtn").onclick=downloadExcel;
+    buildFilters(); state.metric=(MET.find(m=>m.kind==="KPI")||MET[0]).key;
+    state.sel.month.add(allMonths().slice(-1)[0]);               // start on the latest month
+    render(); renderReadme();
+  }catch(e){const er=document.getElementById("err");er.style.display="block";er.textContent="Could not load the data: "+e.message;
+    document.getElementById("refreshed").textContent="not loaded";}
+})();
+</script>
+</body>
+</html>
