@@ -348,6 +348,10 @@ function renderCharts(props,P="",detail=false){
   I("sideSub").textContent = view==="trend"
       ? (single? (detail? "Solid line = actual; dashed lines = Expected and Qualifier." : "Tick compare on other cards to overlay them here.") : (bsel.length>1? "Solid line = ILH, dashed line = LOCAL." : "Each colour is one metric."))
       : (state.sel.month.size>=2? "One bar per selected month ("+monthsSel().map(monthName).join(", ")+"). Pick one month for Green / Amber / Red bars." : (state.sel.month.size===1? "Month: "+monthName(monthsSel()[0]) : "All months combined"));
+  // tooltips: percentages rounded to one decimal with a % sign, counts as whole numbers
+  const tip={callbacks:{label:c=>{ const raw=(c.chart.options.indexAxis==="y"? c.parsed.x : c.parsed.y); if(raw==null) return null;
+      const txt=m.type==="pct"? (+raw).toFixed(1)+"%" : Math.round(raw).toLocaleString("en-IN");
+      return (c.dataset.label? c.dataset.label+": " : "")+txt; }}};
   // trend: one line per metric and brand
   const ds=[]; const nOpts=options("property").length, psel=state.sel.property.size;
   const perProp = single && psel>=2 && psel<nOpts;          // 2+ properties picked (but not all): one line per property
@@ -390,8 +394,8 @@ function renderCharts(props,P="",detail=false){
   }
   charts[P+"trend"]&&charts[P+"trend"].destroy();
   charts[P+"trend"]=new Chart(I("trend"),{type:"line",data:{labels:months,datasets:ds},
-     options:{maintainAspectRatio:false,animation:false,plugins:{legend:{position:"bottom",labels:{boxWidth:12,font:{size:11}}}},
-              scales:{y:{beginAtZero:true,ticks:{callback:v=>m.type==="pct"?v+"%":v}},
+     options:{maintainAspectRatio:false,animation:false,plugins:{tooltip:tip,legend:{position:"bottom",labels:{boxWidth:12,font:{size:11}}}},
+              scales:{y:{beginAtZero:true,ticks:{callback:v=>m.type==="pct"?Math.round(v)+"%":v}},
               x:{ticks:{color:c=>hl.has(months[c.index])?"#1f4e78":"#6b7689",font:c=>({weight:hl.has(months[c.index])?"700":"400"})}}}}});
   // by property: primary metric only, box grows with the number of properties and scrolls
   const multiM = state.sel.month.size>=2, pctv=v=>v==null?null:(m.type==="pct"?v*100:v);
@@ -413,8 +417,8 @@ function renderCharts(props,P="",detail=false){
   }
   charts[P+"bars"]&&charts[P+"bars"].destroy();
   charts[P+"bars"]=new Chart(I("bars"),{type:"bar",data:barData,
-     options:{indexAxis:"y",maintainAspectRatio:false,animation:false,plugins:{legend:{display:multiM,position:"bottom",labels:{boxWidth:12,font:{size:11}}}},
-              scales:{x:{beginAtZero:true,ticks:{callback:v=>m.type==="pct"?v+"%":v}}}}});
+     options:{indexAxis:"y",maintainAspectRatio:false,animation:false,plugins:{tooltip:tip,legend:{display:multiM,position:"bottom",labels:{boxWidth:12,font:{size:11}}}},
+              scales:{x:{beginAtZero:true,ticks:{callback:v=>m.type==="pct"?Math.round(v)+"%":v}}}}});
   const bs=bsel.filter(b=>m.brands.includes(b)).map(b=>`<b>${b}:</b> ${m.definition[b]}`).join("<br>");
   I("def").innerHTML=`<b>${m.label}</b> - how it is calculated<br>${bs}`;
   applyView(P,detail);
