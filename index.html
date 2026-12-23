@@ -217,6 +217,20 @@ async function load(){
     const gen=(meta.find(x=>x.key==="generated")||{}).value||"";
     D={generated:gen,months:Object.values(m).sort((a,b)=>a.month.localeCompare(b.month)),tags,rows:rows.map(num)};
   } else D = await (await fetch(CONFIG.dataJson,{cache:"no-cache"})).json();
+  foldDailySales(D);
+}
+// Daily Sales rows are part of their parent property: add their numerators and denominators to the parent and drop the separate row.
+// Only when the parent exists in the tag list. OCCBEDS is an average (beds / days), so its days (den) are kept, not added.
+function foldDailySales(d){
+  const names=new Set(d.tags.map(t=>t.Property)), map={};
+  names.forEach(n=>{ const p=n.replace(/ - Daily Sales$/,""); if(p!==n && names.has(p)) map[n]=p; });
+  if(!Object.keys(map).length) return;
+  const byKey=new Map(), out=[];
+  d.rows.forEach(r=>{ const parent=map[r.property]||r.property, k=[r.month,parent,r.brand,r.metric].join("|");
+    const hit=byKey.get(k);
+    if(!hit){ const c=Object.assign({},r,{property:parent}); byKey.set(k,c); out.push(c); }
+    else { hit.num=(hit.num||0)+(r.num||0); if(r.metric!=="OCCBEDS") hit.den=(hit.den||0)+(r.den||0); } });
+  d.rows=out; d.tags=d.tags.filter(t=>!map[t.Property]);
 }
 
 // ---------- maths ----------
