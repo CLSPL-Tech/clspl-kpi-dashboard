@@ -345,7 +345,8 @@ function renderCards(props){
 }
 
 // ---------- charts ----------
-const TGT_COL="#1a9a5b", QUA_COL="#e0a100";        // Expected = green, Qualifier = amber, everywhere
+const TGT_COL="#1a9a5b", QUA_COL="#e0a100";
+const BRAND_COL={ILH:"#1f4e78",LOCAL:"#7b3fa0"};      // line and bar colours per brand: navy and purple, never green or amber (those mean Expected and Qualifier)        // Expected = green, Qualifier = amber, everywhere
 const endLabels={id:"endLabels",afterDatasetsDraw(ch){                    // writes "Expected 85%" at the right end of each target line
   const items=[]; ch.data.datasets.forEach((d,i)=>{ if(!d.endLabel) return; const pt=ch.getDatasetMeta(i).data[d.data.length-1]; if(pt) items.push({y:pt.y,text:d.endLabel,col:d.borderColor}); });
   items.sort((a,b)=>a.y-b.y); for(let i=1;i<items.length;i++) if(items[i].y-items[i-1].y<13) items[i].y=items[i-1].y+13;   // keep labels apart
@@ -356,8 +357,9 @@ const tgtMarks={id:"tgtMarks",afterDatasetsDraw(ch,_a,o){                  // by
   const x=ch.scales.x, y=ch.scales.y, c=ch.ctx, half=(y.height/rows.length)*0.46; c.save(); c.lineWidth=3;
   rows.forEach((r,i)=>{ const cy=y.getPixelForValue(i);
     [[r.t,TGT_COL],[r.q,QUA_COL]].forEach(([v,col])=>{ if(v==null) return; const px=x.getPixelForValue(v); if(px<x.left||px>x.right) return;
-      c.strokeStyle=col; c.beginPath(); c.moveTo(px,cy-half); c.lineTo(px,cy+half); c.stroke(); }); }); c.restore(); }};
-const PAL=["#1f4e78","#e07b39","#1a9a5b","#8e44ad","#c0392b","#16a2b8","#7f8c8d","#d4a017","#34495e","#e84393","#2ecc71","#3498db"];
+      c.lineWidth=6; c.strokeStyle="#fff"; c.beginPath(); c.moveTo(px,cy-half); c.lineTo(px,cy+half); c.stroke();      // white casing, then the coloured tick
+      c.lineWidth=3; c.strokeStyle=col; c.beginPath(); c.moveTo(px,cy-half); c.lineTo(px,cy+half); c.stroke(); }); }); c.restore(); }};
+const PAL=["#1f4e78","#7b3fa0","#16a2b8","#c0392b","#34495e","#e84393","#7f8c8d","#3498db","#8e5a2b","#5d6dbe","#0b7285","#9c36b5"];
 function applyView(P="",detail=false){                                     // show the trend or the by-property chart in the side panel
   const v=detail?state.viewD:state.view, I=id=>document.getElementById(P+id);
   I("wrapTrend").hidden = v!=="trend";
@@ -386,7 +388,7 @@ function renderCharts(props,P="",detail=false){
       : (singleProp? `${m.label} - ${props[0].Property}, by month` : `${m.label} - by property`+(state.sel.month.size>=2? ", month on month":""));
   I("sideSub").textContent = view==="trend"
       ? (single? (detail? "Solid line = actual; dashed lines = Expected and Qualifier." : "Tick compare on other cards to overlay them here.") : (bsel.length>1? "Solid line = ILH, dashed line = LOCAL." : "Each colour is one metric."))
-      : (singleProp? "One bar per month, coloured Green / Amber / Red. Green dashed line = Expected, amber dashed line = Qualifier." : state.sel.month.size>=2? "One bar per selected month ("+monthsSel().map(monthName).join(", ")+"). Green tick = Expected, amber tick = Qualifier. Pick one month for Green / Amber / Red bars." : (state.sel.month.size===1? "Month: "+monthName(monthsSel()[0]) : "All months combined")+". Green tick = Expected, amber tick = Qualifier.");
+      : (singleProp? "One bar per month. Green dashed line = Expected, amber dashed line = Qualifier." : state.sel.month.size>=2? "One bar per selected month ("+monthsSel().map(monthName).join(", ")+"). Green tick = Expected, amber tick = Qualifier." : (state.sel.month.size===1? "Month: "+monthName(monthsSel()[0]) : "All months combined")+". Navy bars are ILH, purple bars are LOCAL. Green tick = Expected, amber tick = Qualifier.");
   // tooltips: percentages rounded to one decimal with a % sign, counts as whole numbers
   const tip={callbacks:{label:c=>{ const raw=(c.chart.options.indexAxis==="y"? c.parsed.x : c.parsed.y); if(raw==null) return null;
       const txt=m.type==="pct"? (+raw).toFixed(1)+"%" : Math.round(raw).toLocaleString("en-IN");
@@ -411,7 +413,7 @@ function renderCharts(props,P="",detail=false){
   } else ms.forEach((mm,mi)=>{
     const bs=bsel.filter(b=>mm.brands.includes(b)&&(!singleProp||b===props[0].Brand));
     bs.forEach((b,bi)=>{
-      const col= single? (bi?"#e07b39":"#1f4e78") : PAL[mi%PAL.length];
+      const col= single? (BRAND_COL[b]||"#1f4e78") : PAL[mi%PAL.length];
       ds.push({label: single? (singleProp? props[0].Property : b) : (bs.length>1? `${mm.label} (${b})` : mm.label),
         data:months.map(mo=>{const v=agg(mm.key,b,[mo],props).value; return v==null?null:(mm.type==="pct"?v*100:v);}),
         borderColor:col,backgroundColor:col,tension:.25,spanGaps:true,pointRadius:months.map(mo=>hl.has(mo)?8:4),borderDash:(!single&&bi)?[6,4]:[]});
@@ -451,7 +453,7 @@ function renderCharts(props,P="",detail=false){
   I("barsBox").classList.toggle("fixed",singleProp);
   if(singleProp){                                            // one property: a column per month, plus Expected / Qualifier lines
     const t=props[0], vals=months.map(mo=>agg(m.key,t.Brand,[mo],[t]).value), tg=m.target[t.Brand], ql=m.qualifier[t.Brand];
-    const dsb=[{type:"bar",label:"",data:vals.map(pctv),backgroundColor:vals.map(v=>RAGCOL[rag(m,t.Brand,v)]),maxBarThickness:64,order:2}];
+    const dsb=[{type:"bar",label:"",data:vals.map(pctv),backgroundColor:BRAND_COL[t.Brand],maxBarThickness:64,order:2}];
     if(tg!=null) dsb.push({type:"line",...tline("Expected",months.map(()=>pctv(tg)),true,"Expected "+vtxt(tg))});
     if(ql!=null) dsb.push({type:"line",...tline("Qualifier",months.map(()=>pctv(ql)),false,"Qualifier "+vtxt(ql))});
     barData={labels:months.map(monthName),datasets:dsb}; barAxis="x";
@@ -468,7 +470,7 @@ function renderCharts(props,P="",detail=false){
     const rows=props.filter(t=>m.brands.includes(t.Brand)).map(t=>{const a=agg(m.key,t.Brand,selM,[t]);return {p:t.Property,b:t.Brand,v:a.value};});
     rows.sort((a,b)=>((a.v==null)-(b.v==null)) || (m.lower? a.v-b.v : b.v-a.v));          // properties with no data stay in the list, at the bottom
     I("barsBox").style.height=Math.max(150,rows.length*26+60)+"px"; marks=rows.map(r=>({t:pctv(m.target[r.b]),q:pctv(m.qualifier[r.b])}));
-    barData={labels:rows.map(r=>r.v==null? r.p+" (no data)" : r.p),datasets:[{data:rows.map(r=>pctv(r.v)),backgroundColor:rows.map(r=>RAGCOL[rag(m,r.b,r.v)]),maxBarThickness:26}]};
+    barData={labels:rows.map(r=>r.v==null? r.p+" (no data)" : r.p),datasets:[{data:rows.map(r=>pctv(r.v)),backgroundColor:rows.map(r=>BRAND_COL[r.b]),maxBarThickness:26}]};
   }
   if(!singleProp) { const t=yTop(barData.datasets.flatMap(d=>d.data).concat(marks.flatMap(k=>[k.t,k.q]))); barScales.x.max = (t==null||m.type!=="pct")? t : Math.min(100,Math.ceil(t/5)*5); }   // room for the Expected / Qualifier ticks
   charts[P+"bars"]&&charts[P+"bars"].destroy();
