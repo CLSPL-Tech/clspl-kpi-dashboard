@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T17:16:10",
+ "generated": "2026-12-23T18:34:45",
  "months": [
   {
    "month": "2026-09",
@@ -21,6 +21,13 @@
    "start": "2026-11-01",
    "end": "2026-11-30",
    "source": "clspl_tenant_level_raw_report_a808d510_ec6e_4a50_877b_c452272b2aea.csv"
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "start": "2026-12-01",
+   "end": "2026-12-23",
+   "source": "clspl_tenant_level_raw_report_8ec818b5_69c4_4652_ac6c_056d998b7913.csv"
   }
  ],
  "metrics": [
@@ -7354,6 +7361,2301 @@
    "metric": "OCCBEDS",
    "num": 1620.0,
    "den": 30.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 419.0,
+   "den": 441.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 430.0,
+   "den": 546.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 12558.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen - Vinayak Nagar",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen - Vinayak Nagar",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 73.0,
+   "den": 75.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen - Vinayak Nagar",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen - Vinayak Nagar",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen - Vinayak Nagar",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen - Vinayak Nagar",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen - Vinayak Nagar",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen - Vinayak Nagar",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 0.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 12000.0,
+   "den": 48000.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 54.0,
+   "den": 57.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 160.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 160.0,
+   "den": 160.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 48000.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 3680.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 68.0,
+   "den": 68.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 64.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 64.0,
+   "den": 64.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 1472.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 26000.0,
+   "den": 146000.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 23.0,
+   "den": 24.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 9.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 126000.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 207.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madapur 180",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madapur 180",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 9.0,
+   "den": 9.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madapur 180",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 147.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madapur 180",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madapur 180",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madapur 180",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madapur 180",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madapur 180",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 3381.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madhapur 170",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madhapur 170",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 19.0,
+   "den": 19.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madhapur 170",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 50.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madhapur 170",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madhapur 170",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madhapur 170",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madhapur 170",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Allen Madhapur 170",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 1150.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Amtz Vishakapatnam",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Amtz Vishakapatnam",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 27.0,
+   "den": 27.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Amtz Vishakapatnam",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 44.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Amtz Vishakapatnam",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Amtz Vishakapatnam",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Amtz Vishakapatnam",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Amtz Vishakapatnam",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Amtz Vishakapatnam",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 998.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh - Sunstone Iitm Sonipat",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh - Sunstone Iitm Sonipat",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh - Sunstone Iitm Sonipat",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 119.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh - Sunstone Iitm Sonipat",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh - Sunstone Iitm Sonipat",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh - Sunstone Iitm Sonipat",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 6.0,
+   "den": 14.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh - Sunstone Iitm Sonipat",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 14.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh - Sunstone Iitm Sonipat",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 2737.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh - Unsw",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh - Unsw",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh - Unsw",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 33.0,
+   "den": 33.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh - Unsw",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 31.0,
+   "den": 33.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh - Unsw",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh - Unsw",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh - Unsw",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh - Unsw",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 759.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 42239000.0,
+   "den": 47564000.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 453.0,
+   "den": 454.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 1034.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 4048500.0,
+   "den": 9682000.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 59.0,
+   "den": 64.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 1.0,
+   "den": 64.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 23782.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 0.0,
+   "den": 15.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 95.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 2185.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 155.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 3565.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 0.0,
+   "den": 1646000.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 217.0,
+   "den": 222.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 217.0,
+   "den": 221.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 1646000.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 51.0,
+   "den": 61.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 1.0,
+   "den": 61.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 5106.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 130293.0,
+   "den": 1690665.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 233.0,
+   "den": 304.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 512.0,
+   "den": 522.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 417.0,
+   "den": 422.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 25126.0,
+   "den": 1600720.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 351.0,
+   "den": 578.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 5.0,
+   "den": 578.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 11939.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 105.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 94.0,
+   "den": 95.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 14.0,
+   "den": 16.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 16.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 2415.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Sunstone Hi Tech College Ghaziabad",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Sunstone Hi Tech College Ghaziabad",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Sunstone Hi Tech College Ghaziabad",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 142.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Sunstone Hi Tech College Ghaziabad",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Sunstone Hi Tech College Ghaziabad",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Sunstone Hi Tech College Ghaziabad",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 16.0,
+   "den": 28.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Sunstone Hi Tech College Ghaziabad",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 28.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Sunstone Hi Tech College Ghaziabad",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 3266.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Trust Beds Mumbai",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 0.0,
+   "den": 1422475.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Trust Beds Mumbai",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Trust Beds Mumbai",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 83.0,
+   "den": 83.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Trust Beds Mumbai",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Trust Beds Mumbai",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 1422475.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Trust Beds Mumbai",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 25.0,
+   "den": 28.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Trust Beds Mumbai",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 28.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Trust Beds Mumbai",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 1909.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Vnrvjit Boys",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Vnrvjit Boys",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 3.0,
+   "den": 3.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Vnrvjit Boys",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 108.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Vnrvjit Boys",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Vnrvjit Boys",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Vnrvjit Boys",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Vnrvjit Boys",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Ilh Vnrvjit Boys",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 2484.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "COLL",
+   "num": 1103700.0,
+   "den": 1414356.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "DIGI",
+   "num": 212.0,
+   "den": 213.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "EXT",
+   "num": 0.0,
+   "den": 1.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 69.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "SD",
+   "num": 64.0,
+   "den": 64.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "PDR",
+   "num": 865455.0,
+   "den": 1097772.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "TAT",
+   "num": 20.0,
+   "den": 50.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "REPEAT",
+   "num": 1.0,
+   "den": 50.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "OCCBEDS",
+   "num": 1557.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "COLL",
+   "num": 261358.0,
+   "den": 352019.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "DIGI",
+   "num": 67.0,
+   "den": 67.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "EXT",
+   "num": 5.0,
+   "den": 5.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 21.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "SD",
+   "num": 19.0,
+   "den": 20.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "PDR",
+   "num": 257807.0,
+   "den": 280979.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "TAT",
+   "num": 1.0,
+   "den": 2.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "REPEAT",
+   "num": 1.0,
+   "den": 2.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "OCCBEDS",
+   "num": 449.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "COLL",
+   "num": 213700.0,
+   "den": 222700.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "DIGI",
+   "num": 20.0,
+   "den": 20.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "EXT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 9.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "SD",
+   "num": 8.0,
+   "den": 8.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "PDR",
+   "num": 180700.0,
+   "den": 180700.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "TAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "OCCBEDS",
+   "num": 207.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town - Daily Sales",
+   "brand": "LOCAL",
+   "metric": "COLL",
+   "num": 90228.0,
+   "den": 90228.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town - Daily Sales",
+   "brand": "LOCAL",
+   "metric": "DIGI",
+   "num": 4.0,
+   "den": 4.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town - Daily Sales",
+   "brand": "LOCAL",
+   "metric": "EXT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town - Daily Sales",
+   "brand": "LOCAL",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 4.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town - Daily Sales",
+   "brand": "LOCAL",
+   "metric": "SD",
+   "num": 4.0,
+   "den": 4.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town - Daily Sales",
+   "brand": "LOCAL",
+   "metric": "PDR",
+   "num": 66228.0,
+   "den": 66228.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town - Daily Sales",
+   "brand": "LOCAL",
+   "metric": "TAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town - Daily Sales",
+   "brand": "LOCAL",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Karle Town - Daily Sales",
+   "brand": "LOCAL",
+   "metric": "OCCBEDS",
+   "num": 92.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "COLL",
+   "num": 871232.0,
+   "den": 872685.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "DIGI",
+   "num": 100.0,
+   "den": 102.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "EXT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 32.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "SD",
+   "num": 28.0,
+   "den": 28.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "PDR",
+   "num": 712454.0,
+   "den": 747975.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "TAT",
+   "num": 5.0,
+   "den": 8.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 8.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "OCCBEDS",
+   "num": 736.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "COLL",
+   "num": 1245420.0,
+   "den": 1876103.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "DIGI",
+   "num": 349.0,
+   "den": 390.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "EXT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "SUB",
+   "num": 86.0,
+   "den": 86.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "SD",
+   "num": 66.0,
+   "den": 66.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "PDR",
+   "num": 1476955.0,
+   "den": 1684755.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "TAT",
+   "num": 9.0,
+   "den": 13.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 13.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "OCCBEDS",
+   "num": 1978.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield - B Block",
+   "brand": "LOCAL",
+   "metric": "COLL",
+   "num": 336898.0,
+   "den": 403703.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield - B Block",
+   "brand": "LOCAL",
+   "metric": "DIGI",
+   "num": 44.0,
+   "den": 49.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield - B Block",
+   "brand": "LOCAL",
+   "metric": "EXT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield - B Block",
+   "brand": "LOCAL",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 24.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield - B Block",
+   "brand": "LOCAL",
+   "metric": "SD",
+   "num": 22.0,
+   "den": 22.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield - B Block",
+   "brand": "LOCAL",
+   "metric": "PDR",
+   "num": 233142.0,
+   "den": 315353.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield - B Block",
+   "brand": "LOCAL",
+   "metric": "TAT",
+   "num": 4.0,
+   "den": 6.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield - B Block",
+   "brand": "LOCAL",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 6.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Local Square Whitefield - B Block",
+   "brand": "LOCAL",
+   "metric": "OCCBEDS",
+   "num": 552.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 1619981.0,
+   "den": 1922000.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 144.0,
+   "den": 145.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 3.0,
+   "den": 3.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 3.0,
+   "den": 3.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 1235500.0,
+   "den": 1753500.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 16.0,
+   "den": 56.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 2.0,
+   "den": 56.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 69.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Nshm Durgapur",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 1749388.0,
+   "den": 3688902.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Nshm Durgapur",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 272.0,
+   "den": 303.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Nshm Durgapur",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 342.0,
+   "den": 342.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Nshm Durgapur",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 301.0,
+   "den": 301.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Nshm Durgapur",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 284381.0,
+   "den": 2474985.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Nshm Durgapur",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Nshm Durgapur",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Nshm Durgapur",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 7866.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 0.0,
+   "den": 2980000.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 117.0,
+   "den": 118.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 76.0,
+   "den": 446.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 338.0,
+   "den": 446.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 2980000.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 77.0,
+   "den": 139.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 2.0,
+   "den": 139.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 10258.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Pyramid Resi Delhi - Daily Sales",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 307000.0,
+   "den": 317000.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Pyramid Resi Delhi - Daily Sales",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 18.0,
+   "den": 18.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Pyramid Resi Delhi - Daily Sales",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Pyramid Resi Delhi - Daily Sales",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Pyramid Resi Delhi - Daily Sales",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 261000.0,
+   "den": 271000.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Pyramid Resi Delhi - Daily Sales",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 2.0,
+   "den": 4.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Pyramid Resi Delhi - Daily Sales",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 4.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Pyramid Resi Delhi - Daily Sales",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 0.0,
+   "den": 23.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Sunstone Bangalore",
+   "brand": "ILH",
+   "metric": "COLL",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Sunstone Bangalore",
+   "brand": "ILH",
+   "metric": "DIGI",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Sunstone Bangalore",
+   "brand": "ILH",
+   "metric": "SUB",
+   "num": 0.0,
+   "den": 54.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Sunstone Bangalore",
+   "brand": "ILH",
+   "metric": "SD",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Sunstone Bangalore",
+   "brand": "ILH",
+   "metric": "PDR",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Sunstone Bangalore",
+   "brand": "ILH",
+   "metric": "TAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Sunstone Bangalore",
+   "brand": "ILH",
+   "metric": "REPEAT",
+   "num": 0.0,
+   "den": 0.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Month to date",
+   "property": "Sunstone Bangalore",
+   "brand": "ILH",
+   "metric": "OCCBEDS",
+   "num": 1242.0,
+   "den": 23.0
   }
  ]
 }
