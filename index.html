@@ -76,7 +76,9 @@
   .card.cmpd{border-color:#9fbbd8}
   .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
   .panel h3{margin:0 0 10px;font-size:13.5px;font-weight:500;color:var(--mute)}
-  .chartbox{position:relative;height:380px}
+  .chartbox{position:relative;height:340px}
+  .left{padding-bottom:200px}
+  th small{display:block;font-weight:400;font-size:10.5px;white-space:normal;max-width:150px;margin-left:auto;line-height:1.25}
   .def{background:var(--soft);border-radius:12px;padding:14px 18px;margin-top:14px;font-size:13px}
   .tablewrap{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:520px}
   table{border-collapse:collapse;width:100%;font-size:12.5px}
@@ -93,7 +95,12 @@
   .rd dl{margin:8px 0 0;display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:13px}
   .rd dt{color:var(--mute);font-weight:500}.rd dd{margin:0}
   .rd .tag{font-size:11px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:8px;vertical-align:middle;border:1px solid var(--line)}
-  .pick{display:flex;flex-wrap:wrap;gap:8px}
+  .pick{display:flex;flex-direction:column;gap:10px}
+  .pgrp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pgrp .gl{width:54px;font-size:11px;font-weight:600;letter-spacing:1px;color:var(--mute);text-transform:uppercase}
+  #ptable th.grp{height:32px;box-sizing:border-box;text-align:center;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink);border-left:1px solid var(--line)}
+  #ptable th.grp.kra{background:#eef3f9}
+  #ptable th.h2{top:32px}
   .pick button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font:500 12.5px inherit;color:var(--mute);cursor:pointer}
   .pick button:hover{border-color:#c5cedb}
   .pick button.on{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -393,9 +400,13 @@ function renderCharts(props,P="",detail=false){
     else if(state.sel.month.size===1) el.textContent+=" Selected month "+monthName(selM[0])+" is highlighted; pick two or more months to compare just those.";
   }
   charts[P+"trend"]&&charts[P+"trend"].destroy();
+  ds.forEach(d=>d.clip=false);                              // lines on the top or bottom edge are drawn in full, not cut in half
+  const allv=ds.flatMap(d=>d.data).filter(v=>v!=null), dmax=allv.length? Math.max(...allv):0;
+  const yMax = (m.type==="pct" && dmax<95)? Math.max(5, dmax*1.15) : (m.type==="pct"? 100 : undefined);   // headroom above the highest line or Expected / Qualifier line
   charts[P+"trend"]=new Chart(I("trend"),{type:"line",data:{labels:months,datasets:ds},
      options:{maintainAspectRatio:false,animation:false,plugins:{tooltip:tip,legend:{position:"bottom",labels:{boxWidth:12,font:{size:11}}}},
-              scales:{y:{beginAtZero:true,ticks:{callback:v=>m.type==="pct"?Math.round(v)+"%":v}},
+              layout:{padding:{top:12,right:10}},
+              scales:{y:{beginAtZero:true,max:yMax,ticks:{callback:v=>m.type==="pct"?Math.round(v)+"%":v}},
               x:{ticks:{color:c=>hl.has(months[c.index])?"#1f4e78":"#6b7689",font:c=>({weight:hl.has(months[c.index])?"700":"400"})}}}}});
   // by property: primary metric only, box grows with the number of properties and scrolls
   const multiM = state.sel.month.size>=2, pctv=v=>v==null?null:(m.type==="pct"?v*100:v);
@@ -429,7 +440,9 @@ document.getElementById("d_seg").addEventListener("click",e=>{const b=e.target.c
 // ---------- property table ----------
 function renderTable(props){
   const mets=MET.filter(m=>m.kind!=="INFO"&&m.brands.some(b=>brandsShown().includes(b)));
-  let h=`<tr><th>Property</th><th>Brand</th>${mets.map(m=>`<th>${m.label}</th>`).join("")}</tr>`;
+  const nK=mets.filter(m=>m.kind==="KPI").length, nR=mets.filter(m=>m.kind==="KRA").length;     // group heading row: KPIs then KRAs
+  let h=`<tr><th></th><th></th>${nK?`<th class="grp" colspan="${nK}">KPIs</th>`:""}${nR?`<th class="grp kra" colspan="${nR}">KRAs</th>`:""}</tr>`+
+        `<tr><th class="h2">Property</th><th class="h2">Brand</th>${mets.map(m=>`<th class="h2">${m.label}</th>`).join("")}</tr>`;
   [...props].sort((a,b)=>a.Brand.localeCompare(b.Brand)||a.Property.localeCompare(b.Property)).forEach(t=>{
     h+=`<tr><td>${t.Property}</td><td style="text-align:center">${t.Brand}</td>`+mets.map(m=>{
       if(!m.brands.includes(t.Brand)) return `<td class="n">-</td>`;
@@ -443,18 +456,34 @@ document.getElementById("ptable").addEventListener("click",e=>{       // click a
 });
 
 
+// What the numerator and denominator are, per metric (short text for column headings, full text per brand for the box above the table)
+const NUMDEN={
+  COLL:{short:["Amount collected (Rs)","Total dues (Rs)"],ILH:["Amount collected against the month's invoices, any payment date (Rs)","Total dues invoiced for the month (Rs)"],LOCAL:["Amount collected by the 5th against the month's invoices (Rs)","Total dues invoiced for the month (Rs)"]},
+  DIGI:{short:["Digital payments","All payments"],ILH:["App payments (count)","Total collections (transaction count)"],LOCAL:["Online and auto-pay payments (count)","Total collections (transaction count)"]},
+  EXT:{short:["Stay extensions","Move-outs due"],LOCAL:["Stay extensions (tenants)","Tenants whose move-out falls in the period"]},
+  SUB:{short:["Food or laundry subscribers","Bed-linked tenants"],ILH:["Bed-linked tenants with a food or laundry subscription","Bed-linked tenants"],LOCAL:["Bed-linked tenants with a food or laundry subscription","Bed-linked tenants"]},
+  SD:{short:["Full deposit collected","Deposit applies"],ILH:["Bed-linked tenants with the full security deposit collected","Bed-linked tenants where a deposit applies"],LOCAL:["Bed-linked tenants with the full security deposit collected","Bed-linked tenants where a deposit applies"]},
+  PDR:{short:["Past dues recovered (Rs)","Dues not paid on schedule (Rs)"],ILH:["Past dues recovered this month (Rs)","The month's dues not paid as per schedule (Rs)"],LOCAL:["Past dues recovered this month (Rs)","The month's dues not paid as per schedule (Rs)"]},
+  TAT:{short:["Closed within 48 hrs","Total tickets"],ILH:["Tickets closed within 48 hours of being opened","All tickets"],LOCAL:["Tickets closed within 48 hours of being opened","All tickets"]},
+  REPEAT:{short:["Reopened tickets","Total tickets"],ILH:["Tickets with status Reopened","All tickets"],LOCAL:["Tickets with status Reopened","All tickets"]}
+};
+const ndShort=m=>(NUMDEN[m.key]||{}).short||["",""];
+const ndFull=(m,b)=>((NUMDEN[m.key]||{})[b])||["",""];
+
 // ---------- Details tab: numerator, denominator and colour per property ----------
 function renderDetail(props){
   const sel=MET.filter(m=>m.brands.some(b=>brandsShown().includes(b)));
   if(!sel.some(m=>m.key===state.dmetric)) state.dmetric=(sel[0]||MET[0]).key;
   const m=mDef(state.dmetric), selM=monthsSel();
-  document.getElementById("dPick").innerHTML=sel.map(x=>`<button data-k="${x.key}" class="${x.key===m.key?"on":""}">${esc(x.label)}</button>`).join("");
+  document.getElementById("dPick").innerHTML=[["KPI","KPIs"],["KRA","KRAs"],["INFO","Info"]].map(([k,t])=>{
+    const g=sel.filter(x=>x.kind===k); return g.length? `<div class="pgrp"><span class="gl">${t}</span>`+g.map(x=>`<button data-k="${x.key}" class="${x.key===m.key?"on":""}">${esc(x.label)}</button>`).join("")+`</div>` : ""; }).join("");
   document.querySelectorAll("#dPick button").forEach(b=>b.onclick=()=>{state.dmetric=b.dataset.k; state.hlProp=null; render();});
   const bs=brandsShown().filter(b=>m.brands.includes(b));
   document.getElementById("dHead").innerHTML=`<b>${esc(m.label)}</b> &middot; ${m.kind==="INFO"?"Information":m.kind}${m.lower?" &middot; lower is better":""}`+
-    bs.map(b=>`<div style="margin-top:6px"><b>${b}:</b> ${esc((m.definition||{})[b]||"")}<div class="tg">${tgtTxt(m,b)}</div></div>`).join("");
+    bs.map(b=>{ const [nl,dl]=ndFull(m,b); return `<div style="margin-top:8px"><b>${b}:</b> ${esc((m.definition||{})[b]||"")}`+
+      (nl?`<div style="margin-top:3px"><b>Numerator</b> = ${esc(nl)}<br><b>Denominator</b> = ${esc(dl)}</div>`:"")+`<div class="tg">${tgtTxt(m,b)}</div></div>`; }).join("");
   const isCount=m.type==="count", val=a=>a.value==null?"-":fmt(m,a.value), nf=v=>Math.round(v).toLocaleString("en-IN");
-  let h=`<tr><th>Property</th><th>Brand</th><th>${isCount?"":"Numerator"}</th><th>${isCount?"":"Denominator"}</th><th>${isCount?"Average occupied beds":"Value"}</th><th>Status</th></tr>`;
+  let h=`<tr><th>Property</th><th>Brand</th><th>${isCount?"":"Numerator<small>"+esc(ndShort(m)[0])+"</small>"}</th><th>${isCount?"":"Denominator<small>"+esc(ndShort(m)[1])+"</small>"}</th><th>${isCount?"Average occupied beds":"Value"}</th><th>Status</th></tr>`;
   bs.forEach(b=>{                                                      // one total row per brand
     const ps=props.filter(t=>t.Brand===b), a=agg(m.key,b,selM,ps), c=rag(m,b,a.value);
     h+=`<tr class="tot"><td>All ${b} properties (${a.n})</td><td style="text-align:center">${b}</td><td>${isCount?"":nf(a.num)}</td><td>${isCount?"":nf(a.den)}</td><td class="${c}">${val(a)}</td><td class="${c}">${pl(c,a.value)}</td></tr>`;
@@ -517,13 +546,13 @@ async function downloadExcel(){
     // Details tab: numerator and denominator per metric and property (aggregated only)
     const dx=wb.addWorksheet("Details"); dx.addRow(["Numerator and denominator by metric and property"]).font={bold:true,size:14};
     dx.addRow([`Months: ${months.join(", ")}`]); dx.addRow([]);
-    dx.addRow(["Metric","Brand","Property","Numerator","Denominator","Value","Expected","Qualifier","Status"]); head(dx,dx.lastRow);
+    dx.addRow(["Metric","Brand","Property","Numerator","Denominator","Value","Expected","Qualifier","Status","Numerator is","Denominator is"]); head(dx,dx.lastRow);
     MET.forEach(m=>{ [...props].filter(t=>m.brands.includes(t.Brand)).sort((x,y)=>x.Brand.localeCompare(y.Brand)||x.Property.localeCompare(y.Property)).forEach(t=>{
       const a=agg(m.key,t.Brand,months,[t]); if(a.n===0) return; const c=rag(m,t.Brand,a.value);
-      const r=dx.addRow([m.label,t.Brand,t.Property,m.type==="pct"?a.num:"",m.type==="pct"?a.den:"",a.value,m.target[t.Brand]??"",m.qualifier[t.Brand]??"",lab[c]]);
+      const r=dx.addRow([m.label,t.Brand,t.Property,m.type==="pct"?a.num:"",m.type==="pct"?a.den:"",a.value,m.target[t.Brand]??"",m.qualifier[t.Brand]??"",lab[c],ndFull(m,t.Brand)[0],ndFull(m,t.Brand)[1]]);
       r.getCell(6).numFmt=m.type==="pct"?"0.0%":"0.0"; if(m.type==="pct"){r.getCell(7).numFmt="0%";r.getCell(8).numFmt="0%";}
       r.getCell(9).fill={type:"pattern",pattern:"solid",fgColor:{argb:FILL[c]}}; }); });
-    [32,8,34,14,14,11,11,11,18].forEach((w,i)=>dx.getColumn(i+1).width=w);
+    [32,8,34,14,14,11,11,11,18,52,44].forEach((w,i)=>dx.getColumn(i+1).width=w);
     // one tab per property
     const used=new Set(["Combined","Details"]);
     for(const t of [...props].sort((a,b)=>a.Brand.localeCompare(b.Brand)||a.Property.localeCompare(b.Property))){
