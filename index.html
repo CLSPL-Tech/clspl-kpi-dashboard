@@ -13,6 +13,8 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
   header{background:#fff;padding:26px max(36px,calc((100% - 1280px)/2 + 36px)) 14px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brandbox{display:flex;align-items:center;gap:16px}
+  .logo{height:46px;width:auto;display:block}
   header h1{margin:0;font-size:22px;font-weight:600;letter-spacing:-.2px}
   header .sub{color:var(--mute);font-size:13px;margin-top:3px}
   .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -59,7 +61,7 @@
   .tg{font-size:11.5px;color:var(--mute);padding-left:62px;margin-top:1px}
   .spark{margin-top:8px;height:26px;width:100%}
   .layout{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:26px;align-items:start}
-  .side{position:sticky;top:78px}
+  .side{position:sticky;top:calc(var(--fh,62px) + 16px)}
   @media(max-width:1100px){.layout{grid-template-columns:1fr}.side{position:static}}
   .sidein{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff;box-shadow:0 4px 18px rgba(20,40,80,.06)}
   .sidehead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -77,15 +79,16 @@
   .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
   .panel h3{margin:0 0 10px;font-size:13.5px;font-weight:500;color:var(--mute)}
   .chartbox{position:relative;height:340px}
+  .barsbox.fixed{height:340px}
   .left{padding-bottom:200px}
   th small{display:block;font-weight:400;font-size:10.5px;white-space:normal;max-width:150px;margin-left:auto;line-height:1.25}
   .def{background:var(--soft);border-radius:12px;padding:14px 18px;margin-top:14px;font-size:13px}
-  .tablewrap{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:520px}
+  .tablewrap{background:#fff;border:1px solid var(--line);border-radius:12px}
   table{border-collapse:collapse;width:100%;font-size:12.5px}
   th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-  th{position:sticky;top:0;background:var(--soft);color:var(--mute);font-weight:500;text-align:right}
+  th{position:sticky;top:var(--fh,62px);z-index:3;background:var(--soft);color:var(--mute);font-weight:500;text-align:right}
   th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff}
-  th:first-child{background:var(--soft);z-index:2}
+  th:first-child{background:var(--soft);z-index:4}
   td.g{background:var(--gbg);color:#116b3f}td.a{background:var(--abg);color:#7a5a00}td.r{background:var(--rbg);color:#a32a2a}
   td.n{color:var(--mute)}
   .note{color:var(--mute);font-size:12px;margin-top:22px;max-width:900px}
@@ -100,13 +103,12 @@
   .pgrp .gl{width:54px;font-size:11px;font-weight:600;letter-spacing:1px;color:var(--mute);text-transform:uppercase}
   #ptable th.grp{height:32px;box-sizing:border-box;text-align:center;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink);border-left:1px solid var(--line)}
   #ptable th.grp.kra{background:#eef3f9}
-  #ptable th.h2{top:32px}
+  #ptable th.h2{top:calc(var(--fh,62px) + 32px);white-space:normal;min-width:92px;line-height:1.25;vertical-align:bottom}
   .pick button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font:500 12.5px inherit;color:var(--mute);cursor:pointer}
   .pick button:hover{border-color:#c5cedb}
   .pick button.on{background:var(--brand);border-color:var(--brand);color:#fff}
   .dhead{background:var(--soft);border-radius:12px;padding:12px 16px;margin-bottom:12px;font-size:13px}
   .dhead b{font-weight:600}.dhead .tg{padding-left:0}
-  .dwrap{max-height:640px}
   #dTable tr.tot td{font-weight:600;border-bottom:2px solid var(--line)}
   #dTable tr.hl td{box-shadow:inset 0 2px 0 var(--brand),inset 0 -2px 0 var(--brand);font-weight:600}
   td[data-k]{cursor:pointer}td[data-k]:hover{text-decoration:underline}
@@ -117,9 +119,12 @@
 </head>
 <body>
 <header>
-  <div>
-    <h1>CLSPL KPI / KRA Dashboard</h1>
-    <div class="sub">ILH &amp; LOCAL &middot; Phase 1: Cribb data &middot; <span id="refreshed">loading&hellip;</span></div>
+  <div class="brandbox">
+    <img class="logo" src="https://clspl-tech.github.io/Asset_Management/logo.png" alt="Company logo" onerror="this.style.display='none'">
+    <div>
+      <h1>CLSPL KPI / KRA Dashboard</h1>
+      <div class="sub">ILH &amp; LOCAL &middot; Phase 1: Cribb data &middot; <span id="refreshed">loading&hellip;</span></div>
+    </div>
   </div>
   <div class="actions">
     <a id="tenantBtn" class="btn ghost" target="_blank" rel="noopener">Tenant-level data (Google Sheet)</a>
@@ -134,8 +139,8 @@
   <div id="viewDash">
   <div class="layout">
     <div class="left">
-      <h2>KPIs</h2><div class="grid" id="kpis"></div>
-      <h2>KRAs</h2><div class="grid" id="kras"></div>
+      <h2 id="hK">KPIs</h2><div class="grid" id="kpis"></div>
+      <h2 id="hR">KRAs</h2><div class="grid" id="kras"></div>
     </div>
     <aside class="side"><div class="sidein">
       <div class="sidehead"><h3 id="sideTitle"></h3>
@@ -184,11 +189,11 @@ const CONFIG = {
   sheets: { rows: "", tags: "", meta: "" },
   metricsJson: "metrics.json",
   // Link of the restricted tenant-level Google Sheet (people still need to be approved by Sourabh).
-  tenantSheetUrl: ""
+  tenantSheetUrl: "https://docs.google.com/spreadsheets/d/1BdimJGRNkHcJCoI08eWx5ysgeRKVONK-u08sY99vylk/edit"
 };
 // ====================================================================================
 const RAGCOL = {g:"#1a9a5b",a:"#e0a100",r:"#d64545",n:"#9aa4b5"};
-const state = { sel:{month:new Set(),brand:new Set(),region:new Set(),segment:new Set(),property:new Set()}, metric:null, cmp:new Set(), view:"trend", tab:"viewDash", dmetric:null, viewD:"trend", hlProp:null, scrollHl:false };
+const state = { sel:{month:new Set(),brand:new Set(),region:new Set(),segment:new Set(),property:new Set(),kind:new Set(),metric:new Set()}, metric:null, cmp:new Set(), view:"trend", tab:"viewDash", dmetric:null, viewD:"trend", hlProp:null, scrollHl:false };
 let D = null, MET = [], charts = {};
 
 // ---------- loading ----------
@@ -220,9 +225,12 @@ const monthName = ym => { const [y,mo]=ym.split("-"); return MN[+mo-1]+" "+y; };
 function selLabel(name,set){                         // text shown on a filter button
   if(!set.size) return "All"; const v=[...set].sort();
   if(name==="month") return v.length<=2? v.map(monthName).join(", ") : v.length+" selected";
+  if(name==="metric") return v.length===1? (mDef(v[0])||{label:v[0]}).label : v.length+" selected";
   return v.length===1? v[0] : v.length+" selected";
 }
 const mDef = k => MET.find(m=>m.key===k);
+// metrics that pass the Type (KPI / KRA) and Metric filters; Info metrics (Average Occupied Beds) are never shown on screen
+const visMet = (withInfo=false) => MET.filter(m=>(withInfo||m.kind!=="INFO") && (!state.sel.kind.size||state.sel.kind.has(m.kind)) && (!state.sel.metric.size||state.sel.metric.has(m.key)));
 const isOn = t => (t.Include||"Yes").toLowerCase()!=="no";
 const pick = (set,all)=> set.size? [...set] : all;
 const allMonths = () => D.months.map(m=>m.month);
@@ -255,13 +263,15 @@ const tgtTxt = (m,b)=> m.target[b]==null? "No target set" : `Expected ${m.type==
 
 // ---------- filters UI ----------
 function options(name){
+  if(name==="kind") return [["KPI","KPIs"],["KRA","KRAs"]];
+  if(name==="metric") return MET.filter(m=>m.kind!=="INFO"&&(!state.sel.kind.size||state.sel.kind.has(m.kind))).map(m=>[m.key,m.label]);
   if(name==="month") return allMonths().map(m=>[m,m+(D.months.find(x=>x.month===m).status==="Final"?"":" (month to date)")]);
   const base=D.tags.filter(isOn); let src=base;
   if(name==="property"){ const s=state.sel; src=base.filter(t=>(!s.brand.size||s.brand.has(t.Brand))&&(!s.region.size||s.region.has(t.Region))&&(!s.segment.size||s.segment.has(t.Segment))); }
   const f={brand:"Brand",region:"Region",segment:"Segment",property:"Property"}[name];
   return [...new Set(src.map(t=>t[f]))].sort().map(v=>[v,v]);
 }
-const FILTERS=[["month","Month"],["brand","Brand"],["region","Region"],["segment","Segment"],["property","Property"]];
+const FILTERS=[["month","Month"],["brand","Brand"],["region","Region"],["segment","Segment"],["property","Property"],["kind","Type"],["metric","Metric"]];
 function buildFilters(){
   const el=document.getElementById("filters"); el.innerHTML="";
   FILTERS.forEach(([name,label])=>{
@@ -320,8 +330,11 @@ function card(m,props){
           <div class="sm">${m.kind==="INFO"?"Information":m.kind}${m.lower?" &middot; lower is better":""}</div>${body}</div>`;
 }
 function renderCards(props){
-  const put=(id,kind)=>{ const el=document.getElementById(id); el.innerHTML=MET.filter(m=>m.kind===kind).map(m=>card(m,props)).join("")||'<div class="sm">Nothing for this selection.</div>'; };
-  put("kpis","KPI"); put("kras","KRA");
+  const vm=visMet();
+  const put=(id,hid,kind)=>{ const list=vm.filter(m=>m.kind===kind), el=document.getElementById(id);
+    el.innerHTML=list.map(m=>card(m,props)).join("")||'<div class="sm">Nothing for this selection.</div>';
+    el.hidden=document.getElementById(hid).hidden=!list.length; };
+  put("kpis","hK","KPI"); put("kras","hR","KRA");
   document.querySelectorAll(".card").forEach(c=>c.onclick=()=>{state.metric=c.dataset.k; state.cmp=new Set([c.dataset.k]); render();});
   document.querySelectorAll(".cmp").forEach(l=>l.onclick=e=>e.stopPropagation());
   document.querySelectorAll("input[data-c]").forEach(i=>i.onchange=()=>{          // tick / untick a metric for the overlay chart
@@ -346,15 +359,19 @@ function renderCharts(props,P="",detail=false){
   if(detail){ m=mDef(state.dmetric)||MET[0]; state.dmetric=m.key; }
   else { m=mDef(state.metric)||MET[0]; state.metric=m.key; if(!state.cmp.has(m.key)) state.cmp=new Set([m.key]); }
   const ms=detail? [m] : MET.filter(x=>state.cmp.has(x.key)), single=ms.length===1, selM=monthsSel();
+  const singleProp = props.length===1;                                    // exactly one property: compare its months and its brand
+  const yTop = arr => { const v=arr.filter(x=>x!=null), mx=v.length? Math.max(...v):0;       // axis top with headroom above the highest line
+    return (m.type==="pct" && mx<95)? Math.max(5, mx*1.15) : (m.type==="pct"? 100 : undefined); };
+  const segB=I("seg").querySelector("button[data-v=bars]"); if(segB) segB.textContent = singleProp? "By month" : "By property";
   const months = state.sel.month.size>=2? selM : allMonths();            // 2+ months picked: show only those
   const hl = state.sel.month.size===1? new Set(selM) : new Set();          // 1 month picked: show all, highlight it
   const bsel=brandsShown();
   I("sideTitle").textContent = view==="trend"
       ? (single? `${m.label} - monthly trend` : `${ms.length} metrics - monthly trend`)
-      : `${m.label} - by property`+(state.sel.month.size>=2? ", month on month":"");
+      : (singleProp? `${m.label} - ${props[0].Property}, by month` : `${m.label} - by property`+(state.sel.month.size>=2? ", month on month":""));
   I("sideSub").textContent = view==="trend"
       ? (single? (detail? "Solid line = actual; dashed lines = Expected and Qualifier." : "Tick compare on other cards to overlay them here.") : (bsel.length>1? "Solid line = ILH, dashed line = LOCAL." : "Each colour is one metric."))
-      : (state.sel.month.size>=2? "One bar per selected month ("+monthsSel().map(monthName).join(", ")+"). Pick one month for Green / Amber / Red bars." : (state.sel.month.size===1? "Month: "+monthName(monthsSel()[0]) : "All months combined"));
+      : (singleProp? "One bar per month, coloured Green / Amber / Red. Dashed lines are Expected and Qualifier." : state.sel.month.size>=2? "One bar per selected month ("+monthsSel().map(monthName).join(", ")+"). Pick one month for Green / Amber / Red bars." : (state.sel.month.size===1? "Month: "+monthName(monthsSel()[0]) : "All months combined"));
   // tooltips: percentages rounded to one decimal with a % sign, counts as whole numbers
   const tip={callbacks:{label:c=>{ const raw=(c.chart.options.indexAxis==="y"? c.parsed.x : c.parsed.y); if(raw==null) return null;
       const txt=m.type==="pct"? (+raw).toFixed(1)+"%" : Math.round(raw).toLocaleString("en-IN");
@@ -377,16 +394,19 @@ function renderCharts(props,P="",detail=false){
       ds.push({label:"Expected"+sfx,data:months.map(()=>m.target[b]*k),borderColor:"#6b7689",borderDash:[6,5],pointRadius:0,borderWidth:1.5});
       ds.push({label:"Qualifier"+sfx,data:months.map(()=>m.qualifier[b]*k),borderColor:"#b8c0cc",borderDash:[2,4],pointRadius:0,borderWidth:1.5}); });
   } else ms.forEach((mm,mi)=>{
-    const bs=bsel.filter(b=>mm.brands.includes(b));
+    const bs=bsel.filter(b=>mm.brands.includes(b)&&(!singleProp||b===props[0].Brand));
     bs.forEach((b,bi)=>{
       const col= single? (bi?"#e07b39":"#1f4e78") : PAL[mi%PAL.length];
-      ds.push({label: single? b : (bs.length>1? `${mm.label} (${b})` : mm.label),
+      ds.push({label: single? (singleProp? props[0].Property : b) : (bs.length>1? `${mm.label} (${b})` : mm.label),
         data:months.map(mo=>{const v=agg(mm.key,b,[mo],props).value; return v==null?null:(mm.type==="pct"?v*100:v);}),
         borderColor:col,backgroundColor:col,tension:.25,spanGaps:true,pointRadius:months.map(mo=>hl.has(mo)?8:4),borderDash:(!single&&bi)?[6,4]:[]});
     });
-    if(single) bs.forEach((b,bi)=>{ const t=mm.target[b]; if(t!=null) ds.push({label:b+" Expected",data:months.map(()=>mm.type==="pct"?t*100:t),
+    if(single && singleProp) bs.forEach(b=>{ const all=D.tags.filter(t=>isOn(t)&&t.Brand===b);      // dashed grey line: the whole brand, for comparison
+      ds.push({label:`All ${b} properties`,data:months.map(mo=>{const v=agg(mm.key,b,[mo],all).value; return v==null?null:(mm.type==="pct"?v*100:v);}),
+        borderColor:"#9aa4b5",backgroundColor:"#9aa4b5",borderDash:[3,3],tension:.25,spanGaps:true,pointRadius:2,borderWidth:1.5}); });
+    if(single) bs.forEach((b,bi)=>{ const t=mm.target[b]; if(t!=null) ds.push({label:(singleProp?"":b+" ")+"Expected",data:months.map(()=>mm.type==="pct"?t*100:t),
         borderColor:bi?"#e07b39":"#1f4e78",borderDash:[6,5],pointRadius:0,borderWidth:1.5});
-      const q=mm.qualifier[b]; if(q!=null) ds.push({label:b+" Qualifier",data:months.map(()=>mm.type==="pct"?q*100:q),
+      const q=mm.qualifier[b]; if(q!=null) ds.push({label:(singleProp?"":b+" ")+"Qualifier",data:months.map(()=>mm.type==="pct"?q*100:q),
         borderColor:(bi?"#e07b39":"#1f4e78")+"88",borderDash:[2,4],pointRadius:0,borderWidth:1.5}); });
   });
   if(view==="trend"){                                  // explain what the lines mean
@@ -398,11 +418,11 @@ function renderCharts(props,P="",detail=false){
     const el=I("sideSub");
     if(state.sel.month.size>=2) el.textContent+=" Months shown: "+selM.map(monthName).join(", ")+".";
     else if(state.sel.month.size===1) el.textContent+=" Selected month "+monthName(selM[0])+" is highlighted; pick two or more months to compare just those.";
+    if(singleProp && single && !perProp) el.textContent+=" The grey dashed line is all properties of the same brand.";
   }
   charts[P+"trend"]&&charts[P+"trend"].destroy();
   ds.forEach(d=>d.clip=false);                              // lines on the top or bottom edge are drawn in full, not cut in half
-  const allv=ds.flatMap(d=>d.data).filter(v=>v!=null), dmax=allv.length? Math.max(...allv):0;
-  const yMax = (m.type==="pct" && dmax<95)? Math.max(5, dmax*1.15) : (m.type==="pct"? 100 : undefined);   // headroom above the highest line or Expected / Qualifier line
+  const yMax = yTop(ds.flatMap(d=>d.data));                // headroom above the highest line or Expected / Qualifier line
   charts[P+"trend"]=new Chart(I("trend"),{type:"line",data:{labels:months,datasets:ds},
      options:{maintainAspectRatio:false,animation:false,plugins:{tooltip:tip,legend:{position:"bottom",labels:{boxWidth:12,font:{size:11}}}},
               layout:{padding:{top:12,right:10}},
@@ -412,8 +432,17 @@ function renderCharts(props,P="",detail=false){
   const multiM = state.sel.month.size>=2, pctv=v=>v==null?null:(m.type==="pct"?v*100:v);
   const SHADES=["#c6d6e8","#93b3d4","#5f8fbf","#3a6ea5","#1f4e78","#12304f"];
   const shade=(k,n)=>SHADES[Math.round(k*(SHADES.length-1)/Math.max(1,n-1))];
-  let barData;
-  if(multiM){                                                // grouped bars: one bar per selected month for every property
+  let barData, barType="bar", barAxis="y", barScales={x:{beginAtZero:true,ticks:{callback:v=>m.type==="pct"?Math.round(v)+"%":v}}};
+  I("barsBox").classList.toggle("fixed",singleProp);
+  if(singleProp){                                            // one property: a column per month, plus Expected / Qualifier lines
+    const t=props[0], vals=months.map(mo=>agg(m.key,t.Brand,[mo],[t]).value), tg=m.target[t.Brand], ql=m.qualifier[t.Brand];
+    const dsb=[{type:"bar",label:"",data:vals.map(pctv),backgroundColor:vals.map(v=>RAGCOL[rag(m,t.Brand,v)]),maxBarThickness:64,order:2}];
+    if(tg!=null) dsb.push({type:"line",label:"Expected",data:months.map(()=>pctv(tg)),borderColor:"#6b7689",borderDash:[6,5],pointRadius:0,borderWidth:1.5,order:1});
+    if(ql!=null) dsb.push({type:"line",label:"Qualifier",data:months.map(()=>pctv(ql)),borderColor:"#b8c0cc",borderDash:[2,4],pointRadius:0,borderWidth:1.5,order:1});
+    barData={labels:months.map(monthName),datasets:dsb}; barAxis="x";
+    barScales={y:{beginAtZero:true,max:yTop(dsb.flatMap(d=>d.data)),ticks:{callback:v=>m.type==="pct"?Math.round(v)+"%":v}},
+               x:{ticks:{color:c=>hl.has(months[c.index])?"#1f4e78":"#6b7689",font:c=>({weight:hl.has(months[c.index])?"700":"400"})}}};
+  } else if(multiM){                                                // grouped bars: one bar per selected month for every property
     const rows=props.filter(t=>m.brands.includes(t.Brand)).map(t=>({p:t.Property,vals:selM.map(mo=>agg(m.key,t.Brand,[mo],[t]).value)}))
                     .filter(r=>r.vals.some(v=>v!=null));
     const last=r=>{for(let k=r.vals.length-1;k>=0;k--) if(r.vals[k]!=null) return r.vals[k]; return 0;};
@@ -427,9 +456,10 @@ function renderCharts(props,P="",detail=false){
     barData={labels:rows.map(r=>r.p),datasets:[{data:rows.map(r=>pctv(r.v)),backgroundColor:rows.map(r=>RAGCOL[rag(m,r.b,r.v)])}]};
   }
   charts[P+"bars"]&&charts[P+"bars"].destroy();
-  charts[P+"bars"]=new Chart(I("bars"),{type:"bar",data:barData,
-     options:{indexAxis:"y",maintainAspectRatio:false,animation:false,plugins:{tooltip:tip,legend:{display:multiM,position:"bottom",labels:{boxWidth:12,font:{size:11}}}},
-              scales:{x:{beginAtZero:true,ticks:{callback:v=>m.type==="pct"?Math.round(v)+"%":v}}}}});
+  charts[P+"bars"]=new Chart(I("bars"),{type:barType,data:barData,
+     options:{indexAxis:barAxis,maintainAspectRatio:false,animation:false,layout:{padding:{top:12,right:10}},
+              plugins:{tooltip:tip,legend:{display:multiM||singleProp,position:"bottom",labels:{boxWidth:12,font:{size:11},filter:i=>!!i.text}}},
+              scales:barScales}});
   const bs=bsel.filter(b=>m.brands.includes(b)).map(b=>`<b>${b}:</b> ${m.definition[b]}`).join("<br>");
   I("def").innerHTML=`<b>${m.label}</b> - how it is calculated<br>${bs}`;
   applyView(P,detail);
@@ -439,7 +469,7 @@ document.getElementById("d_seg").addEventListener("click",e=>{const b=e.target.c
 
 // ---------- property table ----------
 function renderTable(props){
-  const mets=MET.filter(m=>m.kind!=="INFO"&&m.brands.some(b=>brandsShown().includes(b)));
+  const mets=visMet().filter(m=>m.brands.some(b=>brandsShown().includes(b)));
   const nK=mets.filter(m=>m.kind==="KPI").length, nR=mets.filter(m=>m.kind==="KRA").length;     // group heading row: KPIs then KRAs
   let h=`<tr><th></th><th></th>${nK?`<th class="grp" colspan="${nK}">KPIs</th>`:""}${nR?`<th class="grp kra" colspan="${nR}">KRAs</th>`:""}</tr>`+
         `<tr><th class="h2">Property</th><th class="h2">Brand</th>${mets.map(m=>`<th class="h2">${m.label}</th>`).join("")}</tr>`;
@@ -472,10 +502,10 @@ const ndFull=(m,b)=>((NUMDEN[m.key]||{})[b])||["",""];
 
 // ---------- Details tab: numerator, denominator and colour per property ----------
 function renderDetail(props){
-  const sel=MET.filter(m=>m.brands.some(b=>brandsShown().includes(b)));
+  const sel=visMet().filter(m=>m.brands.some(b=>brandsShown().includes(b)));
   if(!sel.some(m=>m.key===state.dmetric)) state.dmetric=(sel[0]||MET[0]).key;
   const m=mDef(state.dmetric), selM=monthsSel();
-  document.getElementById("dPick").innerHTML=[["KPI","KPIs"],["KRA","KRAs"],["INFO","Info"]].map(([k,t])=>{
+  document.getElementById("dPick").innerHTML=[["KPI","KPIs"],["KRA","KRAs"]].map(([k,t])=>{
     const g=sel.filter(x=>x.kind===k); return g.length? `<div class="pgrp"><span class="gl">${t}</span>`+g.map(x=>`<button data-k="${x.key}" class="${x.key===m.key?"on":""}">${esc(x.label)}</button>`).join("")+`</div>` : ""; }).join("");
   document.querySelectorAll("#dPick button").forEach(b=>b.onclick=()=>{state.dmetric=b.dataset.k; state.hlProp=null; render();});
   const bs=brandsShown().filter(b=>m.brands.includes(b));
@@ -501,12 +531,19 @@ function renderDetail(props){
 // ---------- main render ----------
 function render(){
   refreshFilters();
-  const props=activeTags();
+  const props=activeTags(), vm=visMet();
+  if(vm.length){                                          // the selected metric and compare set must still pass the Type / Metric filters
+    if(!vm.some(m=>m.key===state.metric)) state.metric=vm[0].key;
+    state.cmp=new Set([...state.cmp].filter(k=>vm.some(m=>m.key===k))); if(!state.cmp.size) state.cmp.add(state.metric);
+  }
   document.getElementById("chips").innerHTML=monthsSel().map(mo=>{const s=D.months.find(x=>x.month===mo).status;return `<span class="chip ${s==="Final"?"":"mtd"}">${mo} &middot; ${s}</span>`;}).join("")+
      `<span class="chip">${props.length} properties</span>`;
   if(state.tab==="viewDash"){ renderCards(props); renderCharts(props); renderTable(props); }
   else if(state.tab==="viewDetail") renderDetail(props);
+  setFH();
 }
+function setFH(){ const f=document.getElementById("filters"); document.documentElement.style.setProperty("--fh",(f.hidden?0:f.offsetHeight)+"px"); }   // table headings stick just under the filter bar
+window.addEventListener("resize",setFH);
 function showTab(id){                                        // switch tab; only the visible tab is drawn (charts need a visible box)
   state.tab=id;
   document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.v===id));
@@ -523,8 +560,9 @@ async function downloadExcel(){
     const props=activeTags(), months=monthsSel(), wb=new ExcelJS.Workbook(); wb.creator="CLSPL KPI dashboard";
     const FILL={g:"FFC6EFCE",a:"FFFFEB9C",r:"FFFFC7CE",n:"FFEDEFF3"}, HEAD={type:"pattern",pattern:"solid",fgColor:{argb:"FF1F4E78"}};
     const head=(ws,row)=>{row.eachCell(c=>{c.fill=HEAD;c.font={bold:true,color:{argb:"FFFFFFFF"}};c.alignment={horizontal:"center",wrapText:true};});};
+    const xm=visMet(!state.sel.kind.size&&!state.sel.metric.size);        // Excel keeps Info metrics only when no Type / Metric filter is set
     const metricRows=(list,brandOf)=>{ const out=[];
-      MET.forEach(m=>{ const bs=brandOf? [brandOf].filter(b=>m.brands.includes(b)) : brandsShown().filter(b=>m.brands.includes(b));
+      xm.forEach(m=>{ const bs=brandOf? [brandOf].filter(b=>m.brands.includes(b)) : brandsShown().filter(b=>m.brands.includes(b));
         bs.forEach(b=>{const a=agg(m.key,b,months,list); if(a.n===0)return; const c=rag(m,b,a.value);
           out.push({m,b,a,c});});}); return out; };
     const fill=(ws,rows)=>{ ws.addRow(["Metric","Type","Brand","Value","Expected","Qualifier","Status","Numerator","Denominator"]); head(ws,ws.lastRow);
@@ -547,7 +585,7 @@ async function downloadExcel(){
     const dx=wb.addWorksheet("Details"); dx.addRow(["Numerator and denominator by metric and property"]).font={bold:true,size:14};
     dx.addRow([`Months: ${months.join(", ")}`]); dx.addRow([]);
     dx.addRow(["Metric","Brand","Property","Numerator","Denominator","Value","Expected","Qualifier","Status","Numerator is","Denominator is"]); head(dx,dx.lastRow);
-    MET.forEach(m=>{ [...props].filter(t=>m.brands.includes(t.Brand)).sort((x,y)=>x.Brand.localeCompare(y.Brand)||x.Property.localeCompare(y.Property)).forEach(t=>{
+    xm.forEach(m=>{ [...props].filter(t=>m.brands.includes(t.Brand)).sort((x,y)=>x.Brand.localeCompare(y.Brand)||x.Property.localeCompare(y.Property)).forEach(t=>{
       const a=agg(m.key,t.Brand,months,[t]); if(a.n===0) return; const c=rag(m,t.Brand,a.value);
       const r=dx.addRow([m.label,t.Brand,t.Property,m.type==="pct"?a.num:"",m.type==="pct"?a.den:"",a.value,m.target[t.Brand]??"",m.qualifier[t.Brand]??"",lab[c],ndFull(m,t.Brand)[0],ndFull(m,t.Brand)[1]]);
       r.getCell(6).numFmt=m.type==="pct"?"0.0%":"0.0"; if(m.type==="pct"){r.getCell(7).numFmt="0%";r.getCell(8).numFmt="0%";}
@@ -561,7 +599,7 @@ async function downloadExcel(){
       fill(s,metricRows([t],t.Brand));
       s.addRow([]); const hr=s.addRow(["Monthly trend",...allMonths()]); head(s,hr);
       const cv=document.createElement("canvas"); cv.width=760; cv.height=320; const ds=[];
-      MET.filter(m=>m.type==="pct"&&m.brands.includes(t.Brand)).forEach((m,ix)=>{
+      xm.filter(m=>m.type==="pct"&&m.brands.includes(t.Brand)).forEach((m,ix)=>{
         const vals=allMonths().map(mo=>agg(m.key,t.Brand,[mo],[t]).value); if(vals.every(v=>v==null))return;
         const r=s.addRow([m.label,...vals]); for(let c=2;c<=vals.length+1;c++) r.getCell(c).numFmt="0.0%";
         ds.push({label:m.label,data:vals.map(v=>v==null?null:v*100),tension:.25,spanGaps:true}); });
@@ -598,8 +636,11 @@ function renderReadme(){
       Where ILH and LOCAL define a metric differently, the brands are shown separately and no combined figure is given.</p></div>
     <div class="rd"><h3>Details tab</h3>
       <p>Shows the numerator and the denominator behind every percentage, per property and as a total per brand, with the same Green / Amber / Red colours,
-      trend line and by-property bars. Clicking a value in the property table on the Dashboard tab opens it on that metric and property. Average Occupied Beds is
-      information only and is shown here, not on the Dashboard tab.</p></div>
+      trend line and by-property bars. Clicking a value in the property table on the Dashboard tab opens it on that metric and property.</p></div>
+    <div class="rd"><h3>Filters</h3>
+      <p>Month, Brand, Region, Segment and Property can each take several values. Type narrows the page to KPIs, KRAs or both, and Metric narrows it to chosen metrics.
+      All tabs and the Excel download follow the same selection. With exactly one property selected, the charts show that property month by month, with the
+      average of its brand as a grey dashed line.</p></div>
     <div class="rd"><h3>Colours</h3>
       <p>Green meets Expected. Amber meets Qualifier. Red is below Qualifier. Grey has no target or no data. For lower-is-better metrics the comparison is reversed.</p></div>`;
   const perMetric = MET.map(m=>{
@@ -621,7 +662,7 @@ document.getElementById("tabs").addEventListener("click", e=>{
     await load();
     document.getElementById("refreshed").textContent="Last refreshed "+(D.generated? new Date(D.generated).toLocaleString():"unknown");
     const tb=document.getElementById("tenantBtn");
-    if(CONFIG.tenantSheetUrl){tb.href=CONFIG.tenantSheetUrl;} else {tb.setAttribute("aria-disabled","true");tb.title="Tenant-level sheet link not set yet";tb.onclick=e=>e.preventDefault();}
+    if(CONFIG.tenantSheetUrl){tb.href=CONFIG.tenantSheetUrl;tb.title="Opens the restricted tenant-level Google Sheet. Only people approved by Sourabh can open it.";} else {tb.setAttribute("aria-disabled","true");tb.title="Tenant-level sheet link not set yet";tb.onclick=e=>e.preventDefault();}
     document.getElementById("xlsBtn").onclick=downloadExcel;
     buildFilters(); state.metric=(MET.find(m=>m.kind==="KPI")||MET[0]).key; state.cmp=new Set([state.metric]);
     state.sel.month.add(allMonths().slice(-1)[0]);               // start on the latest month
