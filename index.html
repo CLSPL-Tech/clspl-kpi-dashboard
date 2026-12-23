@@ -167,17 +167,24 @@ function parseCSV(text){            // small CSV reader: handles quoted cells an
 }
 async function getText(u){const r=await fetch(u);if(!r.ok)throw new Error(u+" -> "+r.status);return r.text();}
 async function load(){
-  MET = (await (await fetch(CONFIG.metricsJson)).json());
+  MET = (await (await fetch(CONFIG.metricsJson,{cache:"no-cache"})).json());
   if(CONFIG.sheets.rows){
     const [rows,tags,meta]=await Promise.all([CONFIG.sheets.rows,CONFIG.sheets.tags,CONFIG.sheets.meta].map(getText)).then(a=>a.map(parseCSV));
     const num=x=>({...x,num:+x.num,den:+x.den});
     const m={}; rows.forEach(r=>m[r.month]={month:r.month,status:r.status});
     const gen=(meta.find(x=>x.key==="generated")||{}).value||"";
     D={generated:gen,months:Object.values(m).sort((a,b)=>a.month.localeCompare(b.month)),tags,rows:rows.map(num)};
-  } else D = await (await fetch(CONFIG.dataJson)).json();
+  } else D = await (await fetch(CONFIG.dataJson,{cache:"no-cache"})).json();
 }
 
 // ---------- maths ----------
+const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const monthName = ym => { const [y,mo]=ym.split("-"); return MN[+mo-1]+" "+y; };       // "2026-11" -> "Nov 2026"
+function selLabel(name,set){                         // text shown on a filter button
+  if(!set.size) return "All"; const v=[...set].sort();
+  if(name==="month") return v.length<=2? v.map(monthName).join(", ") : v.length+" selected";
+  return v.length===1? v[0] : v.length+" selected";
+}
 const mDef = k => MET.find(m=>m.key===k);
 const isOn = t => (t.Include||"Yes").toLowerCase()!=="no";
 const pick = (set,all)=> set.size? [...set] : all;
@@ -237,7 +244,7 @@ function refreshFilters(){
     const w=document.querySelector(`.ms[data-name=${name}]`), b=w.querySelector("button"), p=w.querySelector(".pop");
     const opts=options(name), set=state.sel[name];
     [...set].forEach(v=>{ if(!opts.some(o=>o[0]===v)) set.delete(v); });      // drop selections that no longer exist
-    b.innerHTML=`${label}: <b>${set.size? set.size+" selected":"All"}</b>`;
+    b.innerHTML=`${label}: <b>${esc(selLabel(name,set))}</b>`;
     const open=p.classList.contains("open");
     p.innerHTML=`<div class="tools"><a data-a="all">Select all</a><a data-a="none">Clear</a></div>`+
       opts.map(([v,t])=>`<label><input type="checkbox" value="${v.replace(/"/g,"&quot;")}" ${set.has(v)?"checked":""}> ${t}</label>`).join("");
@@ -299,14 +306,16 @@ function applyView(){                                     // show the trend or t
 function renderCharts(props){
   const m=mDef(state.metric)||MET[0]; state.metric=m.key;
   if(!state.cmp.has(m.key)) state.cmp=new Set([m.key]);
-  const ms=MET.filter(x=>state.cmp.has(x.key)), single=ms.length===1, months=allMonths();
+  const ms=MET.filter(x=>state.cmp.has(x.key)), single=ms.length===1, selM=monthsSel();
+  const months = state.sel.month.size>=2? selM : allMonths();            // 2+ months picked: show only those
+  const hl = state.sel.month.size===1? new Set(selM) : new Set();          // 1 month picked: show all, highlight it
   const bsel=brandsShown();
   document.getElementById("sideTitle").textContent = state.view==="trend"
       ? (single? `${m.label} - monthly trend` : `${ms.length} metrics - monthly trend`)
-      : `${m.label} - by property`;
+      : `${m.label} - by property`+(state.sel.month.size>=2? ", month on month":"");
   document.getElementById("sideSub").textContent = state.view==="trend"
       ? (single? "Tick compare on other cards to overlay them here." : (bsel.length>1? "Solid line = ILH, dashed line = LOCAL." : "Each colour is one metric."))
-      : `Months: ${monthsSel().join(", ")}`;
+      : (state.sel.month.size>=2? "One bar per selected month ("+monthsSel().map(monthName).join(", ")+"). Pick one month for Green / Amber / Red bars." : (state.sel.month.size===1? "Month: "+monthName(monthsSel()[0]) : "All months combined"));
   // trend: one line per metric and brand
   const ds=[]; const nOpts=options("property").length, psel=state.sel.property.size;
   const perProp = single && psel>=2 && psel<nOpts;          // 2+ properties picked (but not all): one line per property
@@ -318,7 +327,7 @@ function renderCharts(props){
       const data=months.map(mo=>{const v=agg(m.key,t.Brand,[mo],[t]).value; return v==null?null:(m.type==="pct"?v*100:v);});
       if(data.every(v=>v==null)){info.nodata++; return;}
       const col=PAL[info.shown%PAL.length]; info.shown++;
-      ds.push({label:t.Property,data,borderColor:col,backgroundColor:col,tension:.25,spanGaps:true,pointRadius:3.5});
+      ds.push({label:t.Property,data,borderColor:col,backgroundColor:col,tension:.25,spanGaps:true,pointRadius:months.map(mo=>hl.has(mo)?8:3.5)});
     });
     const bset=[...new Set(list.map(t=>t.Brand))].filter(b=>m.target[b]!=null);
     bset.forEach(b=>{ const sfx=bset.length>1?` (${b})`:"", k=m.type==="pct"?100:1;
@@ -330,7 +339,7 @@ function renderCharts(props){
       const col= single? (bi?"#e07b39":"#1f4e78") : PAL[mi%PAL.length];
       ds.push({label: single? b : (bs.length>1? `${mm.label} (${b})` : mm.label),
         data:months.map(mo=>{const v=agg(mm.key,b,[mo],props).value; return v==null?null:(mm.type==="pct"?v*100:v);}),
-        borderColor:col,backgroundColor:col,tension:.25,spanGaps:true,pointRadius:4,borderDash:(!single&&bi)?[6,4]:[]});
+        borderColor:col,backgroundColor:col,tension:.25,spanGaps:true,pointRadius:months.map(mo=>hl.has(mo)?8:4),borderDash:(!single&&bi)?[6,4]:[]});
     });
     if(single) bs.forEach((b,bi)=>{ const t=mm.target[b]; if(t!=null) ds.push({label:b+" Expected",data:months.map(()=>mm.type==="pct"?t*100:t),
         borderColor:bi?"#e07b39":"#1f4e78",borderDash:[6,5],pointRadius:0,borderWidth:1.5});
@@ -342,18 +351,38 @@ function renderCharts(props){
     if(perProp) el.textContent=`One line per selected property (${info.shown} shown`+(info.nodata?`, ${info.nodata} with no data`:"")+(info.total-info.shown-info.nodata>0?`, first 12 only`:"")+`). Select all or none for the combined line.`;
     else if(!single && psel>=2 && psel<nOpts) el.textContent+=" Properties are combined here; pick one metric to see a line per property.";
   }
+  if(state.view==="trend"){                                  // say which months the chart covers
+    const el=document.getElementById("sideSub");
+    if(state.sel.month.size>=2) el.textContent+=" Months shown: "+selM.map(monthName).join(", ")+".";
+    else if(state.sel.month.size===1) el.textContent+=" Selected month "+monthName(selM[0])+" is highlighted; pick two or more months to compare just those.";
+  }
   charts.trend&&charts.trend.destroy();
   charts.trend=new Chart(document.getElementById("trend"),{type:"line",data:{labels:months,datasets:ds},
      options:{maintainAspectRatio:false,animation:false,plugins:{legend:{position:"bottom",labels:{boxWidth:12,font:{size:11}}}},
-              scales:{y:{beginAtZero:true,ticks:{callback:v=>m.type==="pct"?v+"%":v}}}}});
+              scales:{y:{beginAtZero:true,ticks:{callback:v=>m.type==="pct"?v+"%":v}},
+              x:{ticks:{color:c=>hl.has(months[c.index])?"#1f4e78":"#6b7689",font:c=>({weight:hl.has(months[c.index])?"700":"400"})}}}}});
   // by property: primary metric only, box grows with the number of properties and scrolls
-  const rows=props.filter(t=>m.brands.includes(t.Brand)).map(t=>{const a=agg(m.key,t.Brand,monthsSel(),[t]);return {p:t.Property,b:t.Brand,v:a.value};}).filter(r=>r.v!=null);
-  rows.sort((a,b)=>m.lower? a.v-b.v : b.v-a.v);
-  document.getElementById("barsBox").style.height=Math.max(300,rows.length*24+50)+"px";
+  const multiM = state.sel.month.size>=2, pctv=v=>v==null?null:(m.type==="pct"?v*100:v);
+  const SHADES=["#c6d6e8","#93b3d4","#5f8fbf","#3a6ea5","#1f4e78","#12304f"];
+  const shade=(k,n)=>SHADES[Math.round(k*(SHADES.length-1)/Math.max(1,n-1))];
+  let barData;
+  if(multiM){                                                // grouped bars: one bar per selected month for every property
+    const rows=props.filter(t=>m.brands.includes(t.Brand)).map(t=>({p:t.Property,vals:selM.map(mo=>agg(m.key,t.Brand,[mo],[t]).value)}))
+                    .filter(r=>r.vals.some(v=>v!=null));
+    const last=r=>{for(let k=r.vals.length-1;k>=0;k--) if(r.vals[k]!=null) return r.vals[k]; return 0;};
+    rows.sort((a,b)=>m.lower? last(a)-last(b) : last(b)-last(a));
+    document.getElementById("barsBox").style.height=Math.max(300,rows.length*(selM.length*15+14)+60)+"px";
+    barData={labels:rows.map(r=>r.p),datasets:selM.map((mo,k)=>({label:monthName(mo),data:rows.map(r=>pctv(r.vals[k])),backgroundColor:shade(k,selM.length)}))};
+  } else {                                                   // one bar per property, coloured Green / Amber / Red
+    const rows=props.filter(t=>m.brands.includes(t.Brand)).map(t=>{const a=agg(m.key,t.Brand,selM,[t]);return {p:t.Property,b:t.Brand,v:a.value};}).filter(r=>r.v!=null);
+    rows.sort((a,b)=>m.lower? a.v-b.v : b.v-a.v);
+    document.getElementById("barsBox").style.height=Math.max(300,rows.length*24+50)+"px";
+    barData={labels:rows.map(r=>r.p),datasets:[{data:rows.map(r=>pctv(r.v)),backgroundColor:rows.map(r=>RAGCOL[rag(m,r.b,r.v)])}]};
+  }
   charts.bars&&charts.bars.destroy();
-  charts.bars=new Chart(document.getElementById("bars"),{type:"bar",data:{labels:rows.map(r=>r.p),datasets:[{data:rows.map(r=>m.type==="pct"?r.v*100:r.v),
-     backgroundColor:rows.map(r=>RAGCOL[rag(m,r.b,r.v)])}]},
-     options:{indexAxis:"y",maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{callback:v=>m.type==="pct"?v+"%":v}}}}});
+  charts.bars=new Chart(document.getElementById("bars"),{type:"bar",data:barData,
+     options:{indexAxis:"y",maintainAspectRatio:false,animation:false,plugins:{legend:{display:multiM,position:"bottom",labels:{boxWidth:12,font:{size:11}}}},
+              scales:{x:{beginAtZero:true,ticks:{callback:v=>m.type==="pct"?v+"%":v}}}}});
   const bs=bsel.filter(b=>m.brands.includes(b)).map(b=>`<b>${b}:</b> ${m.definition[b]}`).join("<br>");
   document.getElementById("def").innerHTML=`<b>${m.label}</b> - how it is calculated<br>${bs}`;
   applyView();
