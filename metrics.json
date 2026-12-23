@@ -1,1 +1,220 @@
-[{"key": "COLL", "label": "Collection Efficiency", "kind": "KPI", "brands": ["ILH", "LOCAL"], "lower": false, "combinable": false, "type": "pct", "target": {"ILH": 0.85, "LOCAL": 0.95}, "qualifier": {"ILH": 0.75, "LOCAL": 0.9}, "definition": {"ILH": "Amount collected against the month's invoices (whole month, due month basis, any payment date) / total dues invoiced for the month. Collections are capped at each tenant's dues.", "LOCAL": "Amount collected by the 5th of the month against the month's invoices / total dues invoiced for the month. Collections are capped at each tenant's dues."}, "source": "Raw tenant report columns: Amount Collected - Due Amount, Amount Collected - Paid Amount, Amount Collected - Paid Date.", "formula": "Per tenant: collected = sum of the month's payments, capped at that tenant's total dues (ILH: every payment of the month; LOCAL: only payments dated on or before the 5th). Collection Efficiency = sum of collected / sum of dues (Due Amount of the month's invoices)."}, {"key": "DIGI", "label": "Digital Payment Adoption", "kind": "KPI", "brands": ["ILH", "LOCAL"], "lower": false, "combinable": true, "type": "pct", "target": {"ILH": 0.95, "LOCAL": 0.95}, "qualifier": {"ILH": 0.8, "LOCAL": 0.8}, "definition": {"ILH": "App payments / total collections (transaction counts).", "LOCAL": "Online and auto-pay payments / total collections (transaction counts)."}, "source": "Raw tenant report columns: Transactions - App Payments Count, Transactions - Total Count.", "formula": "Digital Payment Adoption = sum of App Payments Count / sum of Total Count of transactions."}, {"key": "EXT", "label": "Stay Extension Rate", "kind": "KPI", "brands": ["LOCAL"], "lower": false, "combinable": false, "type": "pct", "target": {"LOCAL": 0.6}, "qualifier": {"LOCAL": 0.4}, "definition": {"LOCAL": "Stay extensions / total move-outs due in the period."}, "source": "Raw tenant report columns: Occupied Beds - Planned Move-Out, Occupied Beds - Extended.", "formula": "Denominator = tenants whose planned move-out date falls inside the period. Numerator = those tenants with Extended = Yes. Stay Extension Rate = numerator / denominator."}, {"key": "SUB", "label": "Upsell and Subscription Adoption", "kind": "KRA", "brands": ["ILH", "LOCAL"], "lower": false, "combinable": true, "type": "pct", "target": {}, "qualifier": {}, "definition": {"ILH": "Bed-linked tenants with a food or laundry subscription / bed-linked tenants.", "LOCAL": "Bed-linked tenants with a food or laundry subscription / bed-linked tenants."}, "source": "Raw tenant report columns: Bed Linked, Subscription - Food, Subscription - Laundry.", "formula": "Numerator = bed-linked tenants with Food = Yes or Laundry = Yes (food and laundry only). Denominator = bed-linked tenants. No target is set."}, {"key": "SD", "label": "Security Deposit Coverage", "kind": "KRA", "brands": ["ILH", "LOCAL"], "lower": false, "combinable": true, "type": "pct", "target": {"ILH": 1.0, "LOCAL": 1.0}, "qualifier": {"ILH": 0.9, "LOCAL": 0.85}, "definition": {"ILH": "Bed-linked tenants with the full security deposit collected / bed-linked tenants where a deposit applies.", "LOCAL": "Bed-linked tenants with the full security deposit collected / bed-linked tenants where a deposit applies."}, "source": "Raw tenant report columns: Bed Linked, Security Deposit - Rate Card, Security Deposit - Collected, Security Deposit - Fully Collected.", "formula": "Denominator = bed-linked tenants where a deposit applies (rate card or collected amount is not zero). Numerator = those with Fully Collected = Yes."}, {"key": "PDR", "label": "Recovery Rate on Past Dues", "kind": "KRA", "brands": ["ILH", "LOCAL"], "lower": false, "combinable": true, "type": "pct", "target": {"ILH": 0.85, "LOCAL": 0.8}, "qualifier": {"ILH": 0.6, "LOCAL": 0.55}, "definition": {"ILH": "Past dues recovered this month / the month's invoices not paid as per schedule.", "LOCAL": "Past dues recovered this month / the month's invoices not paid as per schedule."}, "source": "Raw tenant report columns: Past Dues - Past Due Recovered This Month, Amount Collected - Due Amount, Amount Collected - Dues Paid as per Schedule.", "formula": "Numerator = past dues recovered this month (amount). Denominator = the month's dues that were not paid as per schedule (total Due Amount minus the invoices flagged Yes for Dues Paid as per Schedule)."}, {"key": "TAT", "label": "Ticket Resolution TAT (48 hrs)", "kind": "KRA", "brands": ["ILH", "LOCAL"], "lower": false, "combinable": true, "type": "pct", "target": {"ILH": 0.9, "LOCAL": 0.85}, "qualifier": {"ILH": 0.7, "LOCAL": 0.65}, "definition": {"ILH": "Tickets closed within 48 hours of being opened / total tickets.", "LOCAL": "Tickets closed within 48 hours of being opened / total tickets."}, "source": "Raw tenant report columns: Tickets - Open Date, Tickets - Close Date, Tickets - Status, Tickets - Count.", "formula": "Numerator = tickets that are not open and were closed within 48 hours of their open time. Denominator = Tickets - Count (all tickets)."}, {"key": "REPEAT", "label": "Repeat Ticket Rate", "kind": "KRA", "brands": ["ILH", "LOCAL"], "lower": true, "combinable": true, "type": "pct", "target": {"ILH": 0.05, "LOCAL": 0.05}, "qualifier": {"ILH": 0.12, "LOCAL": 0.12}, "definition": {"ILH": "Reopened tickets / total tickets (lower is better).", "LOCAL": "Reopened tickets / total tickets (lower is better)."}, "source": "Raw tenant report columns: Tickets - Status, Tickets - Count.", "formula": "Numerator = tickets with status Reopened. Denominator = Tickets - Count. Lower is better: green at or below Expected, amber at or below Qualifier, red above."}, {"key": "OCCBEDS", "label": "Average Occupied Beds", "kind": "INFO", "brands": ["ILH", "LOCAL"], "lower": false, "combinable": true, "type": "count", "target": {}, "qualifier": {}, "definition": {"ILH": "Occupied bed-nights / days in the period. A bed counts as occupied from move-in through move-out day, both included.", "LOCAL": "Occupied bed-nights / days in the period. A bed counts as occupied from move-in through move-out day, both included."}, "source": "Raw tenant report columns: Bed Linked, Occupied Beds - Actual Move-In, Occupied Beds - Actual Move-Out.", "formula": "Per bed-linked tenant, occupied bed-nights = days from move-in through move-out day (both included), counted only inside the period. Average Occupied Beds = bed-nights / days in the period. Several properties add up their averages; several months give total bed-nights / total days. Shown as information only (no target)."}]
+[
+ {
+  "key": "COLL",
+  "label": "Collection Efficiency",
+  "kind": "KPI",
+  "brands": [
+   "ILH",
+   "LOCAL"
+  ],
+  "lower": false,
+  "combinable": false,
+  "type": "pct",
+  "target": {
+   "ILH": 0.85,
+   "LOCAL": 0.95
+  },
+  "qualifier": {
+   "ILH": 0.75,
+   "LOCAL": 0.9
+  },
+  "definition": {
+   "ILH": "Amount collected against the month's invoices (whole month, due month basis, any payment date) / total dues invoiced for the month. Collections are capped at each tenant's dues.",
+   "LOCAL": "Amount collected by the 5th of the month against the month's invoices / total dues invoiced for the month. Collections are capped at each tenant's dues."
+  },
+  "source": "Raw tenant report columns: Amount Collected - Due Amount, Amount Collected - Paid Amount, Amount Collected - Paid Date.",
+  "formula": "Per tenant: collected = sum of the month's payments, capped at that tenant's total dues (ILH: every payment of the month; LOCAL: only payments dated on or before the 5th). Collection Efficiency = sum of collected / sum of dues (Due Amount of the month's invoices)."
+ },
+ {
+  "key": "DIGI",
+  "label": "Digital Payment Adoption",
+  "kind": "KPI",
+  "brands": [
+   "ILH",
+   "LOCAL"
+  ],
+  "lower": false,
+  "combinable": true,
+  "type": "pct",
+  "target": {
+   "ILH": 0.95,
+   "LOCAL": 0.95
+  },
+  "qualifier": {
+   "ILH": 0.8,
+   "LOCAL": 0.8
+  },
+  "definition": {
+   "ILH": "App payments / total collections (transaction counts).",
+   "LOCAL": "Online and auto-pay payments / total collections (transaction counts)."
+  },
+  "source": "Raw tenant report columns: Transactions - App Payments Count, Transactions - Total Count.",
+  "formula": "Digital Payment Adoption = sum of App Payments Count / sum of Total Count of transactions."
+ },
+ {
+  "key": "EXT",
+  "label": "Stay Extension Rate",
+  "kind": "KPI",
+  "brands": [
+   "LOCAL"
+  ],
+  "lower": false,
+  "combinable": false,
+  "type": "pct",
+  "target": {
+   "LOCAL": 0.6
+  },
+  "qualifier": {
+   "LOCAL": 0.4
+  },
+  "definition": {
+   "LOCAL": "Stay extensions / total move-outs due in the period."
+  },
+  "source": "Raw tenant report columns: Occupied Beds - Planned Move-Out, Occupied Beds - Extended.",
+  "formula": "Denominator = tenants whose planned move-out date falls inside the period. Numerator = those tenants with Extended = Yes. Stay Extension Rate = numerator / denominator."
+ },
+ {
+  "key": "SUB",
+  "label": "Upsell and Subscription Adoption",
+  "kind": "KRA",
+  "brands": [
+   "ILH",
+   "LOCAL"
+  ],
+  "lower": false,
+  "combinable": true,
+  "type": "pct",
+  "target": {},
+  "qualifier": {},
+  "definition": {
+   "ILH": "Bed-linked tenants with a food or laundry subscription / bed-linked tenants.",
+   "LOCAL": "Bed-linked tenants with a food or laundry subscription / bed-linked tenants."
+  },
+  "source": "Raw tenant report columns: Bed Linked, Subscription - Food, Subscription - Laundry.",
+  "formula": "Numerator = bed-linked tenants with Food = Yes or Laundry = Yes (food and laundry only). Denominator = bed-linked tenants. No target is set."
+ },
+ {
+  "key": "SD",
+  "label": "Security Deposit Coverage",
+  "kind": "KRA",
+  "brands": [
+   "ILH",
+   "LOCAL"
+  ],
+  "lower": false,
+  "combinable": true,
+  "type": "pct",
+  "target": {
+   "ILH": 1.0,
+   "LOCAL": 1.0
+  },
+  "qualifier": {
+   "ILH": 0.9,
+   "LOCAL": 0.85
+  },
+  "definition": {
+   "ILH": "Bed-linked tenants with the full security deposit collected / bed-linked tenants where a deposit applies.",
+   "LOCAL": "Bed-linked tenants with the full security deposit collected / bed-linked tenants where a deposit applies."
+  },
+  "source": "Raw tenant report columns: Bed Linked, Security Deposit - Rate Card, Security Deposit - Collected, Security Deposit - Fully Collected.",
+  "formula": "Denominator = bed-linked tenants where a deposit applies (rate card or collected amount is not zero). Numerator = those with Fully Collected = Yes."
+ },
+ {
+  "key": "PDR",
+  "label": "Recovery Rate on Past Dues",
+  "kind": "KRA",
+  "brands": [
+   "ILH",
+   "LOCAL"
+  ],
+  "lower": false,
+  "combinable": true,
+  "type": "pct",
+  "target": {
+   "ILH": 0.85,
+   "LOCAL": 0.8
+  },
+  "qualifier": {
+   "ILH": 0.6,
+   "LOCAL": 0.55
+  },
+  "definition": {
+   "ILH": "Past dues recovered this month / the month's invoices not paid as per schedule.",
+   "LOCAL": "Past dues recovered this month / the month's invoices not paid as per schedule."
+  },
+  "source": "Raw tenant report columns: Past Dues - Past Due Recovered This Month, Amount Collected - Due Amount, Amount Collected - Dues Paid as per Schedule.",
+  "formula": "Numerator = past dues recovered this month (amount). Denominator = the month's dues that were not paid as per schedule (total Due Amount minus the invoices flagged Yes for Dues Paid as per Schedule)."
+ },
+ {
+  "key": "TAT",
+  "label": "Ticket Resolution TAT (48 hrs)",
+  "kind": "KRA",
+  "brands": [
+   "ILH",
+   "LOCAL"
+  ],
+  "lower": false,
+  "combinable": true,
+  "type": "pct",
+  "target": {
+   "ILH": 0.9,
+   "LOCAL": 0.85
+  },
+  "qualifier": {
+   "ILH": 0.7,
+   "LOCAL": 0.65
+  },
+  "definition": {
+   "ILH": "Tickets closed within 48 hours of being opened / total tickets.",
+   "LOCAL": "Tickets closed within 48 hours of being opened / total tickets."
+  },
+  "source": "Raw tenant report columns: Tickets - Open Date, Tickets - Close Date, Tickets - Status, Tickets - Count.",
+  "formula": "Numerator = tickets that are not open and were closed within 48 hours of their open time. Denominator = Tickets - Count (all tickets)."
+ },
+ {
+  "key": "REPEAT",
+  "label": "Repeat Ticket Rate",
+  "kind": "KRA",
+  "brands": [
+   "ILH",
+   "LOCAL"
+  ],
+  "lower": true,
+  "combinable": true,
+  "type": "pct",
+  "target": {
+   "ILH": 0.05,
+   "LOCAL": 0.05
+  },
+  "qualifier": {
+   "ILH": 0.12,
+   "LOCAL": 0.12
+  },
+  "definition": {
+   "ILH": "Reopened tickets / total tickets (lower is better).",
+   "LOCAL": "Reopened tickets / total tickets (lower is better)."
+  },
+  "source": "Raw tenant report columns: Tickets - Status, Tickets - Count.",
+  "formula": "Numerator = tickets with status Reopened. Denominator = Tickets - Count. Lower is better: green at or below Expected, amber at or below Qualifier, red above."
+ },
+ {
+  "key": "OCCBEDS",
+  "label": "Average Occupied Beds",
+  "kind": "INFO",
+  "brands": [
+   "ILH",
+   "LOCAL"
+  ],
+  "lower": false,
+  "combinable": true,
+  "type": "count",
+  "target": {},
+  "qualifier": {},
+  "definition": {
+   "ILH": "Occupied bed-nights / days in the period. A bed counts as occupied from move-in through move-out day, both included.",
+   "LOCAL": "Occupied bed-nights / days in the period. A bed counts as occupied from move-in through move-out day, both included."
+  },
+  "source": "Raw tenant report columns: Bed Linked, Occupied Beds - Actual Move-In, Occupied Beds - Actual Move-Out.",
+  "formula": "Per bed-linked tenant, occupied bed-nights = days from move-in through move-out day (both included), counted only inside the period. Average Occupied Beds = bed-nights / days in the period. Several properties add up their averages; several months give total bed-nights / total days. Shown as information only (no target)."
+ }
+]
