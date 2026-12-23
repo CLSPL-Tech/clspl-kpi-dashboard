@@ -359,6 +359,8 @@ const tgtMarks={id:"tgtMarks",afterDatasetsDraw(ch,_a,o){                  // by
     [[r.t,TGT_COL],[r.q,QUA_COL]].forEach(([v,col])=>{ if(v==null) return; const px=x.getPixelForValue(v); if(px<x.left||px>x.right) return;
       c.lineWidth=6; c.strokeStyle="#fff"; c.beginPath(); c.moveTo(px,cy-half); c.lineTo(px,cy+half); c.stroke();      // white casing, then the coloured tick
       c.lineWidth=3; c.strokeStyle=col; c.beginPath(); c.moveTo(px,cy-half); c.lineTo(px,cy+half); c.stroke(); }); }); c.restore(); }};
+const legendLines = chart => Chart.defaults.plugins.legend.labels.generateLabels(chart).map(l=>{   // thicker legend swatches in each line's own colour
+  const d=chart.data.datasets[l.datasetIndex]; l.strokeStyle=d.borderColor; l.fillStyle=d.borderColor; l.lineWidth=5; return l; });
 const PAL=["#1f4e78","#7b3fa0","#16a2b8","#c0392b","#34495e","#e84393","#7f8c8d","#3498db","#8e5a2b","#5d6dbe","#0b7285","#9c36b5"];
 function applyView(P="",detail=false){                                     // show the trend or the by-property chart in the side panel
   const v=detail?state.viewD:state.view, I=id=>document.getElementById(P+id);
@@ -441,7 +443,7 @@ function renderCharts(props,P="",detail=false){
   ds.forEach(d=>d.clip=false);                              // lines on the top or bottom edge are drawn in full, not cut in half
   const yMax = yTop(ds.flatMap(d=>d.data));                // headroom above the highest line or Expected / Qualifier line
   charts[P+"trend"]=new Chart(I("trend"),{type:"line",data:{labels:months,datasets:ds},plugins:[endLabels],
-     options:{maintainAspectRatio:false,animation:false,plugins:{tooltip:tip,legend:{position:"bottom",labels:{usePointStyle:true,pointStyle:"line",boxWidth:26,font:{size:11}}}},
+     options:{maintainAspectRatio:false,animation:false,plugins:{tooltip:tip,legend:{position:"bottom",labels:{usePointStyle:true,pointStyle:"line",boxWidth:34,font:{size:11},generateLabels:legendLines}}},
               layout:{padding:{top:12,right:(ds.some(d=>d.endLabel)? (bsel.length>1&&single&&!singleProp? 118:92) : 10)}},
               scales:{y:{beginAtZero:true,max:yMax,ticks:{callback:v=>m.type==="pct"?Math.round(v)+"%":v}},
               x:{ticks:{color:c=>hl.has(months[c.index])?"#1f4e78":"#6b7689",font:c=>({weight:hl.has(months[c.index])?"700":"400"})}}}}});
