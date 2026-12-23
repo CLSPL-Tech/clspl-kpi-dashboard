@@ -93,6 +93,18 @@
   .rd dl{margin:8px 0 0;display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:13px}
   .rd dt{color:var(--mute);font-weight:500}.rd dd{margin:0}
   .rd .tag{font-size:11px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:8px;vertical-align:middle;border:1px solid var(--line)}
+  .pick{display:flex;flex-wrap:wrap;gap:8px}
+  .pick button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font:500 12.5px inherit;color:var(--mute);cursor:pointer}
+  .pick button:hover{border-color:#c5cedb}
+  .pick button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .dhead{background:var(--soft);border-radius:12px;padding:12px 16px;margin-bottom:12px;font-size:13px}
+  .dhead b{font-weight:600}.dhead .tg{padding-left:0}
+  .dwrap{max-height:640px}
+  #dTable tr.tot td{font-weight:600;border-bottom:2px solid var(--line)}
+  #dTable tr.hl td{box-shadow:inset 0 2px 0 var(--brand),inset 0 -2px 0 var(--brand);font-weight:600}
+  td[data-k]{cursor:pointer}td[data-k]:hover{text-decoration:underline}
+  td.n{color:var(--mute)}
+  [hidden]{display:none!important}
   #err{display:none;background:#fde8e8;color:#8a1f1f;border-radius:12px;padding:14px 18px;margin:16px 0}
 </style>
 </head>
@@ -107,17 +119,16 @@
     <button id="xlsBtn" class="btn">Download Excel</button>
   </div>
 </header>
-<nav class="tabs" id="tabs"><button class="on" data-v="viewDash">Dashboard</button><button data-v="viewReadme">Read me</button></nav>
+<nav class="tabs" id="tabs"><button class="on" data-v="viewDash">Dashboard</button><button data-v="viewDetail">Details</button><button data-v="viewReadme">Read me</button></nav>
 <main>
   <div id="err"></div>
-  <div id="viewDash">
   <div class="filters" id="filters"></div>
   <div class="chips" id="chips"></div>
+  <div id="viewDash">
   <div class="layout">
     <div class="left">
       <h2>KPIs</h2><div class="grid" id="kpis"></div>
       <h2>KRAs</h2><div class="grid" id="kras"></div>
-      <h2>Information</h2><div class="grid" id="infos"></div>
     </div>
     <aside class="side"><div class="sidein">
       <div class="sidehead"><h3 id="sideTitle"></h3>
@@ -129,11 +140,30 @@
     </div></aside>
   </div>
   <h2>Property-wise view</h2>
+  <p class="note" style="margin:-4px 0 10px">Click any value to see its numerator and denominator on the Details tab.</p>
   <div class="tablewrap"><table id="ptable"></table></div>
   <p class="note">Several months or properties combine as the sum of numerators over the sum of denominators, never an average of percentages.
      Colours: green meets Expected, amber meets Qualifier, red is below, grey has no target or no data. Where ILH and LOCAL define a
      metric differently, the two brands are shown separately and no combined figure is given. This page holds aggregated, property-level
      numbers only.</p>
+  </div>
+  <div id="viewDetail" hidden>
+    <h2>Metric</h2><div class="pick" id="dPick"></div>
+    <div class="layout">
+      <div class="left">
+        <div class="dhead" id="dHead"></div>
+        <div class="tablewrap dwrap"><table id="dTable"></table></div>
+        <p class="note">Numerator and denominator are added up over the selected months and properties, so a combined row is the sum of numerators over the sum of denominators. Colours follow each metric's own Expected and Qualifier for the property's brand. Aggregated, property-level numbers only.</p>
+      </div>
+      <aside class="side"><div class="sidein">
+        <div class="sidehead"><h3 id="d_sideTitle"></h3>
+          <div class="seg" id="d_seg"><button data-v="trend" class="on">Trend</button><button data-v="bars">By property</button></div></div>
+        <div class="sidesub" id="d_sideSub"></div>
+        <div id="d_wrapTrend" class="chartbox"><canvas id="d_trend"></canvas></div>
+        <div id="d_wrapBars" class="barscroll" hidden><div id="d_barsBox" class="barsbox"><canvas id="d_bars"></canvas></div></div>
+        <div class="def" id="d_def"></div>
+      </div></aside>
+    </div>
   </div>
   <div id="viewReadme" hidden></div>
 </main>
@@ -151,7 +181,7 @@ const CONFIG = {
 };
 // ====================================================================================
 const RAGCOL = {g:"#1a9a5b",a:"#e0a100",r:"#d64545",n:"#9aa4b5"};
-const state = { sel:{month:new Set(),brand:new Set(),region:new Set(),segment:new Set(),property:new Set()}, metric:null, cmp:new Set(), view:"trend" };
+const state = { sel:{month:new Set(),brand:new Set(),region:new Set(),segment:new Set(),property:new Set()}, metric:null, cmp:new Set(), view:"trend", tab:"viewDash", dmetric:null, viewD:"trend", hlProp:null, scrollHl:false };
 let D = null, MET = [], charts = {};
 
 // ---------- loading ----------
@@ -284,7 +314,7 @@ function card(m,props){
 }
 function renderCards(props){
   const put=(id,kind)=>{ const el=document.getElementById(id); el.innerHTML=MET.filter(m=>m.kind===kind).map(m=>card(m,props)).join("")||'<div class="sm">Nothing for this selection.</div>'; };
-  put("kpis","KPI"); put("kras","KRA"); put("infos","INFO");
+  put("kpis","KPI"); put("kras","KRA");
   document.querySelectorAll(".card").forEach(c=>c.onclick=()=>{state.metric=c.dataset.k; state.cmp=new Set([c.dataset.k]); render();});
   document.querySelectorAll(".cmp").forEach(l=>l.onclick=e=>e.stopPropagation());
   document.querySelectorAll("input[data-c]").forEach(i=>i.onchange=()=>{          // tick / untick a metric for the overlay chart
@@ -296,25 +326,27 @@ function renderCards(props){
 
 // ---------- charts ----------
 const PAL=["#1f4e78","#e07b39","#1a9a5b","#8e44ad","#c0392b","#16a2b8","#7f8c8d","#d4a017","#34495e","#e84393","#2ecc71","#3498db"];
-function applyView(){                                     // show the trend or the by-property chart in the side panel
-  const v=state.view;
-  document.getElementById("wrapTrend").hidden = v!=="trend";
-  document.getElementById("wrapBars").hidden  = v!=="bars";
-  document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
-  if(charts[v]) charts[v].resize();
+function applyView(P="",detail=false){                                     // show the trend or the by-property chart in the side panel
+  const v=detail?state.viewD:state.view, I=id=>document.getElementById(P+id);
+  I("wrapTrend").hidden = v!=="trend";
+  I("wrapBars").hidden  = v!=="bars";
+  document.querySelectorAll("#"+P+"seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  if(charts[P+v]) charts[P+v].resize();
 }
-function renderCharts(props){
-  const m=mDef(state.metric)||MET[0]; state.metric=m.key;
-  if(!state.cmp.has(m.key)) state.cmp=new Set([m.key]);
-  const ms=MET.filter(x=>state.cmp.has(x.key)), single=ms.length===1, selM=monthsSel();
+function renderCharts(props,P="",detail=false){
+  const I=id=>document.getElementById(P+id), view=detail?state.viewD:state.view;
+  let m;
+  if(detail){ m=mDef(state.dmetric)||MET[0]; state.dmetric=m.key; }
+  else { m=mDef(state.metric)||MET[0]; state.metric=m.key; if(!state.cmp.has(m.key)) state.cmp=new Set([m.key]); }
+  const ms=detail? [m] : MET.filter(x=>state.cmp.has(x.key)), single=ms.length===1, selM=monthsSel();
   const months = state.sel.month.size>=2? selM : allMonths();            // 2+ months picked: show only those
   const hl = state.sel.month.size===1? new Set(selM) : new Set();          // 1 month picked: show all, highlight it
   const bsel=brandsShown();
-  document.getElementById("sideTitle").textContent = state.view==="trend"
+  I("sideTitle").textContent = view==="trend"
       ? (single? `${m.label} - monthly trend` : `${ms.length} metrics - monthly trend`)
       : `${m.label} - by property`+(state.sel.month.size>=2? ", month on month":"");
-  document.getElementById("sideSub").textContent = state.view==="trend"
-      ? (single? "Tick compare on other cards to overlay them here." : (bsel.length>1? "Solid line = ILH, dashed line = LOCAL." : "Each colour is one metric."))
+  I("sideSub").textContent = view==="trend"
+      ? (single? (detail? "Solid line = actual; dashed lines = Expected and Qualifier." : "Tick compare on other cards to overlay them here.") : (bsel.length>1? "Solid line = ILH, dashed line = LOCAL." : "Each colour is one metric."))
       : (state.sel.month.size>=2? "One bar per selected month ("+monthsSel().map(monthName).join(", ")+"). Pick one month for Green / Amber / Red bars." : (state.sel.month.size===1? "Month: "+monthName(monthsSel()[0]) : "All months combined"));
   // trend: one line per metric and brand
   const ds=[]; const nOpts=options("property").length, psel=state.sel.property.size;
@@ -346,18 +378,18 @@ function renderCharts(props){
       const q=mm.qualifier[b]; if(q!=null) ds.push({label:b+" Qualifier",data:months.map(()=>mm.type==="pct"?q*100:q),
         borderColor:(bi?"#e07b39":"#1f4e78")+"88",borderDash:[2,4],pointRadius:0,borderWidth:1.5}); });
   });
-  if(state.view==="trend"){                                  // explain what the lines mean
-    const el=document.getElementById("sideSub");
+  if(view==="trend"){                                  // explain what the lines mean
+    const el=I("sideSub");
     if(perProp) el.textContent=`One line per selected property (${info.shown} shown`+(info.nodata?`, ${info.nodata} with no data`:"")+(info.total-info.shown-info.nodata>0?`, first 12 only`:"")+`). Select all or none for the combined line.`;
     else if(!single && psel>=2 && psel<nOpts) el.textContent+=" Properties are combined here; pick one metric to see a line per property.";
   }
-  if(state.view==="trend"){                                  // say which months the chart covers
-    const el=document.getElementById("sideSub");
+  if(view==="trend"){                                  // say which months the chart covers
+    const el=I("sideSub");
     if(state.sel.month.size>=2) el.textContent+=" Months shown: "+selM.map(monthName).join(", ")+".";
     else if(state.sel.month.size===1) el.textContent+=" Selected month "+monthName(selM[0])+" is highlighted; pick two or more months to compare just those.";
   }
-  charts.trend&&charts.trend.destroy();
-  charts.trend=new Chart(document.getElementById("trend"),{type:"line",data:{labels:months,datasets:ds},
+  charts[P+"trend"]&&charts[P+"trend"].destroy();
+  charts[P+"trend"]=new Chart(I("trend"),{type:"line",data:{labels:months,datasets:ds},
      options:{maintainAspectRatio:false,animation:false,plugins:{legend:{position:"bottom",labels:{boxWidth:12,font:{size:11}}}},
               scales:{y:{beginAtZero:true,ticks:{callback:v=>m.type==="pct"?v+"%":v}},
               x:{ticks:{color:c=>hl.has(months[c.index])?"#1f4e78":"#6b7689",font:c=>({weight:hl.has(months[c.index])?"700":"400"})}}}}});
@@ -371,34 +403,66 @@ function renderCharts(props){
                     .filter(r=>r.vals.some(v=>v!=null));
     const last=r=>{for(let k=r.vals.length-1;k>=0;k--) if(r.vals[k]!=null) return r.vals[k]; return 0;};
     rows.sort((a,b)=>m.lower? last(a)-last(b) : last(b)-last(a));
-    document.getElementById("barsBox").style.height=Math.max(300,rows.length*(selM.length*15+14)+60)+"px";
+    I("barsBox").style.height=Math.max(300,rows.length*(selM.length*15+14)+60)+"px";
     barData={labels:rows.map(r=>r.p),datasets:selM.map((mo,k)=>({label:monthName(mo),data:rows.map(r=>pctv(r.vals[k])),backgroundColor:shade(k,selM.length)}))};
   } else {                                                   // one bar per property, coloured Green / Amber / Red
     const rows=props.filter(t=>m.brands.includes(t.Brand)).map(t=>{const a=agg(m.key,t.Brand,selM,[t]);return {p:t.Property,b:t.Brand,v:a.value};}).filter(r=>r.v!=null);
     rows.sort((a,b)=>m.lower? a.v-b.v : b.v-a.v);
-    document.getElementById("barsBox").style.height=Math.max(300,rows.length*24+50)+"px";
+    I("barsBox").style.height=Math.max(300,rows.length*24+50)+"px";
     barData={labels:rows.map(r=>r.p),datasets:[{data:rows.map(r=>pctv(r.v)),backgroundColor:rows.map(r=>RAGCOL[rag(m,r.b,r.v)])}]};
   }
-  charts.bars&&charts.bars.destroy();
-  charts.bars=new Chart(document.getElementById("bars"),{type:"bar",data:barData,
+  charts[P+"bars"]&&charts[P+"bars"].destroy();
+  charts[P+"bars"]=new Chart(I("bars"),{type:"bar",data:barData,
      options:{indexAxis:"y",maintainAspectRatio:false,animation:false,plugins:{legend:{display:multiM,position:"bottom",labels:{boxWidth:12,font:{size:11}}}},
               scales:{x:{beginAtZero:true,ticks:{callback:v=>m.type==="pct"?v+"%":v}}}}});
   const bs=bsel.filter(b=>m.brands.includes(b)).map(b=>`<b>${b}:</b> ${m.definition[b]}`).join("<br>");
-  document.getElementById("def").innerHTML=`<b>${m.label}</b> - how it is calculated<br>${bs}`;
-  applyView();
+  I("def").innerHTML=`<b>${m.label}</b> - how it is calculated<br>${bs}`;
+  applyView(P,detail);
 }
 document.getElementById("seg").addEventListener("click",e=>{const b=e.target.closest("button[data-v]"); if(!b) return; state.view=b.dataset.v; renderCharts(activeTags());});
+document.getElementById("d_seg").addEventListener("click",e=>{const b=e.target.closest("button[data-v]"); if(!b) return; state.viewD=b.dataset.v; renderCharts(activeTags(),"d_",true);});
 
 // ---------- property table ----------
 function renderTable(props){
-  const mets=MET.filter(m=>m.brands.some(b=>brandsShown().includes(b)));
+  const mets=MET.filter(m=>m.kind!=="INFO"&&m.brands.some(b=>brandsShown().includes(b)));
   let h=`<tr><th>Property</th><th>Brand</th>${mets.map(m=>`<th>${m.label}</th>`).join("")}</tr>`;
   [...props].sort((a,b)=>a.Brand.localeCompare(b.Brand)||a.Property.localeCompare(b.Property)).forEach(t=>{
     h+=`<tr><td>${t.Property}</td><td style="text-align:center">${t.Brand}</td>`+mets.map(m=>{
       if(!m.brands.includes(t.Brand)) return `<td class="n">-</td>`;
-      const a=agg(m.key,t.Brand,monthsSel(),[t]); return `<td class="${rag(m,t.Brand,a.value)}">${a.value==null?"-":fmt(m,a.value)}</td>`; }).join("")+`</tr>`;
+      const a=agg(m.key,t.Brand,monthsSel(),[t]); return `<td class="${rag(m,t.Brand,a.value)}" data-k="${m.key}" data-p="${esc(t.Property)}" title="Open numerator and denominator">${a.value==null?"-":fmt(m,a.value)}</td>`; }).join("")+`</tr>`;
   });
   document.getElementById("ptable").innerHTML=h;
+}
+document.getElementById("ptable").addEventListener("click",e=>{       // click a value -> Details tab on that metric and property
+  const td=e.target.closest("td[data-k]"); if(!td) return;
+  state.dmetric=td.dataset.k; state.hlProp=td.dataset.p; state.scrollHl=true; showTab("viewDetail");
+});
+
+
+// ---------- Details tab: numerator, denominator and colour per property ----------
+function renderDetail(props){
+  const sel=MET.filter(m=>m.brands.some(b=>brandsShown().includes(b)));
+  if(!sel.some(m=>m.key===state.dmetric)) state.dmetric=(sel[0]||MET[0]).key;
+  const m=mDef(state.dmetric), selM=monthsSel();
+  document.getElementById("dPick").innerHTML=sel.map(x=>`<button data-k="${x.key}" class="${x.key===m.key?"on":""}">${esc(x.label)}</button>`).join("");
+  document.querySelectorAll("#dPick button").forEach(b=>b.onclick=()=>{state.dmetric=b.dataset.k; state.hlProp=null; render();});
+  const bs=brandsShown().filter(b=>m.brands.includes(b));
+  document.getElementById("dHead").innerHTML=`<b>${esc(m.label)}</b> &middot; ${m.kind==="INFO"?"Information":m.kind}${m.lower?" &middot; lower is better":""}`+
+    bs.map(b=>`<div style="margin-top:6px"><b>${b}:</b> ${esc((m.definition||{})[b]||"")}<div class="tg">${tgtTxt(m,b)}</div></div>`).join("");
+  const isCount=m.type==="count", val=a=>a.value==null?"-":fmt(m,a.value), nf=v=>Math.round(v).toLocaleString("en-IN");
+  let h=`<tr><th>Property</th><th>Brand</th><th>${isCount?"":"Numerator"}</th><th>${isCount?"":"Denominator"}</th><th>${isCount?"Average occupied beds":"Value"}</th><th>Status</th></tr>`;
+  bs.forEach(b=>{                                                      // one total row per brand
+    const ps=props.filter(t=>t.Brand===b), a=agg(m.key,b,selM,ps), c=rag(m,b,a.value);
+    h+=`<tr class="tot"><td>All ${b} properties (${a.n})</td><td style="text-align:center">${b}</td><td>${isCount?"":nf(a.num)}</td><td>${isCount?"":nf(a.den)}</td><td class="${c}">${val(a)}</td><td class="${c}">${pl(c,a.value)}</td></tr>`;
+  });
+  [...props].filter(t=>m.brands.includes(t.Brand)).sort((x,y)=>x.Brand.localeCompare(y.Brand)||x.Property.localeCompare(y.Property)).forEach(t=>{
+    const a=agg(m.key,t.Brand,selM,[t]), c=rag(m,t.Brand,a.value);
+    h+=`<tr class="${t.Property===state.hlProp?"hl":""}" data-p="${esc(t.Property)}"><td>${esc(t.Property)}</td><td style="text-align:center">${t.Brand}</td>`+
+       `<td>${isCount||a.value==null?"-":nf(a.num)}</td><td>${isCount||a.value==null?"-":nf(a.den)}</td><td class="${c}">${val(a)}</td><td class="${c}">${a.n===0?"No data":pl(c,a.value)}</td></tr>`;
+  });
+  document.getElementById("dTable").innerHTML=h;
+  renderCharts(props,"d_",true);
+  if(state.scrollHl){ state.scrollHl=false; const r=document.querySelector("#dTable tr.hl"); if(r) r.scrollIntoView({block:"center"}); }
 }
 
 // ---------- main render ----------
@@ -407,12 +471,21 @@ function render(){
   const props=activeTags();
   document.getElementById("chips").innerHTML=monthsSel().map(mo=>{const s=D.months.find(x=>x.month===mo).status;return `<span class="chip ${s==="Final"?"":"mtd"}">${mo} &middot; ${s}</span>`;}).join("")+
      `<span class="chip">${props.length} properties</span>`;
-  renderCards(props); renderCharts(props); renderTable(props);
+  if(state.tab==="viewDash"){ renderCards(props); renderCharts(props); renderTable(props); }
+  else if(state.tab==="viewDetail") renderDetail(props);
+}
+function showTab(id){                                        // switch tab; only the visible tab is drawn (charts need a visible box)
+  state.tab=id;
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.v===id));
+  ["viewDash","viewDetail","viewReadme"].forEach(v=>document.getElementById(v).hidden = v!==id);
+  ["filters","chips"].forEach(v=>document.getElementById(v).hidden = id==="viewReadme");
+  if(id!=="viewReadme") render();
 }
 
 // ---------- Excel download (follows the current filters) ----------
 async function downloadExcel(){
   const btn=document.getElementById("xlsBtn"); btn.textContent="Preparing..."; btn.disabled=true;
+  const prevTab=state.tab; if(prevTab!=="viewDash") showTab("viewDash");      // charts must be visible to be captured
   try{
     const props=activeTags(), months=monthsSel(), wb=new ExcelJS.Workbook(); wb.creator="CLSPL KPI dashboard";
     const FILL={g:"FFC6EFCE",a:"FFFFEB9C",r:"FFFFC7CE",n:"FFEDEFF3"}, HEAD={type:"pattern",pattern:"solid",fgColor:{argb:"FF1F4E78"}};
@@ -437,8 +510,18 @@ async function downloadExcel(){
     const t64=snap("trend"), b64=snap("bars"), bh=Math.min(900,Math.round(620*charts.bars.height/charts.bars.width));
     state.view=keep; applyView();
     addImg(ws,t64,10,3,620,300); addImg(ws,b64,10,19,620,bh);
+    // Details tab: numerator and denominator per metric and property (aggregated only)
+    const dx=wb.addWorksheet("Details"); dx.addRow(["Numerator and denominator by metric and property"]).font={bold:true,size:14};
+    dx.addRow([`Months: ${months.join(", ")}`]); dx.addRow([]);
+    dx.addRow(["Metric","Brand","Property","Numerator","Denominator","Value","Expected","Qualifier","Status"]); head(dx,dx.lastRow);
+    MET.forEach(m=>{ [...props].filter(t=>m.brands.includes(t.Brand)).sort((x,y)=>x.Brand.localeCompare(y.Brand)||x.Property.localeCompare(y.Property)).forEach(t=>{
+      const a=agg(m.key,t.Brand,months,[t]); if(a.n===0) return; const c=rag(m,t.Brand,a.value);
+      const r=dx.addRow([m.label,t.Brand,t.Property,m.type==="pct"?a.num:"",m.type==="pct"?a.den:"",a.value,m.target[t.Brand]??"",m.qualifier[t.Brand]??"",lab[c]]);
+      r.getCell(6).numFmt=m.type==="pct"?"0.0%":"0.0"; if(m.type==="pct"){r.getCell(7).numFmt="0%";r.getCell(8).numFmt="0%";}
+      r.getCell(9).fill={type:"pattern",pattern:"solid",fgColor:{argb:FILL[c]}}; }); });
+    [32,8,34,14,14,11,11,11,18].forEach((w,i)=>dx.getColumn(i+1).width=w);
     // one tab per property
-    const used=new Set(["Combined"]);
+    const used=new Set(["Combined","Details"]);
     for(const t of [...props].sort((a,b)=>a.Brand.localeCompare(b.Brand)||a.Property.localeCompare(b.Property))){
       let name=t.Property.replace(/[\\\/\?\*\[\]:]/g," ").slice(0,28), i=2; while(used.has(name)) name=name.slice(0,25)+" "+(i++); used.add(name);
       const s=wb.addWorksheet(name); s.addRow([t.Property+" ("+t.Brand+") - Region: "+t.Region+" | Segment: "+t.Segment]).font={bold:true,size:13}; s.addRow([`Months: ${months.join(", ")}`]); s.addRow([]);
@@ -457,6 +540,7 @@ async function downloadExcel(){
     a.download=`CLSPL_KPI_KRA_${months.join("_")}.xlsx`; a.click(); URL.revokeObjectURL(a.href);
   } catch(e){ alert("Excel download failed: "+e.message); }
   btn.textContent="Download Excel"; btn.disabled=false;
+  if(prevTab!=="viewDash") showTab(prevTab);
 }
 
 // ---------- Read me tab: how every number is calculated ----------
@@ -479,6 +563,10 @@ function renderReadme(){
     <div class="rd"><h3>Combining months, properties and brands</h3>
       <p>A figure for several months or properties = <b>sum of numerators / sum of denominators</b>, never an average of percentages.
       Where ILH and LOCAL define a metric differently, the brands are shown separately and no combined figure is given.</p></div>
+    <div class="rd"><h3>Details tab</h3>
+      <p>Shows the numerator and the denominator behind every percentage, per property and as a total per brand, with the same Green / Amber / Red colours,
+      trend line and by-property bars. Clicking a value in the property table on the Dashboard tab opens it on that metric and property. Average Occupied Beds is
+      information only and is shown here, not on the Dashboard tab.</p></div>
     <div class="rd"><h3>Colours</h3>
       <p>Green meets Expected. Amber meets Qualifier. Red is below Qualifier. Grey has no target or no data. For lower-is-better metrics the comparison is reversed.</p></div>`;
   const perMetric = MET.map(m=>{
@@ -491,9 +579,7 @@ function renderReadme(){
     `<p class="note">Metrics that need the budget files, the P&amp;L file or manual entries (revenue, occupancy against budget, EBITDA, CSAT, compliance) are added in later phases.</p>`;
 }
 document.getElementById("tabs").addEventListener("click", e=>{
-  const b=e.target.closest("button[data-v]"); if(!b) return;
-  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
-  ["viewDash","viewReadme"].forEach(id=>document.getElementById(id).hidden = id!==b.dataset.v);
+  const b=e.target.closest("button[data-v]"); if(!b) return; showTab(b.dataset.v);
 });
 
 // ---------- start ----------
