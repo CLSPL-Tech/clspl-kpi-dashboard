@@ -221,9 +221,11 @@ async function load(){
 }
 // Daily Sales rows are part of their parent property: add their numerators and denominators to the parent and drop the separate row.
 // Only when the parent exists in the tag list. OCCBEDS is an average (beds / days), so its days (den) are kept, not added.
+const FOLD_INTO={"Ilh Trust Beds Mumbai":"Ilh Nenshi Mumbai"};   // property that is reported inside another one (Sourabh, 23 Dec)
 function foldDailySales(d){
   const names=new Set(d.tags.map(t=>t.Property)), map={};
   names.forEach(n=>{ const p=n.replace(/ - Daily Sales$/,""); if(p!==n && names.has(p)) map[n]=p; });
+  Object.entries(FOLD_INTO).forEach(([child,parent])=>{ if(names.has(child)&&names.has(parent)) map[child]=parent; });   // named exceptions
   if(!Object.keys(map).length) return;
   const byKey=new Map(), out=[];
   d.rows.forEach(r=>{ const parent=map[r.property]||r.property, k=[r.month,parent,r.brand,r.metric].join("|");
