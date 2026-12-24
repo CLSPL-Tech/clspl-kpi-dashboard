@@ -367,14 +367,18 @@
   "lower": false,
   "combinable": true,
   "type": "pct",
-  "target": {},
-  "qualifier": {},
+  "target": {
+   "ILH": 0.5
+  },
+  "qualifier": {
+   "ILH": 0.3
+  },
   "definition": {
-   "ILH": "Bed-linked tenants whose monthly rate is above the property's combined budget rate per bed / bed-linked tenants with a rate."
+   "ILH": "Bed-linked tenants whose monthly rate is at or above the property's combined budget rate per bed / bed-linked tenants with a rate."
   },
   "source": "Tenant monthly rate: Cribb raw report (Accommodation + Food + Service income). Property rate: the consolidated budget's combined rate per bed.",
-  "formula": "Premium Beds % = tenants with rate above the property rate / tenants with a rate. No target is set yet.",
-  "num_label": "Tenants above the property rate",
+  "formula": "Premium Beds % = tenants with rate at or above the property rate / tenants with a rate. Expected 50%, Qualifier 30%.",
+  "num_label": "Tenants at or above the property rate",
   "den_label": "Bed-linked tenants with a rate"
  },
  {
@@ -387,13 +391,17 @@
   "lower": true,
   "combinable": true,
   "type": "pct",
-  "target": {},
-  "qualifier": {},
+  "target": {
+   "LOCAL": 0.15
+  },
+  "qualifier": {
+   "LOCAL": 0.3
+  },
   "definition": {
    "LOCAL": "Bed-linked tenants whose monthly rate is below the property's budget rate per bed / bed-linked tenants with a rate (lower is better)."
   },
   "source": "Tenant monthly rate: Cribb raw report (Accommodation + Food + Service income). Property rate: the consolidated budget (budget revenue / budgeted beds).",
-  "formula": "% Discounted Beds = tenants with rate below the property rate / tenants with a rate. Lower is better. No target is set yet.",
+  "formula": "% Discounted Beds = tenants with rate below the property rate / tenants with a rate. Lower is better: Expected 15%, Qualifier 30%.",
   "num_label": "Tenants below the property rate",
   "den_label": "Bed-linked tenants with a rate"
  }
