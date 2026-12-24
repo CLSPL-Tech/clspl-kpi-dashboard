@@ -1,0 +1,2819 @@
+[
+ {
+  "key": "ILH",
+  "sheet": "ILH_1",
+  "name": "Ivy League House",
+  "metrics": [
+   {
+    "outcome": "Revenue",
+    "kpi": "Revenue Achievement",
+    "formula": "Actual Revenue / Target Revenue",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Occupancy Rate",
+    "formula": "Occupied Beds / Budgeted",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Beds Operational Rate",
+    "formula": "Total Sellable Beds / Total Inventory",
+    "type": "KRA",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "85%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Conversion Rate",
+    "formula": "Confirmed Bookings / Enquiries or Site Visits",
+    "type": "KPI",
+    "inv": false,
+    "target": "25%",
+    "qualifier": "15%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Renewal Rate (B2B)",
+    "formula": "Contracts Renewed / Contracts Due for Renewal",
+    "type": "KPI",
+    "inv": false,
+    "target": "85%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Upsell & Ancillary Revenue",
+    "formula": "(Subscriptions + Sub-lease + Events) / Target",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "70%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Walk-in / Enquiry Conversion",
+    "formula": "Walk-ins Converted to Bookings / Total Walk-ins",
+    "type": "NO",
+    "inv": false,
+    "target": "35%",
+    "qualifier": "20%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Lead Response Time",
+    "formula": "% Enquiries Responded to within 2 hrs",
+    "type": "NO",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "EBITDA %",
+    "formula": "Property-level EBITDA /  Budget",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Revenue Realisation per Bed",
+    "formula": "Total Revenue / Occupied Beds (vs Target INR)",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "80%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Utility Cost Adherence",
+    "formula": "Actual Utility Cost / Budgeted (Lower = Better)",
+    "type": "KRA",
+    "inv": true,
+    "target": "100%",
+    "qualifier": "110%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Preventive Maintenance Compliance",
+    "formula": "PM Tasks Completed on Time / PM Tasks Due",
+    "type": "KRA",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Move-out Charges Recovery",
+    "formula": "Move-out Charges Collected / Assessed",
+    "type": "KRA",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Premium Beds %",
+    "formula": "Beds Sold at or Above Rack Rate / Occupied Beds",
+    "type": "KRA",
+    "inv": false,
+    "target": "50%",
+    "qualifier": "30%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Cash Flow",
+    "kpi": "Collection Efficiency",
+    "formula": "Amount Collected as per Schedule / Dues per schedule",
+    "type": "KPI",
+    "inv": false,
+    "target": "85%",
+    "qualifier": "75%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Cash Flow",
+    "kpi": "Security Deposit Coverage",
+    "formula": "Beds with Full SD Collected / Total Occupied Beds",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Cash Flow",
+    "kpi": "Digital Payment Adoption",
+    "formula": "App Payments / Total Collections",
+    "type": "KPI",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Cash Flow",
+    "kpi": "Recovery Rate on Past Dues",
+    "formula": "Past Due Recovered This Month / Total Outstanding Past Due",
+    "type": "KRA",
+    "inv": false,
+    "target": "85%",
+    "qualifier": "60%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Cash Flow",
+    "kpi": "Payment Commitment Follow-up",
+    "formula": "% Residents with Overdue > 15 Days Contacted / Total Overdue",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "85%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Cash Flow",
+    "kpi": "Daily Collection Accuracy",
+    "formula": "Daily Collection Entries Matched / Total Entries (Reconciliation)",
+    "type": "KRA",
+    "inv": false,
+    "target": "99%",
+    "qualifier": "95%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Customer Experience",
+    "kpi": "NPS Score (B2B)",
+    "formula": "Net Promoter Score from Institutional Clients",
+    "type": "KPI",
+    "inv": false,
+    "target": "70+",
+    "qualifier": "50",
+    "erp": "N"
+   },
+   {
+    "outcome": "Customer Experience",
+    "kpi": "CSAT (Google Reviews)",
+    "formula": "Average Google Review Rating (out of 5)",
+    "type": "KPI",
+    "inv": false,
+    "target": "4.2",
+    "qualifier": "3.5",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Customer Experience",
+    "kpi": "Ticket Resolution TAT",
+    "formula": "% Tickets Resolved within SLA (24/48 hrs)",
+    "type": "KRA",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Customer Experience",
+    "kpi": "Repeat Ticket Rate",
+    "formula": "Repeat Tickets on Same Issue / Total Tickets (Lower = Better)",
+    "type": "KRA",
+    "inv": true,
+    "target": "5%",
+    "qualifier": "12%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Customer Experience",
+    "kpi": "Refund Processing TAT",
+    "formula": "% Refunds Processed within 15 Days of Checkout",
+    "type": "KPI",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Customer Experience",
+    "kpi": "Resident Complaint Logging Rate",
+    "formula": "% Complaints Logged in System within 1 hr of Receipt",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "85%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Customer Experience",
+    "kpi": "Check-in/Check-out TAT",
+    "formula": "% Check-ins/Outs Completed within SLA (30 mins)",
+    "type": "NO",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Expansion",
+    "kpi": "Growth Achievement",
+    "formula": "New Beds Operational / Targeted New Beds",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Trade Compliance",
+    "formula": "% Properties 100% Compliant",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "100%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Safety & Security Compliance",
+    "formula": "CCTV + Fire + Security Personnel",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "100%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "ERP Data Entry Compliance",
+    "formula": "Error free / Sampled + Reported",
+    "type": "KPI",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "90%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "Room Readiness Rate",
+    "formula": "Rooms Ready by Check-in Time / Total Expected Check-ins",
+    "type": "KRA",
+    "inv": false,
+    "target": "98%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "Housekeeping Audit Score",
+    "formula": "Monthly HK Quality Audit",
+    "type": "KPI",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "Maintenance Ticket Closure Rate",
+    "formula": "Maint Tickets Closed within 48 hrs / Total Raised",
+    "type": "KRA",
+    "inv": false,
+    "target": "85%",
+    "qualifier": "65%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "Daily Report Submission",
+    "formula": "% Days with Complete Daily MIS Submitted on Time",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "Inventory & Asset Register",
+    "formula": "% Assets Physically Verified vs Register (Monthly)",
+    "type": "KRA",
+    "inv": false,
+    "target": "97%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "Attendance & Roster Compliance",
+    "formula": "% Days Roster Followed as Planned / Total Days",
+    "type": "KRA",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "85%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "Invoice & Bills Submission",
+    "formula": "Bills delivered within 10 Days/ Total Bills submitted",
+    "type": "KRA",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "75%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Partnerships",
+    "kpi": "Key Account Engagement",
+    "formula": "Quarterly Touchpoints Completed / Planned per Key Account",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "75%",
+    "erp": "N"
+   }
+  ]
+ },
+ {
+  "key": "LOCAL",
+  "sheet": "Local_1",
+  "name": "Local & Local Square",
+  "metrics": [
+   {
+    "outcome": "Revenue",
+    "kpi": "Revenue Achievement",
+    "formula": "Actual Revenue / Target Revenue",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Occupancy Rate",
+    "formula": "Occupied Beds / Budgeted",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Beds Operational Rate",
+    "formula": "Sellable Beds / Total Inventory",
+    "type": "KRA",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "85%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Conversion Rate (B2C)",
+    "formula": "Confirmed Bookings / Total Enquiries",
+    "type": "KPI",
+    "inv": false,
+    "target": "25%",
+    "qualifier": "15%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Renewal & Extension Rate",
+    "formula": "Stay Extensions / Total Move-outs Due",
+    "type": "KPI",
+    "inv": false,
+    "target": "60%",
+    "qualifier": "40%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Subscription Adoption",
+    "formula": "Residents with F&B/Add-on Subs / Total Residents",
+    "type": "KPI",
+    "inv": false,
+    "target": "50%",
+    "qualifier": "25%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Walk-in / Enquiry Handling",
+    "formula": "Walk-ins Converted / Total Walk-ins",
+    "type": "NO",
+    "inv": false,
+    "target": "30%",
+    "qualifier": "15%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Lead Response Time",
+    "formula": "% Enquiries Responded within 2 business hrs",
+    "type": "KRA",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "EBITDA %",
+    "formula": "Property-level EBITDA /  Budget",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Revenue Realisation per Bed",
+    "formula": "Total Revenue / Occupied Beds (vs Target INR)",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "80%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "% Discounted Beds",
+    "formula": "Beds Below Rack Rate / Total Occupied (Lower Better)",
+    "type": "KRA",
+    "inv": true,
+    "target": "15%",
+    "qualifier": "30%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Utility Cost Adherence",
+    "formula": "Actual / Budget (Lower Better)",
+    "type": "KRA",
+    "inv": true,
+    "target": "100%",
+    "qualifier": "115%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Preventive Maintenance",
+    "formula": "PM Completed on Time / PM Due",
+    "type": "KRA",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Move-out Charges Recovery",
+    "formula": "Collected / Assessed on Checkout",
+    "type": "KRA",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Cash Flow",
+    "kpi": "Collection Efficiency",
+    "formula": "Collected by 7th / Total Dues",
+    "type": "KPI",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "90%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Cash Flow",
+    "kpi": "Security Deposit Coverage",
+    "formula": "Beds with SD / Occupied",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "85%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Cash Flow",
+    "kpi": "Digital Payment Adoption",
+    "formula": "Online/Auto-Pay / Total Collections",
+    "type": "KPI",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Cash Flow",
+    "kpi": "Recovery on Past Dues",
+    "formula": "Recovered / Total Past Due",
+    "type": "KRA",
+    "inv": false,
+    "target": "80%",
+    "qualifier": "55%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Cash Flow",
+    "kpi": "Payment Follow-up Compliance",
+    "formula": "% Overdue >15 Days Contacted / Total",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "85%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Cash Flow",
+    "kpi": "Daily Collection Reconciliation",
+    "formula": "Entries Matched / Total (Daily)",
+    "type": "KRA",
+    "inv": false,
+    "target": "99%",
+    "qualifier": "95%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Customer Experience",
+    "kpi": "CSAT (Google Reviews)",
+    "formula": "Average Google Review Rating",
+    "type": "KPI",
+    "inv": false,
+    "target": "4.2",
+    "qualifier": "3.5",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Customer Experience",
+    "kpi": "Exit Feedback Score",
+    "formula": "Average Exit Survey Rating / 5",
+    "type": "KPI",
+    "inv": false,
+    "target": "4.0",
+    "qualifier": "3.0",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Customer Experience",
+    "kpi": "Ticket Resolution TAT",
+    "formula": "% Tickets Within SLA",
+    "type": "KRA",
+    "inv": false,
+    "target": "85%",
+    "qualifier": "65%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Customer Experience",
+    "kpi": "Repeat Ticket Rate",
+    "formula": "Repeat / Total (Lower Better)",
+    "type": "KRA",
+    "inv": true,
+    "target": "5%",
+    "qualifier": "12%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Customer Experience",
+    "kpi": "Refund Processing TAT",
+    "formula": "% Refunds within 15 Days",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "80%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Customer Experience",
+    "kpi": "Complaint Logging Rate",
+    "formula": "% Logged in System <1 hr",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "85%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Customer Experience",
+    "kpi": "Check-in/Check-out TAT",
+    "formula": "% Within SLA (Same Day)",
+    "type": "KRA",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Expansion",
+    "kpi": "Growth Achievement (If Applicable)",
+    "formula": "New Beds Operational / Target",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "60%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Trade Compliance",
+    "formula": "% Properties 100% Compliant",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "100%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Safety & Security Compliance",
+    "formula": "CCTV + Fire + Security Personnel",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "100%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "ERP Data Entry Compliance",
+    "formula": "Error free / Sampled + Reported",
+    "type": "KPI",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "90%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "Room Readiness Rate",
+    "formula": "Rooms Ready by Check-in / Expected",
+    "type": "KRA",
+    "inv": false,
+    "target": "98%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "Housekeeping Audit Score",
+    "formula": "Monthly HK Quality Audit",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "75%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "Maintenance Ticket Closure",
+    "formula": "Closed <48hrs / Total Raised",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "80%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "Daily Report Submission",
+    "formula": "% Days MIS On Time",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "Inventory & Asset Register",
+    "formula": "% Assets Physically Verified vs Register (Monthly)",
+    "type": "KRA",
+    "inv": false,
+    "target": "97%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "Attendance & Roster Compliance",
+    "formula": "% Days Roster Followed as Planned / Total Days",
+    "type": "KRA",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "85%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "Invoice & Bills Submission",
+    "formula": "Bills delivered within 10 Days/ Total Bills submitted",
+    "type": "KRA",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "75%",
+    "erp": "N"
+   },
+   {
+    "outcome": "",
+    "kpi": "Enquiry Response TAT",
+    "formula": "% Enquiries Routed to Sales <1hr / Total",
+    "type": "",
+    "inv": false,
+    "target": "",
+    "qualifier": "",
+    "erp": ""
+   },
+   {
+    "outcome": "",
+    "kpi": "Lead-to-Booking Conversion",
+    "formula": "Bookings from Sales Leads / Total MQLs",
+    "type": "",
+    "inv": false,
+    "target": "",
+    "qualifier": "",
+    "erp": ""
+   }
+  ]
+ },
+ {
+  "key": "ALPS",
+  "sheet": "Alps",
+  "name": "Alps (HDFC Capital JV)",
+  "metrics": [
+   {
+    "outcome": "Revenue",
+    "kpi": "Revenue Achievement",
+    "formula": "Actual / Target Revenue",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "75%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Occupancy Rate",
+    "formula": "Occupied / Available Beds",
+    "type": "",
+    "inv": false,
+    "target": "85%",
+    "qualifier": "65%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Revenue per Available Bed",
+    "formula": "Revenue / Available Beds (vs Target)",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "75%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Conversion Rate",
+    "formula": "Bookings / Enquiries",
+    "type": "",
+    "inv": false,
+    "target": "35%",
+    "qualifier": "20%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Lead Response Time",
+    "formula": "% Responded <2hrs",
+    "type": "",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Financial",
+    "kpi": "EBITDA %",
+    "formula": "EBITDA / Revenue",
+    "type": "",
+    "inv": false,
+    "target": "18%",
+    "qualifier": "10%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Financial",
+    "kpi": "Cost Efficiency",
+    "formula": "Actual OpEx / Budget (Lower Better)",
+    "type": "",
+    "inv": true,
+    "target": "100%",
+    "qualifier": "110%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Financial",
+    "kpi": "Utility Cost Adherence",
+    "formula": "Actual / Budget (Lower Better)",
+    "type": "",
+    "inv": true,
+    "target": "100%",
+    "qualifier": "115%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Cash Flow",
+    "kpi": "Collection Efficiency",
+    "formula": "Collected / Dues",
+    "type": "",
+    "inv": false,
+    "target": "92%",
+    "qualifier": "78%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Cash Flow",
+    "kpi": "Security Deposit Coverage",
+    "formula": "With SD / Occupied",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Cash Flow",
+    "kpi": "Payment Follow-up",
+    "formula": "% Overdue Contacted / Total",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "85%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Cash Flow",
+    "kpi": "Daily Collection Accuracy",
+    "formula": "Entries Matched / Total",
+    "type": "",
+    "inv": false,
+    "target": "99%",
+    "qualifier": "95%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Partner Compliance",
+    "kpi": "HDFC Reporting",
+    "formula": "Reports On Time / Due",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Partner Compliance",
+    "kpi": "Audit Compliance",
+    "formula": "Observations Closed / Raised",
+    "type": "",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Partner Compliance",
+    "kpi": "SLA Adherence",
+    "formula": "SLAs Met / Total",
+    "type": "",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "85%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Customer",
+    "kpi": "CSAT",
+    "formula": "Avg Rating / 5",
+    "type": "",
+    "inv": false,
+    "target": "4.0",
+    "qualifier": "3.5",
+    "erp": "N"
+   },
+   {
+    "outcome": "Customer",
+    "kpi": "Ticket Resolution TAT",
+    "formula": "% Within SLA",
+    "type": "",
+    "inv": false,
+    "target": "85%",
+    "qualifier": "65%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Customer",
+    "kpi": "Complaint Logging Rate",
+    "formula": "% Logged <1hr",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "85%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Customer",
+    "kpi": "Check-in/Check-out TAT",
+    "formula": "% Within SLA",
+    "type": "",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Expansion",
+    "kpi": "Growth Achievement",
+    "formula": "New Beds / Target",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Expansion",
+    "kpi": "Pipeline Conversion",
+    "formula": "On-Track / Pipeline",
+    "type": "",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Institutional Reporting",
+    "formula": "Timely MIS + Zero Exceptions",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "85%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Safety & Security",
+    "formula": "All Properties Compliant",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "ERP Data Entry",
+    "formula": "% Mandatory Fields Correct",
+    "type": "",
+    "inv": false,
+    "target": "98%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "Room Readiness",
+    "formula": "Ready by Check-in / Expected",
+    "type": "",
+    "inv": false,
+    "target": "98%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "HK Audit Score",
+    "formula": "Monthly Quality Audit",
+    "type": "",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "75%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "Maintenance Closure",
+    "formula": "Closed <48hrs / Total",
+    "type": "",
+    "inv": false,
+    "target": "85%",
+    "qualifier": "65%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Property Operations",
+    "kpi": "Daily Report Submission",
+    "formula": "% Days MIS On Time",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   }
+  ]
+ },
+ {
+  "key": "STRATA",
+  "sheet": "Strata",
+  "name": "Strata (Real Estate)",
+  "metrics": [
+   {
+    "outcome": "Sales & Revenue",
+    "kpi": "Sales Velocity",
+    "formula": "Units Sold / Target",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Sales & Revenue",
+    "kpi": "Realization vs Target Price",
+    "formula": "ASP / Target Price",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "100%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Sales & Revenue",
+    "kpi": "CP vs. Digital / Direct",
+    "formula": "Achieved / Target",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": ""
+   },
+   {
+    "outcome": "Sales & Revenue",
+    "kpi": "Collection from Sales",
+    "formula": "Collected / Invoiced",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Sales & Revenue",
+    "kpi": "Lead Generation",
+    "formula": "Qualified Leads / Target",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Sales & Revenue",
+    "kpi": "Lead Response Time",
+    "formula": "% Responded <4hrs",
+    "type": "NA",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Project Delivery",
+    "kpi": "On-time Delivery",
+    "formula": "Milestones On Time / Total",
+    "type": "KPI",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Project Delivery",
+    "kpi": "Cost vs Budget",
+    "formula": "Actual / Budget (Lower Better)",
+    "type": "KPI",
+    "inv": true,
+    "target": "100%",
+    "qualifier": "110%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Construction Finance",
+    "kpi": "Loan Amount",
+    "formula": "Achieved / Target (Loan amt)",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Construction Finance",
+    "kpi": "Interest Rate @ 9.5%",
+    "formula": "Achieved / Target (Interest Rate)",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Leasing & Ops",
+    "kpi": "Operator Onboarding TAT",
+    "formula": "On Time / Planned",
+    "type": "NA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Yield & Returns",
+    "kpi": "Asset Yield %",
+    "formula": "Rental Income / Asset Value",
+    "type": "NA",
+    "inv": false,
+    "target": "Target",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Yield & Returns",
+    "kpi": "IRR Achievement",
+    "formula": "Actual / Projected IRR",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "85%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Regulatory Compliance",
+    "formula": "Approvals Obtained / Required",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "RERA Compliance",
+    "formula": "Filings On Time",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "95%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Safety & Security",
+    "formula": "Site Safety Compliance %",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Stakeholder",
+    "kpi": "Progress Reporting",
+    "formula": "% Report Submitted Quarterly On Time - To Management & Customers",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Stakeholder",
+    "kpi": "Documentation",
+    "formula": "(Allotment Letter, AOS, Leaseback termsheet, sale deed, registration of lease deed, handover documentation) / Sold",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Leasing & Ops",
+    "kpi": "Onboarding S&M Agency (Mandate)",
+    "formula": "Onboarded per Target",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": ""
+   }
+  ]
+ },
+ {
+  "key": "FNB",
+  "sheet": "F&B",
+  "name": "Food & Beverage",
+  "metrics": [
+   {
+    "outcome": "Revenue",
+    "kpi": "Revenue Achievement",
+    "formula": "Aggregate Achieved vs Targeted Revenue",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "95%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Profitability (EBITDA)",
+    "formula": "EBITDA Achieved / Budgeted  (Inhouse business)",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "95%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Quality",
+    "kpi": "CSAT Pan India",
+    "formula": "Aggregate CSAT Score",
+    "type": "KPI",
+    "inv": false,
+    "target": "65%",
+    "qualifier": "50%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "MM Regularity Score",
+    "formula": "% D-2 Values available for all sites daily",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Process Regularity",
+    "formula": "Process Regularity Score",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Quality",
+    "kpi": "Hygiene Score (Kitchens)",
+    "formula": "% Kitchens Avg Hygiene Score of XXX",
+    "type": "KPI",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Fire Safety Score (Kitchens)",
+    "formula": "% Kitchens Fire Safety Score",
+    "type": "KPI",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Up-to-date Costing",
+    "formula": "D-2 Costing ready for all sites",
+    "type": "KPI",
+    "inv": false,
+    "target": "80%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Wastage Control",
+    "formula": "Avg Wastage % (Lower Better)",
+    "type": "KPI",
+    "inv": true,
+    "target": "5%",
+    "qualifier": "8%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Subscription Growth on Occupied Bed Count",
+    "formula": "% Increase with March 31 Baseline",
+    "type": "KPI",
+    "inv": false,
+    "target": "20%",
+    "qualifier": "10%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Revenue",
+    "kpi": "Inorganic Revenue Growth",
+    "formula": "% Incremental Revenue",
+    "type": "KPI",
+    "inv": false,
+    "target": "25%",
+    "qualifier": "15%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Expansion",
+    "kpi": "Plan Submission Timeliness",
+    "formula": "% Submission on time",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Expansion",
+    "kpi": "Manning Efficiency",
+    "formula": "% Adequate manning before start date",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Expansion",
+    "kpi": "Project Delivery Accuracy",
+    "formula": "% Starting on time",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Unit Profitability",
+    "formula": "Profit vs Budget (EBITDA)",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Quality",
+    "kpi": "Guest Satisfaction (CSAT)",
+    "formula": "CSAT Score (scale of 5)",
+    "type": "KPI",
+    "inv": false,
+    "target": "4.0",
+    "qualifier": "2.5",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Quality",
+    "kpi": "Feedback Action Rate",
+    "formula": "% Feedback actioned / Total",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Kitchen Operations",
+    "kpi": "Kitchen Checklist Compliance",
+    "formula": "100% Daily Submission Score",
+    "type": "KPI",
+    "inv": false,
+    "target": "10",
+    "qualifier": "9",
+    "erp": "N"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Production Variance",
+    "formula": "% Variance (Lower Better)",
+    "type": "KPI",
+    "inv": true,
+    "target": "5%",
+    "qualifier": "8%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Invoice Recording",
+    "formula": "% times invoice shared on date of receipt/DC",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Issue Recording Accuracy",
+    "formula": "% difference in system c/s and physical inventory (Lower Better)",
+    "type": "KPI",
+    "inv": true,
+    "target": "3%",
+    "qualifier": "5%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Fire Safety & Entity Documentation",
+    "formula": "100% valid fire extinguisher; % valid legal licence",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "HO Invoice Timeliness",
+    "formula": "% (≤D+4) Dispatch time period",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Petty Cash Compliance",
+    "formula": "Petty cash updated on daily basis",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Quality",
+    "kpi": "Foreign Particle Complaints",
+    "formula": "DPMO (Lower Better)",
+    "type": "KPI",
+    "inv": true,
+    "target": "<1/60,000 opp (5.7σ)",
+    "qualifier": "1/30,000 opp (5.5σ)",
+    "erp": "N"
+   },
+   {
+    "outcome": "Quality",
+    "kpi": "Readiness Evidence Compliance",
+    "formula": "% Timely sharing pics & videos in group",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Quality",
+    "kpi": "Cleaning Compliance",
+    "formula": "Cleaning compliance score (twice daily)",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Kitchen Operations",
+    "kpi": "Kitchen Process Checklist",
+    "formula": "100% Daily Submission Score",
+    "type": "KPI",
+    "inv": false,
+    "target": "9",
+    "qualifier": "7",
+    "erp": "N"
+   },
+   {
+    "outcome": "Quality",
+    "kpi": "Food Taste Score",
+    "formula": "Average taste score",
+    "type": "KPI",
+    "inv": false,
+    "target": "7",
+    "qualifier": "5.5",
+    "erp": "N"
+   },
+   {
+    "outcome": "Quality",
+    "kpi": "Tasting Evidence Compliance",
+    "formula": "% tasting videos / Opportunities",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Food Safety (Sample Storage)",
+    "formula": "Sample storage retention as per policy",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Kitchen Operations",
+    "kpi": "Production Timeline Compliance",
+    "formula": "% meals ready on time",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Forecast Compliance",
+    "formula": "Variation of production from forecast (Lower Better)",
+    "type": "KPI",
+    "inv": true,
+    "target": "4%",
+    "qualifier": "7%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Invoice Submission",
+    "formula": "% times invoice/DC shared on date of receipt",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Quality",
+    "kpi": "Store Cleanliness",
+    "formula": "Daily store audit score",
+    "type": "KPI",
+    "inv": false,
+    "target": "8.5",
+    "qualifier": "7",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Pest Control Compliance",
+    "formula": "% schedule compliance",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Quality",
+    "kpi": "Raw Material Quality Check",
+    "formula": "% times done / times received",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Quality",
+    "kpi": "Receiving Quantity Check",
+    "formula": "% times done / times received",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Kitchen Operations",
+    "kpi": "Stored Items Inspection",
+    "formula": "% times inspected daily (damp/spoilage/insects)",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Material Utilisation",
+    "formula": "% expired items EOM (Lower Better)",
+    "type": "KPI",
+    "inv": true,
+    "target": "0.1%",
+    "qualifier": "0.3%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Issue Entry Accuracy",
+    "formula": "% difference in system c/s and physical inventory value (Lower Better)",
+    "type": "KPI",
+    "inv": true,
+    "target": "2%",
+    "qualifier": "5%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Kitchen Operations",
+    "kpi": "Labeling Dispatch Compliance",
+    "formula": "% labelling done / Opportunities",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "75%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Driver Checklist Compliance",
+    "formula": "Driver's checklist maintained %",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "75%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Kitchen Operations",
+    "kpi": "Dispatch Time Compliance",
+    "formula": "% on time dispatch",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "75%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Kitchen Operations",
+    "kpi": "Service / Delivery Timeliness",
+    "formula": "% on time service",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "75%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Kitchen Operations",
+    "kpi": "Driver Availability",
+    "formula": "% planned for",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "75%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Kitchen Operations",
+    "kpi": "Vehicle Readiness",
+    "formula": "% days alternate vehicles needed (Lower Better)",
+    "type": "KPI",
+    "inv": true,
+    "target": "10%",
+    "qualifier": "17%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Vehicle Distance Logging",
+    "formula": "% Days logs maintained",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "75%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Operating Margin",
+    "kpi": "Logistics Cost Control",
+    "formula": "Overall additional cost vs Baseline vs.Prev Yr Baseline (Lower Better)",
+    "type": "KPI",
+    "inv": true,
+    "target": "105%",
+    "qualifier": "115%",
+    "erp": "N"
+   }
+  ]
+ },
+ {
+  "key": "PROJECTS",
+  "sheet": "Projects_1",
+  "name": "Projects",
+  "metrics": [
+   {
+    "outcome": "Cost",
+    "kpi": "Project Cost vs Estimate",
+    "formula": "Actual / Estimate (Lower Better)",
+    "type": "KPI",
+    "inv": true,
+    "target": "100%",
+    "qualifier": "110%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Time",
+    "kpi": "On-time Delivery",
+    "formula": "On Schedule / Total",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Time",
+    "kpi": "Daily Progress Reporting",
+    "formula": "% Days Report Submitted On Time",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Quality",
+    "kpi": "Snag Resolution Rate",
+    "formula": "Resolved in TAT / Total",
+    "type": "KRA",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Quality",
+    "kpi": "Rework Rate",
+    "formula": "Rework / Deliverables (Lower Better)",
+    "type": "KPI",
+    "inv": true,
+    "target": "3%",
+    "qualifier": "8%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Regulatory Approvals TAT",
+    "formula": "On Time / Required",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "85%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Pipeline",
+    "kpi": "Staffing vs Plan",
+    "formula": "Onboarded / Planned HC",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Site Operations",
+    "kpi": "Material Tracking Compliance",
+    "formula": "Materials Tracked in System / Received",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "",
+    "kpi": "Design Optimization",
+    "formula": "Achieved / Available FSI",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "98%",
+    "erp": ""
+   },
+   {
+    "outcome": "",
+    "kpi": "Area Optimization",
+    "formula": "Achieved/ Target Sellable Area",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "98%",
+    "erp": ""
+   },
+   {
+    "outcome": "",
+    "kpi": "Appointment of consultants",
+    "formula": "Onboarded on time / Total Planned",
+    "type": "KRA",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "80%",
+    "erp": ""
+   }
+  ]
+ },
+ {
+  "key": "TECH",
+  "sheet": "Tech-ERP_1",
+  "name": "Technology & ERP",
+  "metrics": [
+   {
+    "outcome": "Automation",
+    "kpi": "Workflow Digitization",
+    "formula": "% Workflows automated ( XX / 9)",
+    "type": "KPI",
+    "inv": false,
+    "target": "80%",
+    "qualifier": "50%",
+    "erp": "N"
+   },
+   {
+    "outcome": "ERP Adoption",
+    "kpi": "Data Entry Accuracy audit",
+    "formula": "Defects Identified / Total (Sampled)",
+    "type": "KRA",
+    "inv": true,
+    "target": "5%",
+    "qualifier": "8%",
+    "erp": "N"
+   },
+   {
+    "outcome": "ERP Adoption",
+    "kpi": "User Training Completion",
+    "formula": "Users Trained within 1 month of joining/ Total Users",
+    "type": "KPI",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "75%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Data & Reporting",
+    "kpi": "Report Availability",
+    "formula": "Auto Reports On Time / Total",
+    "type": "KPI",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Data & Reporting",
+    "kpi": "Data Accuracy Score",
+    "formula": "Ensure correction < 72Hrs / Total (Sampled)",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Stakeholder",
+    "kpi": "Support Ticket TAT",
+    "formula": "% User Tickets Resolved <SLA / Total",
+    "type": "KRA",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Migration",
+    "kpi": "ERP Migration Milestones",
+    "formula": "Phases Completed / Planned",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Migration",
+    "kpi": "Data Migration Accuracy",
+    "formula": "Clean / Migrated",
+    "type": "KPI",
+    "inv": false,
+    "target": "99%",
+    "qualifier": "95%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Continuous Improvement",
+    "kpi": "Solutions Implemented",
+    "formula": "Solutions Implemented / Total Solutions approved",
+    "type": "KPI",
+    "inv": false,
+    "target": "80%",
+    "qualifier": "60%",
+    "erp": ""
+   },
+   {
+    "outcome": "",
+    "kpi": "ERP performance",
+    "formula": "Achieved SLA / Target",
+    "type": "KPI",
+    "inv": false,
+    "target": "",
+    "qualifier": "",
+    "erp": ""
+   },
+   {
+    "outcome": "",
+    "kpi": "Features and Modules to be developed",
+    "formula": "Achieved / Planned",
+    "type": "KPI",
+    "inv": false,
+    "target": "",
+    "qualifier": "",
+    "erp": ""
+   },
+   {
+    "outcome": "Optimization",
+    "kpi": "Workflow Digitization",
+    "formula": "Time Saved",
+    "type": "KPI",
+    "inv": false,
+    "target": "",
+    "qualifier": "",
+    "erp": ""
+   }
+  ]
+ },
+ {
+  "key": "HR",
+  "sheet": "HR_1",
+  "name": "Human Resources",
+  "metrics": [
+   {
+    "outcome": "Acquisition",
+    "kpi": "Hiring TAT",
+    "formula": "Filled within Target / Openings",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Acquisition",
+    "kpi": "Cost per Hire",
+    "formula": "Actual / Budget (Lower Better)",
+    "type": "KPI",
+    "inv": true,
+    "target": "100%",
+    "qualifier": "120%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Retention",
+    "kpi": "Employee Engagement",
+    "formula": "Survey Score / 5",
+    "type": "KPI",
+    "inv": false,
+    "target": "4.0",
+    "qualifier": "3.0",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "HR Statutory Compliance",
+    "formula": "PF/ESI/Bonus Filings On Time",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "HRIS Data Accuracy",
+    "formula": "Correct / Total Records",
+    "type": "KPI",
+    "inv": false,
+    "target": "98%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Performance",
+    "kpi": "Appraisal Cycle Completion",
+    "formula": "On Time / Due",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "85%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Efficiency",
+    "kpi": "HR Query Resolution TAT",
+    "formula": "Resolved in SLA / Total",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Efficiency",
+    "kpi": "Payroll Accuracy",
+    "formula": "Error-free Payslips / Total",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "97%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Attendance",
+    "kpi": "Attendance Validation",
+    "formula": "Salary Pay-out based on H Factor / Total",
+    "type": "KPI",
+    "inv": false,
+    "target": "",
+    "qualifier": "",
+    "erp": ""
+   },
+   {
+    "outcome": "Payroll",
+    "kpi": "Payroll Data submission",
+    "formula": "Payroll Data Submitted on Time / Target Date",
+    "type": "KPI",
+    "inv": false,
+    "target": "",
+    "qualifier": "",
+    "erp": ""
+   },
+   {
+    "outcome": "Onboarding",
+    "kpi": "Start-up Kit Ready, Communication of New Employee, Induction",
+    "formula": "Completed on Time / Target",
+    "type": "KRA",
+    "inv": false,
+    "target": "",
+    "qualifier": "",
+    "erp": ""
+   }
+  ]
+ },
+ {
+  "key": "PROC",
+  "sheet": "Procurement_1",
+  "name": "Admin & Procurement",
+  "metrics": [
+   {
+    "outcome": "Cost",
+    "kpi": "Procurement Savings",
+    "formula": "Savings / Spend",
+    "type": "KRA",
+    "inv": false,
+    "target": "8%",
+    "qualifier": "3%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Cost",
+    "kpi": "AMC Renewal TAT",
+    "formula": "On Time / Due",
+    "type": "KRA",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Cost",
+    "kpi": "Approved PO Cycle Time",
+    "formula": "POs Processed <TAT (2 Business days) / Total",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Vendor",
+    "kpi": "Vendor SLA Compliance",
+    "formula": "Meeting SLA / Active",
+    "type": "",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "75%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Vendor",
+    "kpi": "Vendor Onboarding TAT",
+    "formula": "Within Target / New",
+    "type": "",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Vendor",
+    "kpi": "Vendor Documentation",
+    "formula": "Complete Docs / Total Vendors",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "85%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Operations",
+    "kpi": "Asset Utilization & Tracking",
+    "formula": "Tracked / Total Assets",
+    "type": "KRA",
+    "inv": false,
+    "target": "98%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Operations",
+    "kpi": "Inventory Accuracy",
+    "formula": "Physical / System Match",
+    "type": "KRA",
+    "inv": false,
+    "target": "97%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Operations",
+    "kpi": "Facility Maintenance Score",
+    "formula": "PM Completed / Due",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "75%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Procurement Policy Compliance",
+    "formula": "Compliant / Total Purchases",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Insurance Coverage",
+    "formula": "All Assets Insured / Total",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Stakeholder",
+    "kpi": "Internal Satisfaction",
+    "formula": "Survey Score / 5",
+    "type": "",
+    "inv": false,
+    "target": "4.0",
+    "qualifier": "3.0",
+    "erp": "N"
+   },
+   {
+    "outcome": "Efficiency",
+    "kpi": "Contract Compliance",
+    "formula": "Renewed on Time / Due",
+    "type": "KRA",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Efficiency",
+    "kpi": "GRN Processing TAT",
+    "formula": "GRNs Processed <24hrs / Total",
+    "type": "KRA",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Sustainability",
+    "kpi": "Energy Efficiency",
+    "formula": "Consumption within Target / Total Properties",
+    "type": "",
+    "inv": false,
+    "target": "85%",
+    "qualifier": "65%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Store Operations",
+    "kpi": "Store Issue Accuracy",
+    "formula": "Items Issued Correctly / Total Issues",
+    "type": "",
+    "inv": false,
+    "target": "99%",
+    "qualifier": "95%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Inventory",
+    "kpi": "Material Tracking",
+    "formula": "Materials Tracked in System / Total Received",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   }
+  ]
+ },
+ {
+  "key": "MKT",
+  "sheet": "Marketing_1",
+  "name": "Marketing",
+  "metrics": [
+   {
+    "outcome": "Lead Generation",
+    "kpi": "Marketing Qualified Leads (MQLs)",
+    "formula": "Total MQLs Generated / Target",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "70%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Lead Generation",
+    "kpi": "Sales Qualified Leads",
+    "formula": "Total SQLs  / Target",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "50%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Lead Generation",
+    "kpi": "Cost per Lead (CPL) (Lower Better)",
+    "formula": "Total Marketing Spend / Total Leads",
+    "type": "KPI",
+    "inv": true,
+    "target": "Target INR",
+    "qualifier": "130%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Lead Generation",
+    "kpi": "Cost per Acquisition (CPA)",
+    "formula": "Total Spend / Confirmed Bookings (Lower Better)",
+    "type": "KPI",
+    "inv": true,
+    "target": "Target INR",
+    "qualifier": "140%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Lead Generation",
+    "kpi": "Channel-wise Lead Volume",
+    "formula": "Leads from Each Channel / Channel Target",
+    "type": "No",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "65%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Lead Generation",
+    "kpi": "Enquiry Response TAT",
+    "formula": "% Enquiries Routed to Sales <1hr / Total",
+    "type": "No",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Brand & Digital",
+    "kpi": "Brand Awareness Score",
+    "formula": "Aided Brand Recall (Survey-based, Quarterly)",
+    "type": "No",
+    "inv": false,
+    "target": "Target %",
+    "qualifier": "50%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Brand & Digital",
+    "kpi": "Website Traffic Growth",
+    "formula": "Monthly Unique Visitors Growth vs Baseline",
+    "type": "KPI",
+    "inv": false,
+    "target": "15% YoY",
+    "qualifier": "5%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Brand & Digital",
+    "kpi": "Social Media Engagement Rate",
+    "formula": "Engagements / Impressions across Platforms",
+    "type": "KPI",
+    "inv": false,
+    "target": "4%",
+    "qualifier": "2%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Brand & Digital",
+    "kpi": "SEO Performance",
+    "formula": "Target Keywords in Top 10 (target keyword in page 1)/ Total Tracked Keywords",
+    "type": "KPI",
+    "inv": false,
+    "target": "60%",
+    "qualifier": "30%",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Brand & Digital",
+    "kpi": "Content Calendar Adherence",
+    "formula": "Posts Published on Schedule / Planned",
+    "type": "KPI",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Brand & Digital",
+    "kpi": "Google Business Profile Rating",
+    "formula": "Avg Rating Maintained across All Properties",
+    "type": "No",
+    "inv": false,
+    "target": "4.2",
+    "qualifier": "3.8",
+    "erp": "Y"
+   },
+   {
+    "outcome": "Campaign & ROI",
+    "kpi": "Campaign ROI",
+    "formula": "Revenue Attributed to Campaigns / Campaign Spend",
+    "type": "KPI",
+    "inv": false,
+    "target": "5x",
+    "qualifier": "2x",
+    "erp": "N"
+   },
+   {
+    "outcome": "Campaign & ROI",
+    "kpi": "Campaign Delivery on Time",
+    "formula": "Campaigns Launched on Schedule / Planned",
+    "type": "KRA",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Campaign & ROI",
+    "kpi": "Event / Activation Leads",
+    "formula": "Leads from Events / Event Target",
+    "type": "No",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "50%",
+    "erp": "N"
+   },
+   {
+    "outcome": "BU Support",
+    "kpi": "BU Marketing Satisfaction",
+    "formula": "Internal BU Stakeholder Survey / 5",
+    "type": "No",
+    "inv": false,
+    "target": "4.0",
+    "qualifier": "3.0",
+    "erp": "N"
+   },
+   {
+    "outcome": "BU Support",
+    "kpi": "Collateral & Creative TAT",
+    "formula": "Assets Delivered within SLA / Total Requests",
+    "type": "No",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "BU Support",
+    "kpi": "Brand Guideline Compliance",
+    "formula": "Audit Score of Published Materials",
+    "type": "No",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "85%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Marketing Spend vs Budget",
+    "formula": "Actual / Approved Budget",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "110%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Data Privacy & Consent",
+    "formula": "Campaigns with Proper Consent Mechanisms / Total",
+    "type": "No",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Vendor / Agency Documentation",
+    "formula": "Agencies with Complete Contracts & NDAs / Total",
+    "type": "No",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Execution",
+    "kpi": "Daily Social Media Posting",
+    "formula": "% Days with Scheduled Posts Published / Total Days",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Execution",
+    "kpi": "Listing Accuracy (Aggregators)",
+    "formula": "% Listings Updated & Accurate / Total Active Listings",
+    "type": "No",
+    "inv": false,
+    "target": "98%",
+    "qualifier": "90%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Execution",
+    "kpi": "Lead Data Quality",
+    "formula": "% Leads with Complete Data (Name, Phone, Source) / Total",
+    "type": "KPI",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "85%",
+    "erp": "P"
+   },
+   {
+    "outcome": "Execution",
+    "kpi": "Creative Production Volume",
+    "formula": "Assets Produced / Target per Month",
+    "type": "No",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "75%",
+    "erp": "N"
+   }
+  ]
+ },
+ {
+  "key": "BD",
+  "sheet": "BD",
+  "name": "Business Development",
+  "metrics": [
+   {
+    "outcome": "Pipeline & Revenue",
+    "kpi": "New Deals Signed",
+    "formula": "New Contracts / Agreements Signed / Annual Target",
+    "type": "No",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "60%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Pipeline & Revenue",
+    "kpi": "Revenue from New Deals",
+    "formula": "Revenue Committed from New Deals / Target",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Pipeline & Revenue",
+    "kpi": "Pipeline Value",
+    "formula": "Active Pipeline Value / Target Pipeline",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Pipeline & Revenue",
+    "kpi": "Pipeline Conversion Rate",
+    "formula": "Deals Closed / Total Qualified Opportunities",
+    "type": "KRA",
+    "inv": false,
+    "target": "25%",
+    "qualifier": "12%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Pipeline & Revenue",
+    "kpi": "New Beds Committed",
+    "formula": "Beds from New Deals / Annual Target",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Partnerships",
+    "kpi": "Institutional Partner Retention",
+    "formula": "Partners Renewed / Partners Due for Renewal",
+    "type": "KRA",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "75%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Partnerships",
+    "kpi": "New Institutional Partnerships",
+    "formula": "New Instituitional Partners (Preferred Status) Onboarded / Target",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "60%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Partnerships",
+    "kpi": "Partner NPS",
+    "formula": "NPS from Institutional Partners (Survey)",
+    "type": "No",
+    "inv": false,
+    "target": "70+",
+    "qualifier": "50",
+    "erp": "N"
+   },
+   {
+    "outcome": "Partnerships",
+    "kpi": "Key Account Engagement",
+    "formula": "Quarterly Touchpoints Completed / Planned per Key Account",
+    "type": "No",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Deal Management",
+    "kpi": "Deal Closure Cycle Time",
+    "formula": "Avg Days from Qualified Lead to Signed Deal / Target (Lower Better)",
+    "type": "No",
+    "inv": true,
+    "target": "Target Days",
+    "qualifier": "130%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Deal Management",
+    "kpi": "Proposal Win Rate",
+    "formula": "Proposals Won / Total Proposals Submitted",
+    "type": "KRA",
+    "inv": false,
+    "target": "35%",
+    "qualifier": "15%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Deal Management",
+    "kpi": "Proposal Submission TAT",
+    "formula": "Proposals Submitted within SLA / Total RFPs Received",
+    "type": "KPI",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Deal Management",
+    "kpi": "Due Diligence Completion",
+    "formula": "Properties with Complete DD / Total in Pipeline",
+    "type": "No",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Market Intelligence",
+    "kpi": "Micro-market Reports",
+    "formula": "Markets Analyzed & Reported / Target (Quarterly)",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Market Intelligence",
+    "kpi": "Competitor Tracking",
+    "formula": "Competitor Reports Updated on Schedule / Total Due",
+    "type": "No",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Execution",
+    "kpi": "CRM Data Quality",
+    "formula": "% Leads & Deals with Complete Data in CRM / Total",
+    "type": "No",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "85%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Execution",
+    "kpi": "Site Visit Coordination",
+    "formula": "Site Visits Executed within 48hrs of Request / Total",
+    "type": "No",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Execution",
+    "kpi": "Daily Activity Logging",
+    "formula": "% Days BD Activity Logged in CRM / Working Days",
+    "type": "No",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Execution",
+    "kpi": "Follow-up Compliance",
+    "formula": "% Leads Followed Up within SLA / Total Assigned",
+    "type": "No",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Execution",
+    "kpi": "MIS & Reporting Timeliness",
+    "formula": "Weekly/Monthly BD Reports Submitted on Time / Due",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Agreement Documentation",
+    "formula": "% Deals with Complete Legal Documentation / Total Signed",
+    "type": "No",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "BD Spend vs Budget",
+    "formula": "Actual Travel + Entertainment / Approved Budget",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "115%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Data Confidentiality",
+    "formula": "Zero NDA Breaches + Compliance Audit Score",
+    "type": "No",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   }
+  ]
+ }
+]

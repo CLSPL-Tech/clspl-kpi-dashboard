@@ -115,6 +115,21 @@
   td.n{color:var(--mute)}
   [hidden]{display:none!important}
   #err{display:none;background:#fde8e8;color:#8a1f1f;border-radius:12px;padding:14px 18px;margin:16px 0}
+
+  .bubar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 24px 0;background:var(--bg,#fff)}
+  .bubar button{border:1px solid var(--line,#d9dfe8);background:#fff;color:var(--ink,#1c2b3a);font:500 13px inherit;padding:6px 12px;border-radius:16px;cursor:pointer}
+  .bubar button.on{background:var(--brand,#1f4e78);color:#fff;border-color:var(--brand,#1f4e78)}
+  #viewBU{padding:16px 24px}
+  #viewBU .bugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+  #viewBU .bucard{border:1px solid var(--line,#d9dfe8);border-radius:10px;padding:12px;background:#fff}
+  #viewBU .bucard h4{margin:0 0 4px;font-size:14px}
+  #viewBU .bucard .m{font-size:12px;color:#5b6b7d}
+  #viewBU .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:#eef2f7;margin-right:4px}
+  #viewBU .tag.y{background:#dff3e8}#viewBU .tag.p{background:#fdf1cf}#viewBU .tag.n{background:#eceff3}
+  #viewBU table{border-collapse:collapse;width:100%;font-size:13px}#viewBU td,#viewBU th{border-bottom:1px solid #e6ebf2;padding:6px 8px;text-align:left;vertical-align:top}
+  #viewBU .sub2{display:flex;gap:16px;border-bottom:1px solid #e6ebf2}
+  #viewBU .sub2 button{border:0;background:transparent;font:500 14px inherit;padding:8px 0;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+  #viewBU .sub2 button.on{border-bottom-color:var(--brand,#1f4e78)}
 </style>
 </head>
 <body>
@@ -131,11 +146,13 @@
     <button id="xlsBtn" class="btn">Download Excel</button>
   </div>
 </header>
+<nav class="bubar" id="bubar"></nav>
 <nav class="tabs" id="tabs"><button class="on" data-v="viewDash">Dashboard</button><button data-v="viewDetail">Details</button><button data-v="viewReadme">Read me</button></nav>
 <main>
   <div id="err"></div>
   <div class="filters" id="filters"></div>
   <div class="chips" id="chips"></div>
+  <div id="viewBU" hidden></div>
   <div id="viewDash">
   <div class="layout">
     <div class="left">
@@ -396,7 +413,7 @@ function renderCharts(props,P="",detail=false){
       borderDash:exp?[8,5]:[3,4],pointRadius:0,borderWidth:2.5,endLabel:txt,order:-1});        // one Expected or Qualifier line
   const vtxt = v => m.type==="pct"? pctTxt(v) : v;
   const yTop = arr => { const v=arr.filter(x=>x!=null), mx=v.length? Math.max(...v):0;       // axis top with headroom above the highest line
-    return (m.type==="pct" && mx<95)? Math.max(5, mx*1.15) : (m.type==="pct"? 100 : undefined); };
+    return (m.type==="pct" && mx<95)? Math.max(5, mx*1.15) : (m.type==="pct"? Math.max(100,Math.ceil(mx*1.1/10)*10) : undefined); };
   const segB=I("seg").querySelector("button[data-v=bars]"); if(segB) segB.textContent = singleProp? "By month" : "By property";
   const months = state.sel.month.size>=2? selM : allMonths();            // 2+ months picked: show only those
   const hl = state.sel.month.size===1? new Set(selM) : new Set();          // 1 month picked: show all, highlight it
@@ -699,6 +716,51 @@ document.getElementById("tabs").addEventListener("click", e=>{
   const b=e.target.closest("button[data-v]"); if(!b) return; showTab(b.dataset.v);
 });
 
+
+// ---------- Business unit tabs (goal sheet) ----------
+let GOALS=[], buSel="ALL", buSub="dash";
+const ERPTXT={Y:["In ERP","y"],P:["Partly in ERP","p"],N:["Manual / other source","n"],"":["Source not marked","n"]};
+async function loadGoals(){ try{ GOALS=await (await fetch("goals.json",{cache:"no-cache"})).json(); }catch(e){ GOALS=[]; } buildBuBar(); }
+function buildBuBar(){
+  const bar=document.getElementById("bubar"); if(!GOALS.length){bar.hidden=true;return;}
+  bar.innerHTML=`<button data-b="ALL" class="on">ILH + LOCAL overview</button>`+GOALS.map(g=>`<button data-b="${g.key}" title="${esc(g.name)}">${esc(g.name)}</button>`).join("");
+  bar.addEventListener("click",e=>{const b=e.target.closest("button[data-b]"); if(b) selectBU(b.dataset.b);});
+}
+function selectBU(k){
+  buSel=k; buSub="dash";
+  document.querySelectorAll("#bubar button").forEach(x=>x.classList.toggle("on",x.dataset.b===k));
+  const live=(k==="ALL"||k==="ILH"||k==="LOCAL");                 // ILH and LOCAL use the live dashboard below
+  document.getElementById("tabs").hidden=!live;
+  document.getElementById("viewBU").hidden=live;
+  if(live){
+    state.sel.brand=new Set(k==="ALL"?[]:[k]);
+    if(typeof refreshFilters==="function") refreshFilters();
+    showTab(state.tab); 
+  } else {
+    ["viewDash","viewDetail","viewReadme","filters","chips"].forEach(v=>document.getElementById(v).hidden=true);
+    renderBU();
+  }
+  document.getElementById("xlsBtn").hidden=!live;
+}
+function renderBU(){
+  const g=GOALS.find(x=>x.key===buSel), el=document.getElementById("viewBU"); if(!g) return;
+  const cnt={Y:0,P:0,N:0}; g.metrics.forEach(m=>cnt[m.erp in cnt?m.erp:"N"]++);
+  const head=`<h2 style="margin:0 0 4px">${esc(g.name)}</h2><div class="m" style="color:#5b6b7d;font-size:13px">${g.metrics.length} goal-sheet metrics &middot; ${cnt.Y} in ERP &middot; ${cnt.P} partly in ERP &middot; ${cnt.N} manual or other source &middot; Targets and qualifiers from the CLSPL KPI Goal Sheet v4.1 (${esc(g.sheet)} tab)</div>
+   <div class="sub2" style="margin-top:10px"><button data-s="dash" class="${buSub==="dash"?"on":""}">Dashboard</button><button data-s="read" class="${buSub==="read"?"on":""}">Read me</button></div>`;
+  let body="";
+  if(buSub==="dash"){
+    body=`<p class="note" style="color:#5b6b7d;font-size:13px">No figures are connected for this business unit yet, so the cards show the Expected (target) and Qualifier from the goal sheet. Figures appear here as each data source is connected.</p><div class="bugrid">`+
+      g.metrics.map(m=>{const e=ERPTXT[m.erp]||ERPTXT[""];
+        return `<div class="bucard"><h4>${esc(m.kpi)}</h4><div class="m"><span class="tag">${esc(m.type||"-")}</span><span class="tag ${e[1]}">${e[0]}</span>${m.inv?'<span class="tag">lower is better</span>':""}</div>
+        <div style="font-size:22px;color:#9aa4b5;margin:8px 0">No data</div><div class="m">Expected ${esc(m.target||"-")} &middot; Qualifier ${esc(m.qualifier||"-")}</div><div class="m" style="margin-top:4px">${esc(m.outcome)}</div></div>`;}).join("")+`</div>`;
+  } else {
+    body=`<table><thead><tr><th>Business outcome</th><th>Metric</th><th>How it is calculated</th><th>Type</th><th>Expected</th><th>Qualifier</th><th>Lower is better</th><th>Data source</th></tr></thead><tbody>`+
+      g.metrics.map(m=>`<tr><td>${esc(m.outcome)}</td><td>${esc(m.kpi)}</td><td>${esc(m.formula)}</td><td>${esc(m.type)}</td><td>${esc(m.target)}</td><td>${esc(m.qualifier)}</td><td>${m.inv?"Yes":"No"}</td><td>${(ERPTXT[m.erp]||ERPTXT[""])[0]}</td></tr>`).join("")+`</tbody></table>`;
+  }
+  el.innerHTML=head+body;
+  el.querySelector(".sub2").addEventListener("click",e=>{const b=e.target.closest("button[data-s]"); if(b){buSub=b.dataset.s; renderBU();}});
+}
+
 // ---------- start ----------
 (async function(){
   try{
@@ -709,7 +771,7 @@ document.getElementById("tabs").addEventListener("click", e=>{
     document.getElementById("xlsBtn").onclick=downloadExcel;
     buildFilters(); state.metric=(MET.find(m=>m.kind==="KPI")||MET[0]).key; state.cmp=new Set([state.metric]);
     state.sel.month.add(allMonths().slice(-1)[0]);               // start on the latest month
-    render(); renderReadme();
+    render(); renderReadme(); loadGoals();
   }catch(e){const er=document.getElementById("err");er.style.display="block";er.textContent="Could not load the data: "+e.message;
     document.getElementById("refreshed").textContent="not loaded";}
 })();
