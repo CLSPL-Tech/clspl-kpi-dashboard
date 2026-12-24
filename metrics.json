@@ -1,5 +1,61 @@
 [
  {
+  "key": "REVACH",
+  "label": "Revenue Achievement",
+  "kind": "KPI",
+  "brands": [
+   "ILH",
+   "LOCAL"
+  ],
+  "lower": false,
+  "combinable": true,
+  "type": "pct",
+  "target": {
+   "ILH": 1.0,
+   "LOCAL": 1.0
+  },
+  "qualifier": {
+   "ILH": 0.9,
+   "LOCAL": 0.9
+  },
+  "definition": {
+   "ILH": "Actual revenue for the month / budgeted revenue for the month.",
+   "LOCAL": "Actual revenue for the month / budgeted revenue for the month."
+  },
+  "source": "Actual revenue: the monthly MIS / P&L file. Budgeted revenue: the consolidated budget file (monthly Revenue row of each property).",
+  "formula": "Revenue Achievement = sum of actual revenue / sum of budgeted revenue. Properties with no revenue budget show no figure.",
+  "num_label": "Actual revenue (Rs)",
+  "den_label": "Budgeted revenue (Rs)"
+ },
+ {
+  "key": "OCCR",
+  "label": "Occupancy Rate",
+  "kind": "KPI",
+  "brands": [
+   "ILH",
+   "LOCAL"
+  ],
+  "lower": false,
+  "combinable": true,
+  "type": "pct",
+  "target": {
+   "ILH": 1.0,
+   "LOCAL": 1.0
+  },
+  "qualifier": {
+   "ILH": 0.9,
+   "LOCAL": 0.9
+  },
+  "definition": {
+   "ILH": "Average occupied beds / budgeted beds (property capacity x budgeted occupancy).",
+   "LOCAL": "Average occupied beds / budgeted beds (property capacity x budgeted occupancy)."
+  },
+  "source": "Occupied beds: the Cribb raw report where the month has one, otherwise the MIS file. Budgeted beds: the consolidated budget file (Target No. of Beds).",
+  "formula": "Occupancy Rate = occupied bed-nights / (budgeted beds x days in the period). A bed counts as occupied from move-in through move-out day.",
+  "num_label": "Occupied bed-nights",
+  "den_label": "Budgeted beds x days"
+ },
+ {
   "key": "COLL",
   "label": "Collection Efficiency",
   "kind": "KPI",
@@ -216,5 +272,89 @@
   },
   "source": "Raw tenant report columns: Bed Linked, Occupied Beds - Actual Move-In, Occupied Beds - Actual Move-Out.",
   "formula": "Per bed-linked tenant, occupied bed-nights = days from move-in through move-out day (both included), counted only inside the period. Average Occupied Beds = bed-nights / days in the period. Several properties add up their averages; several months give total bed-nights / total days. Shown as information only (no target)."
+ },
+ {
+  "key": "EBITDA",
+  "label": "EBITDA Achievement",
+  "kind": "KPI",
+  "brands": [
+   "ILH",
+   "LOCAL"
+  ],
+  "lower": false,
+  "combinable": true,
+  "type": "pct",
+  "target": {
+   "ILH": 1.0,
+   "LOCAL": 1.0
+  },
+  "qualifier": {
+   "ILH": 0.9,
+   "LOCAL": 0.9
+  },
+  "definition": {
+   "ILH": "Property EBITDA / budgeted EBITDA (EBITDA before furniture rent).",
+   "LOCAL": "Property EBITDA / budgeted EBITDA (EBITDA before furniture rent)."
+  },
+  "source": "Actual EBITDA: the monthly MIS / P&L file (EBITDA (Rs.) line). Budgeted EBITDA: the consolidated budget file.",
+  "formula": "EBITDA Achievement = sum of actual EBITDA / sum of budgeted EBITDA. A property-month whose budgeted EBITDA is zero or negative shows no figure.",
+  "num_label": "Actual EBITDA (Rs)",
+  "den_label": "Budgeted EBITDA (Rs)"
+ },
+ {
+  "key": "RPB",
+  "label": "Revenue Realisation per Bed",
+  "kind": "KRA",
+  "brands": [
+   "ILH",
+   "LOCAL"
+  ],
+  "lower": false,
+  "combinable": true,
+  "type": "pct",
+  "target": {
+   "ILH": 1.0,
+   "LOCAL": 1.0
+  },
+  "qualifier": {
+   "ILH": 0.8,
+   "LOCAL": 0.8
+  },
+  "definition": {
+   "ILH": "Actual revenue per occupied bed / budgeted revenue rate per bed.",
+   "LOCAL": "Actual revenue per occupied bed / budgeted revenue rate per bed."
+  },
+  "source": "Actual revenue and occupied beds: the monthly MIS / P&L file. Rate per bed: the consolidated budget (the combined CY Budget rate for ILH properties, budget revenue / budgeted beds for LOCAL).",
+  "formula": "Revenue Realisation per Bed = sum of actual revenue / sum of (occupied beds x budget rate per bed).",
+  "num_label": "Actual revenue (Rs)",
+  "den_label": "Occupied beds x budget rate per bed (Rs)"
+ },
+ {
+  "key": "UTIL",
+  "label": "Utility Cost Adherence",
+  "kind": "KRA",
+  "brands": [
+   "ILH",
+   "LOCAL"
+  ],
+  "lower": true,
+  "combinable": true,
+  "type": "pct",
+  "target": {
+   "ILH": 1.0,
+   "LOCAL": 1.0
+  },
+  "qualifier": {
+   "ILH": 1.1,
+   "LOCAL": 1.15
+  },
+  "definition": {
+   "ILH": "Actual utility cost / budgeted utility cost (lower is better).",
+   "LOCAL": "Actual utility cost / budgeted utility cost (lower is better)."
+  },
+  "source": "Actual cost: the monthly MIS / P&L file. Budget: the consolidated budget file. Utility cost = Electricity Cost (net of reimbursements) + Water Cost + Room Utility Cost.",
+  "formula": "Utility Cost Adherence = sum of actual utility cost / sum of budgeted utility cost. Lower is better: green at or below Expected, amber at or below Qualifier, red above.",
+  "num_label": "Actual utility cost (Rs)",
+  "den_label": "Budgeted utility cost (Rs)"
  }
 ]

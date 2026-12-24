@@ -1,6 +1,27 @@
 {
- "generated": "2026-12-24T17:26:38",
+ "generated": "2026-12-24T18:28:56",
  "months": [
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "start": "2026-04-01",
+   "end": "2026-04-30",
+   "source": "MIS / P&L actuals"
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "start": "2026-05-01",
+   "end": "2026-05-31",
+   "source": "MIS / P&L actuals"
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "start": "2026-06-01",
+   "end": "2026-06-30",
+   "source": "MIS / P&L actuals"
+  },
   {
    "month": "2026-09",
    "status": "Final",
@@ -31,6 +52,62 @@
   }
  ],
  "metrics": [
+  {
+   "key": "REVACH",
+   "label": "Revenue Achievement",
+   "kind": "KPI",
+   "brands": [
+    "ILH",
+    "LOCAL"
+   ],
+   "lower": false,
+   "combinable": true,
+   "type": "pct",
+   "target": {
+    "ILH": 1.0,
+    "LOCAL": 1.0
+   },
+   "qualifier": {
+    "ILH": 0.9,
+    "LOCAL": 0.9
+   },
+   "definition": {
+    "ILH": "Actual revenue for the month / budgeted revenue for the month.",
+    "LOCAL": "Actual revenue for the month / budgeted revenue for the month."
+   },
+   "source": "Actual revenue: the monthly MIS / P&L file. Budgeted revenue: the consolidated budget file (monthly Revenue row of each property).",
+   "formula": "Revenue Achievement = sum of actual revenue / sum of budgeted revenue. Properties with no revenue budget show no figure.",
+   "num_label": "Actual revenue (Rs)",
+   "den_label": "Budgeted revenue (Rs)"
+  },
+  {
+   "key": "OCCR",
+   "label": "Occupancy Rate",
+   "kind": "KPI",
+   "brands": [
+    "ILH",
+    "LOCAL"
+   ],
+   "lower": false,
+   "combinable": true,
+   "type": "pct",
+   "target": {
+    "ILH": 1.0,
+    "LOCAL": 1.0
+   },
+   "qualifier": {
+    "ILH": 0.9,
+    "LOCAL": 0.9
+   },
+   "definition": {
+    "ILH": "Average occupied beds / budgeted beds (property capacity x budgeted occupancy).",
+    "LOCAL": "Average occupied beds / budgeted beds (property capacity x budgeted occupancy)."
+   },
+   "source": "Occupied beds: the Cribb raw report where the month has one, otherwise the MIS file. Budgeted beds: the consolidated budget file (Target No. of Beds).",
+   "formula": "Occupancy Rate = occupied bed-nights / (budgeted beds x days in the period). A bed counts as occupied from move-in through move-out day.",
+   "num_label": "Occupied bed-nights",
+   "den_label": "Budgeted beds x days"
+  },
   {
    "key": "COLL",
    "label": "Collection Efficiency",
@@ -248,6 +325,90 @@
    },
    "source": "Raw tenant report columns: Bed Linked, Occupied Beds - Actual Move-In, Occupied Beds - Actual Move-Out.",
    "formula": "Per bed-linked tenant, occupied bed-nights = days from move-in through move-out day (both included), counted only inside the period. Average Occupied Beds = bed-nights / days in the period. Several properties add up their averages; several months give total bed-nights / total days. Shown as information only (no target)."
+  },
+  {
+   "key": "EBITDA",
+   "label": "EBITDA Achievement",
+   "kind": "KPI",
+   "brands": [
+    "ILH",
+    "LOCAL"
+   ],
+   "lower": false,
+   "combinable": true,
+   "type": "pct",
+   "target": {
+    "ILH": 1.0,
+    "LOCAL": 1.0
+   },
+   "qualifier": {
+    "ILH": 0.9,
+    "LOCAL": 0.9
+   },
+   "definition": {
+    "ILH": "Property EBITDA / budgeted EBITDA (EBITDA before furniture rent).",
+    "LOCAL": "Property EBITDA / budgeted EBITDA (EBITDA before furniture rent)."
+   },
+   "source": "Actual EBITDA: the monthly MIS / P&L file (EBITDA (Rs.) line). Budgeted EBITDA: the consolidated budget file.",
+   "formula": "EBITDA Achievement = sum of actual EBITDA / sum of budgeted EBITDA. A property-month whose budgeted EBITDA is zero or negative shows no figure.",
+   "num_label": "Actual EBITDA (Rs)",
+   "den_label": "Budgeted EBITDA (Rs)"
+  },
+  {
+   "key": "RPB",
+   "label": "Revenue Realisation per Bed",
+   "kind": "KRA",
+   "brands": [
+    "ILH",
+    "LOCAL"
+   ],
+   "lower": false,
+   "combinable": true,
+   "type": "pct",
+   "target": {
+    "ILH": 1.0,
+    "LOCAL": 1.0
+   },
+   "qualifier": {
+    "ILH": 0.8,
+    "LOCAL": 0.8
+   },
+   "definition": {
+    "ILH": "Actual revenue per occupied bed / budgeted revenue rate per bed.",
+    "LOCAL": "Actual revenue per occupied bed / budgeted revenue rate per bed."
+   },
+   "source": "Actual revenue and occupied beds: the monthly MIS / P&L file. Rate per bed: the consolidated budget (the combined CY Budget rate for ILH properties, budget revenue / budgeted beds for LOCAL).",
+   "formula": "Revenue Realisation per Bed = sum of actual revenue / sum of (occupied beds x budget rate per bed).",
+   "num_label": "Actual revenue (Rs)",
+   "den_label": "Occupied beds x budget rate per bed (Rs)"
+  },
+  {
+   "key": "UTIL",
+   "label": "Utility Cost Adherence",
+   "kind": "KRA",
+   "brands": [
+    "ILH",
+    "LOCAL"
+   ],
+   "lower": true,
+   "combinable": true,
+   "type": "pct",
+   "target": {
+    "ILH": 1.0,
+    "LOCAL": 1.0
+   },
+   "qualifier": {
+    "ILH": 1.1,
+    "LOCAL": 1.15
+   },
+   "definition": {
+    "ILH": "Actual utility cost / budgeted utility cost (lower is better).",
+    "LOCAL": "Actual utility cost / budgeted utility cost (lower is better)."
+   },
+   "source": "Actual cost: the monthly MIS / P&L file. Budget: the consolidated budget file. Utility cost = Electricity Cost (net of reimbursements) + Water Cost + Room Utility Cost.",
+   "formula": "Utility Cost Adherence = sum of actual utility cost / sum of budgeted utility cost. Lower is better: green at or below Expected, amber at or below Qualifier, red above.",
+   "num_label": "Actual utility cost (Rs)",
+   "den_label": "Budgeted utility cost (Rs)"
   }
  ],
  "tags": [
@@ -487,6 +648,62 @@
    "Brand": "ILH",
    "Region": "Untagged",
    "Segment": "Untagged",
+   "Include": "Yes"
+  },
+  {
+   "Property": "Local Manipal Ibbalur 118 beds",
+   "Brand": "LOCAL",
+   "Region": "South",
+   "Segment": "B2B",
+   "Include": "Yes"
+  },
+  {
+   "Property": "Local Manipal Ibbalur 64 beds",
+   "Brand": "LOCAL",
+   "Region": "South",
+   "Segment": "B2B",
+   "Include": "Yes"
+  },
+  {
+   "Property": "Local Manipal Varthur",
+   "Brand": "LOCAL",
+   "Region": "South",
+   "Segment": "B2B",
+   "Include": "Yes"
+  },
+  {
+   "Property": "Local Mojo Koramangala",
+   "Brand": "LOCAL",
+   "Region": "South",
+   "Segment": "B2B",
+   "Include": "Yes"
+  },
+  {
+   "Property": "Local Square Mojo Koramangala",
+   "Brand": "LOCAL",
+   "Region": "South",
+   "Segment": "B2B",
+   "Include": "Yes"
+  },
+  {
+   "Property": "Local Mojo Mission Road",
+   "Brand": "LOCAL",
+   "Region": "South",
+   "Segment": "B2B",
+   "Include": "Yes"
+  },
+  {
+   "Property": "Local Mojo Yelahanka",
+   "Brand": "LOCAL",
+   "Region": "South",
+   "Segment": "B2B",
+   "Include": "Yes"
+  },
+  {
+   "Property": "Local Chennai (MEDPG)",
+   "Brand": "LOCAL",
+   "Region": "South",
+   "Segment": "B2B",
    "Include": "Yes"
   }
  ],
@@ -9814,6 +10031,3588 @@
    "metric": "OCCBEDS",
    "num": 1296.0,
    "den": 24.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 10862861.0,
+   "den": 9307296.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 19041.99,
+   "den": 19206.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 4148855.721,
+   "den": 1474592.615
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 10862861.0,
+   "den": 10158613.1471
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 698532.0,
+   "den": 723907.8
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 10776904.0,
+   "den": 9307296.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 19471.999,
+   "den": 19846.2
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 3445853.7435,
+   "den": 1474592.615
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 10776904.0,
+   "den": 10052919.129
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 982666.0,
+   "den": 723907.8
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 10563512.35,
+   "den": 9185120.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 17874.003,
+   "den": 17820.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 3992921.7133,
+   "den": 1567439.856
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 10563512.35,
+   "den": 9535509.7796
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 792402.0,
+   "den": 715176.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 14577.0,
+   "den": 18810.0
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 16175.0,
+   "den": 19437.0
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 15703.0,
+   "den": 19008.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 12485.0,
+   "den": 15206.4
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 13988737.0,
+   "den": 14872059.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 9090.0,
+   "den": 9187.2
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 2802717.5291,
+   "den": 4034601.67
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 13988737.0,
+   "den": 14714713.5482
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 752710.0,
+   "den": 755093.2725
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 14025919.0,
+   "den": 14872059.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 4960.0,
+   "den": 2966.7
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 3083897.8031,
+   "den": 6281424.626
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 14025919.0,
+   "den": 24864466.4577
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 716596.0,
+   "den": 345291.1875
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 13021815.8571,
+   "den": 14872059.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 2580.0,
+   "den": 957.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 2111695.4905,
+   "den": 6962916.431
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 13021815.8571,
+   "den": 40093952.163
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 658537.0,
+   "den": 221108.7375
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 9090.0,
+   "den": 9187.2
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 9467.0,
+   "den": 9493.44
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 9150.0,
+   "den": 9187.2
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 7320.0,
+   "den": 7349.76
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2804726.0,
+   "den": 2243500.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 5250.0,
+   "den": 4305.6
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 521927.6014,
+   "den": 32005.3938
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2804726.0,
+   "den": 2518429.487
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 38911.3,
+   "den": 43355.3348
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2792958.32,
+   "den": 2243500.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 5311.0006,
+   "den": 4449.12
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 521206.258,
+   "den": 32005.3938
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2792958.32,
+   "den": 2465507.9293
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 42732.05,
+   "den": 43355.3348
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2757792.56,
+   "den": 2243500.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 4809.999,
+   "den": 624.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 878201.568,
+   "den": 547235.1135
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2757792.56,
+   "den": 2307360.6312
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 16834.25,
+   "den": 43355.3348
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 3150.0,
+   "den": 4992.0
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 3255.0,
+   "den": 5158.4
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 3150.0,
+   "den": 4992.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 2520.0,
+   "den": 3993.6
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2191589.99,
+   "den": 2234132.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 2938.002,
+   "den": 3078.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 298511.8322,
+   "den": 214998.8201
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2191589.99,
+   "den": 2132516.0118
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 23830.0,
+   "den": 144375.3328
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2149630.84,
+   "den": 2179458.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 2832.3346,
+   "den": 3003.9
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 250222.7045,
+   "den": 191426.0124
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2149630.84,
+   "den": 2054979.9845
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 81071.0,
+   "den": 144375.3328
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2006939.81,
+   "den": 2179458.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 2516.01,
+   "den": 2907.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 185784.3034,
+   "den": 191426.0124
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2006939.81,
+   "den": 1886322.0236
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 80016.0,
+   "den": 144375.3328
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 2794.0,
+   "den": 3351.6
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 2973.0,
+   "den": 3463.32
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 2460.0,
+   "den": 3351.6
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 72.0,
+   "den": 2681.28
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1402458.0,
+   "den": 1487500.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 5100.0,
+   "den": 5100.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 241489.1167,
+   "den": 249663.7565
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1402458.0,
+   "den": 1558333.3334
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1402458.0,
+   "den": 1487500.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 5270.0,
+   "den": 5270.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 204290.3333,
+   "den": 249663.7565
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1402458.0,
+   "den": 1558333.3334
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1402489.0,
+   "den": 1487500.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 5100.0,
+   "den": 2805.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 573225.0,
+   "den": 618011.2565
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1402489.0,
+   "den": 1558333.3334
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 4680.0,
+   "den": 5100.0
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 4836.0,
+   "den": 5270.0
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 4680.0,
+   "den": 5100.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 3720.0,
+   "den": 4080.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1100982.0,
+   "den": 1120000.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 2880.0,
+   "den": 2880.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 226867.6333,
+   "den": 221140.411
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1100982.0,
+   "den": 1159999.9997
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 68190.0,
+   "den": 62266.9091
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1100982.0,
+   "den": 1120000.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 2976.0,
+   "den": 2976.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 173369.3,
+   "den": 221140.411
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1100982.0,
+   "den": 1159999.9997
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 102560.0,
+   "den": 62266.9091
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1100618.0,
+   "den": 1120000.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 2880.0,
+   "den": 864.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 453103.0667,
+   "den": 542340.3621
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1100618.0,
+   "den": 1159999.9997
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 74220.0,
+   "den": 62266.9091
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 2850.0,
+   "den": 2880.0
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 2945.0,
+   "den": 2976.0
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 2850.0,
+   "den": 2880.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 2280.0,
+   "den": 2304.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 34320.0,
+   "den": 30888.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 740014.0288,
+   "den": 806833.3333
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 35464.0,
+   "den": 31917.6
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 753104.2479,
+   "den": 806833.3333
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 34320.0,
+   "den": 30888.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 722321.4031,
+   "den": 806833.3333
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 31737.0,
+   "den": 30888.0
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 32872.0,
+   "den": 31917.6
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 31864.0,
+   "den": 30888.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Ahmedabad",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 24816.0,
+   "den": 24710.4
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 7324333.3333,
+   "den": 8892000.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 17190.0,
+   "den": 20520.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 681823.3622,
+   "den": 1145442.681
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 7324333.3333,
+   "den": 7449000.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 986037.5,
+   "den": 940966.9039
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 8181706.9167,
+   "den": 8892000.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 1808389.495,
+   "den": 4907425.513
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 668182.1,
+   "den": 416556.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 8904583.3333,
+   "den": 8892000.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 21240.0,
+   "den": 20520.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": -56206.989,
+   "den": 1145442.681
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 8904583.3333,
+   "den": 9204000.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 1063488.85,
+   "den": 940966.9039
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 16378.0,
+   "den": 20520.0
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 16926.0,
+   "den": 21204.0
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 16380.0,
+   "den": 20520.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 13104.0,
+   "den": 16416.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 526000.0,
+   "den": 1248000.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 870.0,
+   "den": 2880.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 526000.0,
+   "den": 377000.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 119209.0,
+   "den": 78800.9271
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 526000.0,
+   "den": 1248000.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": -453898.2902,
+   "den": 371132.3129
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 105874.5,
+   "den": 46304.9271
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 531867.0,
+   "den": 1248000.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 1650.0,
+   "den": 2880.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 531867.0,
+   "den": 715000.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 107324.75,
+   "den": 78800.9271
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 270.0,
+   "den": 2880.0
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 279.0,
+   "den": 2976.0
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 270.0,
+   "den": 2880.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 216.0,
+   "den": 2304.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2842000.0,
+   "den": 3985600.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 5880.0,
+   "den": 8496.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 233888.9414,
+   "den": 1082717.459
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2842000.0,
+   "den": 2758395.4802
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 297995.9214,
+   "den": 242279.333
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1817000.0,
+   "den": 3985600.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 3937.0,
+   "den": 8779.2
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": -496259.192,
+   "den": 1082717.459
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1817000.0,
+   "den": 1787327.6836
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 223610.9237,
+   "den": 242279.333
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1139000.0,
+   "den": 3985600.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 2460.0,
+   "den": 8496.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": -1389573.6802,
+   "den": 1082717.459
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1139000.0,
+   "den": 1154022.5989
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 193845.8365,
+   "den": 242279.333
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 4749.0,
+   "den": 8496.0
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 4956.0,
+   "den": 8779.2
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 4800.0,
+   "den": 8496.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 3840.0,
+   "den": 6796.8
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 804876.0,
+   "den": 4239233.333
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 3990.0,
+   "den": 10914.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": -1144411.5,
+   "den": 1215831.827
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 804876.0,
+   "den": 1549802.1806
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 160780.0,
+   "den": 171200.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1728828.0,
+   "den": 4239233.333
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 4123.0,
+   "den": 11277.8
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": -490474.84,
+   "den": 775831.8275
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1728828.0,
+   "den": 1549802.1806
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 151189.0,
+   "den": 171200.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2718456.0,
+   "den": 4239233.333
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 4410.0,
+   "den": 10914.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 134350.72,
+   "den": 775831.8275
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2718456.0,
+   "den": 1712939.2522
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 157163.0,
+   "den": 171200.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 1920.0,
+   "den": 10914.0
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 1984.0,
+   "den": 11277.8
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 1920.0,
+   "den": 10914.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 1536.0,
+   "den": 8731.2
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 7146502.7867,
+   "den": 6934715.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 14910.0,
+   "den": 11070.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 519617.2918,
+   "den": 451984.9839
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 7146502.7867,
+   "den": 9340252.9946
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 642897.0,
+   "den": 673052.5261
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 7146502.7867,
+   "den": 6934715.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 15407.0,
+   "den": 11439.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 475618.1689,
+   "den": 427134.9839
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 7146502.7867,
+   "den": 9340252.9946
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 682028.0,
+   "den": 673052.5261
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 7146502.7867,
+   "den": 6934715.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 14910.0,
+   "den": 11070.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "EBITDA",
+   "num": 2241496.4321,
+   "den": 1330458.224
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 7146502.7867,
+   "den": 9340252.9946
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "UTIL",
+   "num": 329537.2,
+   "den": 588113.1733
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 13380.0,
+   "den": 14910.0
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 13826.0,
+   "den": 15407.0
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 13380.0,
+   "den": 14910.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "OCCR",
+   "num": 10704.0,
+   "den": 11928.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 2230142.0,
+   "den": 2836531.5
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 4680.0,
+   "den": 5076.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": -295535.7258,
+   "den": 262904.329
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 2230142.0,
+   "den": 2615241.8085
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "UTIL",
+   "num": 244351.44,
+   "den": 205536.64
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 2161778.0,
+   "den": 2836531.5
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 4526.0,
+   "den": 5245.2
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": -360205.2858,
+   "den": 262904.329
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 2161778.0,
+   "den": 2447598.1028
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "UTIL",
+   "num": 230925.4,
+   "den": 205536.64
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 2018371.0,
+   "den": 2836531.5
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 4170.0,
+   "den": 5076.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": -471823.7558,
+   "den": 262904.329
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 2018371.0,
+   "den": 2330247.5089
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "UTIL",
+   "num": 247969.56,
+   "den": 205536.64
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 2055.0,
+   "den": 5076.0
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 2157.0,
+   "den": 4662.4
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 2175.0,
+   "den": 4512.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 1625.0,
+   "den": 3609.6
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 362182.0,
+   "den": 425550.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 721.998,
+   "den": 810.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": -5548.3,
+   "den": 25999.3115
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 362182.0,
+   "den": 379316.3567
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "UTIL",
+   "num": 22005.0,
+   "den": 34940.3438
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 397631.0,
+   "den": 425550.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 806.0,
+   "den": 837.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 57244.71,
+   "den": 25999.3115
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 397631.0,
+   "den": 409788.8889
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "UTIL",
+   "num": 10209.42,
+   "den": 34940.3438
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 344925.0,
+   "den": 425550.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 630.0,
+   "den": 810.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": -5170.93,
+   "den": 25999.3115
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 344925.0,
+   "den": 330983.3333
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "UTIL",
+   "num": 18079.5,
+   "den": 34940.3438
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 287.0,
+   "den": 810.0
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 482.0,
+   "den": 837.0
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 570.0,
+   "den": 810.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 470.0,
+   "den": 648.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 2443060.0,
+   "den": 2678703.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 4530.0,
+   "den": 4992.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 326772.8833,
+   "den": 94487.1757
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 2443060.0,
+   "den": 2430794.1887
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "UTIL",
+   "num": 219767.0,
+   "den": 313580.8
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 2431486.9,
+   "den": 2678703.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 4681.0,
+   "den": 5158.4
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 269590.5033,
+   "den": 94487.1757
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 2431486.9,
+   "den": 2430794.1887
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "UTIL",
+   "num": 245112.0,
+   "den": 313580.8
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 2411340.0,
+   "den": 2678703.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 4500.0,
+   "den": 4992.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 334119.5533,
+   "den": 94487.1757
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 2411340.0,
+   "den": 2414696.2139
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "UTIL",
+   "num": 217789.0,
+   "den": 313580.8
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 384.0,
+   "den": 5616.0
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 403.0,
+   "den": 5803.2
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 390.0,
+   "den": 5616.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 312.0,
+   "den": 4492.8
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 778018.0,
+   "den": 1804852.5
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 1170.0,
+   "den": 2110.5
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 778018.0,
+   "den": 1000557.8891
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "UTIL",
+   "num": 131422.0,
+   "den": 341740.2
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 841581.0,
+   "den": 1804852.5
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 1240.0,
+   "den": 2180.85
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 841581.0,
+   "den": 1026213.2196
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "UTIL",
+   "num": 161155.0,
+   "den": 341740.2
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 804884.0,
+   "den": 1804852.5
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 1200.0,
+   "den": 2110.5
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 804884.0,
+   "den": 1026213.2196
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "UTIL",
+   "num": 172807.0,
+   "den": 341740.2
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 862.0,
+   "den": 5427.0
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 930.0,
+   "den": 5296.35
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 990.0,
+   "den": 5125.5
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 768.0,
+   "den": 4100.4
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 2669906.56,
+   "den": 4074610.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 5370.0,
+   "den": 6084.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": -805924.6442,
+   "den": 555158.5635
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 2669906.56,
+   "den": 3596425.9862
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "UTIL",
+   "num": 361632.9675,
+   "den": 375799.2
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 2979415.09,
+   "den": 4174510.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 5301.0,
+   "den": 6472.8
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": -310591.9692,
+   "den": 631344.9635
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 2979415.09,
+   "den": 3418779.7414
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "UTIL",
+   "num": 336858.2825,
+   "den": 376819.2
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 3152705.2,
+   "den": 4174510.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 5190.0,
+   "den": 6264.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": -281655.9024,
+   "den": 631344.9635
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 3152705.2,
+   "den": 3458765.4693
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "UTIL",
+   "num": 368908.95,
+   "den": 376819.2
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 3404.0,
+   "den": 6264.0
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 3534.0,
+   "den": 6113.2
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 3360.0,
+   "den": 5916.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 2640.0,
+   "den": 4732.8
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 118 beds",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 864698.0,
+   "den": 864700.46
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 118 beds",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 3540.0,
+   "den": 3540.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 118 beds",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 197565.7567,
+   "den": 197568.8104
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 118 beds",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 864698.0,
+   "den": 864700.46
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 118 beds",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 864698.0,
+   "den": 864700.46
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 118 beds",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 3658.0,
+   "den": 3658.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 118 beds",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 191903.3333,
+   "den": 197568.8104
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 118 beds",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 864698.0,
+   "den": 864700.46
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 118 beds",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 864698.0,
+   "den": 864700.46
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 118 beds",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 3540.0,
+   "den": 3540.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 118 beds",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 191935.5233,
+   "den": 197568.8104
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 118 beds",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 864698.0,
+   "den": 864700.46
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 64 beds",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 465007.0,
+   "den": 482624.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 64 beds",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 1920.0,
+   "den": 1920.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 64 beds",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 134616.85,
+   "den": 115588.3863
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 64 beds",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 465007.0,
+   "den": 482624.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 64 beds",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 462059.0,
+   "den": 482624.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 64 beds",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 1984.0,
+   "den": 1984.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 64 beds",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 121425.25,
+   "den": 115588.3863
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 64 beds",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 462059.0,
+   "den": 482624.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 64 beds",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 466481.0,
+   "den": 482624.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 64 beds",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 1920.0,
+   "den": 1920.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 64 beds",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 138724.48,
+   "den": 115588.3863
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Manipal Ibbalur 64 beds",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 466481.0,
+   "den": 482624.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Manipal Varthur",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 381107.0,
+   "den": 381000.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Manipal Varthur",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 2250.0,
+   "den": 2250.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Manipal Varthur",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 127748.85,
+   "den": 111028.5539
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Manipal Varthur",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 381107.0,
+   "den": 381000.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Manipal Varthur",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 381107.0,
+   "den": 381000.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Manipal Varthur",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 2325.0,
+   "den": 2325.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Manipal Varthur",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 125715.31,
+   "den": 111028.5539
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Manipal Varthur",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 381107.0,
+   "den": 381000.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Manipal Varthur",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 381107.0,
+   "den": 381000.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Manipal Varthur",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 2250.0,
+   "den": 2250.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Manipal Varthur",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 125539.22,
+   "den": 111028.5539
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Manipal Varthur",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 381107.0,
+   "den": 381000.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 950000.0,
+   "den": 950000.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 3030.0,
+   "den": 3030.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 162500.0,
+   "den": 162500.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 950000.0,
+   "den": 950000.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 950000.0,
+   "den": 950000.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 3131.0,
+   "den": 3131.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 162500.0,
+   "den": 162500.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 950000.0,
+   "den": 950000.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 997500.0,
+   "den": 950000.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 3030.0,
+   "den": 3030.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 210002.0,
+   "den": 162500.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 997500.0,
+   "den": 950000.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 873000.0,
+   "den": 873000.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 2910.0,
+   "den": 2910.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 223000.0,
+   "den": 223000.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Square Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 873000.0,
+   "den": 873000.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 873000.0,
+   "den": 873000.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 3007.0,
+   "den": 3007.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 223000.0,
+   "den": 223000.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Square Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 873000.0,
+   "den": 873000.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 916650.0,
+   "den": 873000.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 2910.0,
+   "den": 2910.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 266650.0,
+   "den": 223000.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Square Mojo Koramangala",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 916650.0,
+   "den": 873000.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Mojo Mission Road",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 1926000.0,
+   "den": 1926000.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Mojo Mission Road",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 9450.0,
+   "den": 9450.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Mojo Mission Road",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 726000.0,
+   "den": 666000.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Mojo Mission Road",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 1926000.0,
+   "den": 1926000.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Mojo Mission Road",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 1926000.0,
+   "den": 1926000.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Mojo Mission Road",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 9765.0,
+   "den": 9765.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Mojo Mission Road",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 726000.0,
+   "den": 514800.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Mojo Mission Road",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 1926000.0,
+   "den": 1926000.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Mojo Mission Road",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 2157120.0,
+   "den": 2157120.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Mojo Mission Road",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 9450.0,
+   "den": 9450.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Mojo Mission Road",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 957120.0,
+   "den": 745920.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Mojo Mission Road",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 2157120.0,
+   "den": 2157120.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Mojo Yelahanka",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 345000.0,
+   "den": 345000.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Mojo Yelahanka",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 2160.0,
+   "den": 2160.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Mojo Yelahanka",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 113476.0,
+   "den": 124500.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Mojo Yelahanka",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 345000.0,
+   "den": 345000.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Mojo Yelahanka",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 345000.0,
+   "den": 345000.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Mojo Yelahanka",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 2232.0,
+   "den": 2232.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Mojo Yelahanka",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 113476.0,
+   "den": 124500.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Mojo Yelahanka",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 345000.0,
+   "den": 345000.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Mojo Yelahanka",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 362250.0,
+   "den": 362250.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Mojo Yelahanka",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 2160.0,
+   "den": 2160.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Mojo Yelahanka",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 130726.0,
+   "den": 141750.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Mojo Yelahanka",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 362250.0,
+   "den": 362250.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Chennai (MEDPG)",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 798000.0,
+   "den": 798000.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Chennai (MEDPG)",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 3420.0,
+   "den": 3420.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Chennai (MEDPG)",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 273916.0,
+   "den": 245500.0
+  },
+  {
+   "month": "2026-04",
+   "status": "Final",
+   "property": "Local Chennai (MEDPG)",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 798000.0,
+   "den": 798000.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Chennai (MEDPG)",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 798000.0,
+   "den": 798000.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Chennai (MEDPG)",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 3534.0,
+   "den": 3534.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Chennai (MEDPG)",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 260873.0,
+   "den": 245500.0
+  },
+  {
+   "month": "2026-05",
+   "status": "Final",
+   "property": "Local Chennai (MEDPG)",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 798000.0,
+   "den": 798000.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Chennai (MEDPG)",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 798000.0,
+   "den": 798000.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Chennai (MEDPG)",
+   "brand": "LOCAL",
+   "metric": "OCCR",
+   "num": 3420.0,
+   "den": 3420.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Chennai (MEDPG)",
+   "brand": "LOCAL",
+   "metric": "EBITDA",
+   "num": 250489.1,
+   "den": 245500.0
+  },
+  {
+   "month": "2026-06",
+   "status": "Final",
+   "property": "Local Chennai (MEDPG)",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 798000.0,
+   "den": 798000.0
   }
  ]
 }

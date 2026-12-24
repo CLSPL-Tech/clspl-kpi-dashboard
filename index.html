@@ -531,7 +531,12 @@ const NUMDEN={
   SD:{short:["Full deposit collected","Deposit applies"],ILH:["Bed-linked tenants with the full security deposit collected","Bed-linked tenants where a deposit applies"],LOCAL:["Bed-linked tenants with the full security deposit collected","Bed-linked tenants where a deposit applies"]},
   PDR:{short:["Past dues recovered (Rs)","Dues not paid on schedule (Rs)"],ILH:["Past dues recovered this month (Rs)","The month's dues not paid as per schedule (Rs)"],LOCAL:["Past dues recovered this month (Rs)","The month's dues not paid as per schedule (Rs)"]},
   TAT:{short:["Closed within 48 hrs","Total tickets"],ILH:["Tickets closed within 48 hours of being opened","All tickets"],LOCAL:["Tickets closed within 48 hours of being opened","All tickets"]},
-  REPEAT:{short:["Reopened tickets","Total tickets"],ILH:["Tickets with status Reopened","All tickets"],LOCAL:["Tickets with status Reopened","All tickets"]}
+  REPEAT:{short:["Reopened tickets","Total tickets"],ILH:["Tickets with status Reopened","All tickets"],LOCAL:["Tickets with status Reopened","All tickets"]},
+  REVACH:{short:["Actual revenue (Rs)","Budgeted revenue (Rs)"],ILH:["Actual revenue for the month (Rs)","Budgeted revenue for the month (Rs)"],LOCAL:["Actual revenue for the month (Rs)","Budgeted revenue for the month (Rs)"]},
+  OCCR:{short:["Occupied bed-nights","Budgeted beds x days"],ILH:["Occupied bed-nights in the period","Budgeted beds multiplied by days in the period"],LOCAL:["Occupied bed-nights in the period","Budgeted beds multiplied by days in the period"]},
+  EBITDA:{short:["Actual EBITDA (Rs)","Budgeted EBITDA (Rs)"],ILH:["Actual EBITDA before furniture rent (Rs)","Budgeted EBITDA (Rs)"],LOCAL:["Actual EBITDA before furniture rent (Rs)","Budgeted EBITDA (Rs)"]},
+  RPB:{short:["Actual revenue (Rs)","Occupied beds x budget rate (Rs)"],ILH:["Actual revenue for the month (Rs)","Occupied beds multiplied by the budgeted rate per bed (Rs)"],LOCAL:["Actual revenue for the month (Rs)","Occupied beds multiplied by the budgeted rate per bed (Rs)"]},
+  UTIL:{short:["Actual utility cost (Rs)","Budgeted utility cost (Rs)"],ILH:["Electricity (net), water and room utility cost, actual (Rs)","Budgeted electricity, water and room utility cost (Rs)"],LOCAL:["Electricity (net), water and room utility cost, actual (Rs)","Budgeted electricity, water and room utility cost (Rs)"]}
 };
 const ndShort=m=>(NUMDEN[m.key]||{}).short||["",""];
 const ndFull=(m,b)=>((NUMDEN[m.key]||{})[b])||["",""];
