@@ -356,5 +356,45 @@
   "formula": "Utility Cost Adherence = sum of actual utility cost / sum of budgeted utility cost. Lower is better: green at or below Expected, amber at or below Qualifier, red above.",
   "num_label": "Actual utility cost (Rs)",
   "den_label": "Budgeted utility cost (Rs)"
+ },
+ {
+  "key": "PREM",
+  "label": "Premium Beds %",
+  "kind": "KRA",
+  "brands": [
+   "ILH"
+  ],
+  "lower": false,
+  "combinable": true,
+  "type": "pct",
+  "target": {},
+  "qualifier": {},
+  "definition": {
+   "ILH": "Bed-linked tenants whose monthly rate is above the property's combined budget rate per bed / bed-linked tenants with a rate."
+  },
+  "source": "Tenant monthly rate: Cribb raw report (Accommodation + Food + Service income). Property rate: the consolidated budget's combined rate per bed.",
+  "formula": "Premium Beds % = tenants with rate above the property rate / tenants with a rate. No target is set yet.",
+  "num_label": "Tenants above the property rate",
+  "den_label": "Bed-linked tenants with a rate"
+ },
+ {
+  "key": "DISC",
+  "label": "% Discounted Beds",
+  "kind": "KRA",
+  "brands": [
+   "LOCAL"
+  ],
+  "lower": true,
+  "combinable": true,
+  "type": "pct",
+  "target": {},
+  "qualifier": {},
+  "definition": {
+   "LOCAL": "Bed-linked tenants whose monthly rate is below the property's budget rate per bed / bed-linked tenants with a rate (lower is better)."
+  },
+  "source": "Tenant monthly rate: Cribb raw report (Accommodation + Food + Service income). Property rate: the consolidated budget (budget revenue / budgeted beds).",
+  "formula": "% Discounted Beds = tenants with rate below the property rate / tenants with a rate. Lower is better. No target is set yet.",
+  "num_label": "Tenants below the property rate",
+  "den_label": "Bed-linked tenants with a rate"
  }
 ]

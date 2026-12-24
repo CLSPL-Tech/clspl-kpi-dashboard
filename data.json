@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T18:28:56",
+ "generated": "2026-12-24T18:54:58",
  "months": [
   {
    "month": "2026-04",
@@ -409,6 +409,46 @@
    "formula": "Utility Cost Adherence = sum of actual utility cost / sum of budgeted utility cost. Lower is better: green at or below Expected, amber at or below Qualifier, red above.",
    "num_label": "Actual utility cost (Rs)",
    "den_label": "Budgeted utility cost (Rs)"
+  },
+  {
+   "key": "PREM",
+   "label": "Premium Beds %",
+   "kind": "KRA",
+   "brands": [
+    "ILH"
+   ],
+   "lower": false,
+   "combinable": true,
+   "type": "pct",
+   "target": {},
+   "qualifier": {},
+   "definition": {
+    "ILH": "Bed-linked tenants whose monthly rate is above the property's combined budget rate per bed / bed-linked tenants with a rate."
+   },
+   "source": "Tenant monthly rate: Cribb raw report (Accommodation + Food + Service income). Property rate: the consolidated budget's combined rate per bed.",
+   "formula": "Premium Beds % = tenants with rate above the property rate / tenants with a rate. No target is set yet.",
+   "num_label": "Tenants above the property rate",
+   "den_label": "Bed-linked tenants with a rate"
+  },
+  {
+   "key": "DISC",
+   "label": "% Discounted Beds",
+   "kind": "KRA",
+   "brands": [
+    "LOCAL"
+   ],
+   "lower": true,
+   "combinable": true,
+   "type": "pct",
+   "target": {},
+   "qualifier": {},
+   "definition": {
+    "LOCAL": "Bed-linked tenants whose monthly rate is below the property's budget rate per bed / bed-linked tenants with a rate (lower is better)."
+   },
+   "source": "Tenant monthly rate: Cribb raw report (Accommodation + Food + Service income). Property rate: the consolidated budget (budget revenue / budgeted beds).",
+   "formula": "% Discounted Beds = tenants with rate below the property rate / tenants with a rate. Lower is better. No target is set yet.",
+   "num_label": "Tenants below the property rate",
+   "den_label": "Bed-linked tenants with a rate"
   }
  ],
  "tags": [
@@ -10204,6 +10244,42 @@
    "den": 15206.4
   },
   {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 264,
+   "den": 417
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 294,
+   "den": 514
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 304,
+   "den": 524
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 300,
+   "den": 523
+  },
+  {
    "month": "2026-04",
    "status": "Final",
    "property": "Ilh Nenshi Mumbai",
@@ -10373,6 +10449,42 @@
    "metric": "OCCR",
    "num": 7320.0,
    "den": 7349.76
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 221,
+   "den": 245
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 222,
+   "den": 303
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 222,
+   "den": 305
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 222,
+   "den": 305
   },
   {
    "month": "2026-04",
@@ -10546,6 +10658,42 @@
    "den": 3993.6
   },
   {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 102,
+   "den": 105
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 102,
+   "den": 105
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 102,
+   "den": 105
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 102,
+   "den": 105
+  },
+  {
    "month": "2026-04",
    "status": "Final",
    "property": "North Campus Delhi",
@@ -10717,6 +10865,42 @@
    "den": 2681.28
   },
   {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 54,
+   "den": 94
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 55,
+   "den": 96
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 45,
+   "den": 82
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 1,
+   "den": 3
+  },
+  {
    "month": "2026-04",
    "status": "Final",
    "property": "Ilh Aissms - Shivaji Nagar",
@@ -10859,6 +11043,42 @@
    "metric": "OCCR",
    "num": 3720.0,
    "den": 4080.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 156,
+   "den": 156
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 156,
+   "den": 156
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 156,
+   "den": 156
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 155,
+   "den": 155
   },
   {
    "month": "2026-04",
@@ -11030,6 +11250,42 @@
    "metric": "OCCR",
    "num": 2280.0,
    "den": 2304.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 95,
+   "den": 95
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 95,
+   "den": 95
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 95,
+   "den": 95
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 95,
+   "den": 95
   },
   {
    "month": "2026-04",
@@ -11275,6 +11531,42 @@
    "den": 16416.0
   },
   {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 13,
+   "den": 546
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 13,
+   "den": 546
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 13,
+   "den": 546
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 13,
+   "den": 546
+  },
+  {
    "month": "2026-04",
    "status": "Final",
    "property": "Allen Madapur",
@@ -11408,6 +11700,42 @@
    "metric": "OCCR",
    "num": 216.0,
    "den": 2304.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 7,
+   "den": 9
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 7,
+   "den": 9
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 7,
+   "den": 9
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 7,
+   "den": 9
   },
   {
    "month": "2026-04",
@@ -11581,6 +11909,42 @@
    "den": 6796.8
   },
   {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 103,
+   "den": 159
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 103,
+   "den": 160
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 103,
+   "den": 160
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 103,
+   "den": 160
+  },
+  {
    "month": "2026-04",
    "status": "Final",
    "property": "Allen Hubli",
@@ -11750,6 +12114,42 @@
    "metric": "OCCR",
    "num": 1536.0,
    "den": 8731.2
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 5,
+   "den": 64
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 5,
+   "den": 64
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 5,
+   "den": 64
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 5,
+   "den": 64
   },
   {
    "month": "2026-04",
@@ -11923,6 +12323,42 @@
    "den": 11928.0
   },
   {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 281,
+   "den": 433
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 281,
+   "den": 433
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 294,
+   "den": 446
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "PREM",
+   "num": 294,
+   "den": 446
+  },
+  {
    "month": "2026-04",
    "status": "Final",
    "property": "Local Bellandur",
@@ -12092,6 +12528,42 @@
    "metric": "OCCR",
    "num": 1625.0,
    "den": 3609.6
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 33,
+   "den": 69
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 32,
+   "den": 69
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 34,
+   "den": 71
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 33,
+   "den": 67
   },
   {
    "month": "2026-04",
@@ -12265,6 +12737,42 @@
    "den": 648.0
   },
   {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 9,
+   "den": 14
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 8,
+   "den": 16
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 11,
+   "den": 20
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 12,
+   "den": 21
+  },
+  {
    "month": "2026-04",
    "status": "Final",
    "property": "Local Square Karle Town",
@@ -12436,6 +12944,33 @@
    "den": 4492.8
   },
   {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 7,
+   "den": 13
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 7,
+   "den": 13
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 7,
+   "den": 13
+  },
+  {
    "month": "2026-04",
    "status": "Final",
    "property": "Local Square Manyata",
@@ -12578,6 +13113,42 @@
    "metric": "OCCR",
    "num": 768.0,
    "den": 4100.4
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 16,
+   "den": 30
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 14,
+   "den": 30
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 15,
+   "den": 33
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 14,
+   "den": 32
   },
   {
    "month": "2026-04",
@@ -12749,6 +13320,42 @@
    "metric": "OCCR",
    "num": 2640.0,
    "den": 4732.8
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 22,
+   "den": 23
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 97,
+   "den": 116
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 93,
+   "den": 112
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "DISC",
+   "num": 92,
+   "den": 110
   },
   {
    "month": "2026-04",
