@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T18:54:58",
+ "generated": "2026-12-24T18:58:56",
  "months": [
   {
    "month": "2026-04",
@@ -10212,9 +10212,36 @@
    "status": "Final",
    "property": "Ilh Pune",
    "brand": "ILH",
+   "metric": "REVACH",
+   "num": 7484229.0,
+   "den": 10435810.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
    "metric": "OCCR",
    "num": 14577.0,
    "den": 18810.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 7484229.0,
+   "den": 7776608.6342
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 8230755.0,
+   "den": 10435810.0
   },
   {
    "month": "2026-10",
@@ -10226,6 +10253,24 @@
    "den": 19437.0
   },
   {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 8230755.0,
+   "den": 8350758.7953
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 8692291.0,
+   "den": 10544608.0
+  },
+  {
    "month": "2026-11",
    "status": "Final",
    "property": "Ilh Pune",
@@ -10235,6 +10280,24 @@
    "den": 19008.0
   },
   {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 8692291.0,
+   "den": 8377312.5734
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 8465419.0,
+   "den": 10544608.0
+  },
+  {
    "month": "2026-12",
    "status": "Final",
    "property": "Ilh Pune",
@@ -10242,6 +10305,15 @@
    "metric": "OCCR",
    "num": 12485.0,
    "den": 15206.4
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Pune",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 8465419.0,
+   "den": 8325697.9143
   },
   {
    "month": "2026-09",
@@ -10419,9 +10491,36 @@
    "status": "Final",
    "property": "Ilh Nenshi Mumbai",
    "brand": "ILH",
+   "metric": "REVACH",
+   "num": 17816356.0,
+   "den": 16300421.275
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
    "metric": "OCCR",
    "num": 9090.0,
    "den": 9187.2
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 17816356.0,
+   "den": 16127963.8399
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 19417709.0,
+   "den": 16300421.275
   },
   {
    "month": "2026-10",
@@ -10433,6 +10532,24 @@
    "den": 9493.44
   },
   {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 19417709.0,
+   "den": 16255023.2803
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 20104953.0,
+   "den": 16300421.275
+  },
+  {
    "month": "2026-11",
    "status": "Final",
    "property": "Ilh Nenshi Mumbai",
@@ -10442,6 +10559,24 @@
    "den": 9187.2
   },
   {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 20104953.0,
+   "den": 16234419.0467
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 20264934.0,
+   "den": 16300421.275
+  },
+  {
    "month": "2026-12",
    "status": "Final",
    "property": "Ilh Nenshi Mumbai",
@@ -10449,6 +10584,15 @@
    "metric": "OCCR",
    "num": 7320.0,
    "den": 7349.76
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Nenshi Mumbai",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 20264934.0,
+   "den": 16234419.0467
   },
   {
    "month": "2026-09",
@@ -10626,9 +10770,36 @@
    "status": "Final",
    "property": "Ilh Sona Dehradun",
    "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1843500.0,
+   "den": 2394666.667
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
    "metric": "OCCR",
    "num": 3150.0,
    "den": 4992.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1843500.0,
+   "den": 1511057.6922
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1843500.0,
+   "den": 2394666.667
   },
   {
    "month": "2026-10",
@@ -10640,6 +10811,24 @@
    "den": 5158.4
   },
   {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1843500.0,
+   "den": 1511057.6922
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1843500.0,
+   "den": 2394666.667
+  },
+  {
    "month": "2026-11",
    "status": "Final",
    "property": "Ilh Sona Dehradun",
@@ -10649,6 +10838,24 @@
    "den": 4992.0
   },
   {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1843500.0,
+   "den": 1511057.6922
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1843500.0,
+   "den": 2394666.667
+  },
+  {
    "month": "2026-12",
    "status": "Final",
    "property": "Ilh Sona Dehradun",
@@ -10656,6 +10863,15 @@
    "metric": "OCCR",
    "num": 2520.0,
    "den": 3993.6
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Sona Dehradun",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1843500.0,
+   "den": 1511057.6922
   },
   {
    "month": "2026-09",
@@ -10833,9 +11049,36 @@
    "status": "Final",
    "property": "North Campus Delhi",
    "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2164303.0,
+   "den": 2546706.4
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
    "metric": "OCCR",
    "num": 2794.0,
    "den": 3351.6
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2164303.0,
+   "den": 2123015.1813
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2221161.0,
+   "den": 2546706.4
   },
   {
    "month": "2026-10",
@@ -10847,6 +11090,24 @@
    "den": 3463.32
   },
   {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2221161.0,
+   "den": 2186156.0951
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2246675.0,
+   "den": 2546706.4
+  },
+  {
    "month": "2026-11",
    "status": "Final",
    "property": "North Campus Delhi",
@@ -10856,6 +11117,24 @@
    "den": 3351.6
   },
   {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2246675.0,
+   "den": 1869225.9649
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2171295.0,
+   "den": 2546706.4
+  },
+  {
    "month": "2026-12",
    "status": "Final",
    "property": "North Campus Delhi",
@@ -10863,6 +11142,15 @@
    "metric": "OCCR",
    "num": 72.0,
    "den": 2681.28
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "North Campus Delhi",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2171295.0,
+   "den": 68386.3158
   },
   {
    "month": "2026-09",
@@ -11013,9 +11301,36 @@
    "status": "Final",
    "property": "Ilh Aissms - Shivaji Nagar",
    "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1475591.0,
+   "den": 1558333.333
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
    "metric": "OCCR",
    "num": 4680.0,
    "den": 5100.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1475591.0,
+   "den": 1430000.0001
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1475591.0,
+   "den": 1558333.333
   },
   {
    "month": "2026-10",
@@ -11027,6 +11342,24 @@
    "den": 5270.0
   },
   {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1475591.0,
+   "den": 1430000.0001
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1475591.0,
+   "den": 1558333.333
+  },
+  {
    "month": "2026-11",
    "status": "Final",
    "property": "Ilh Aissms - Shivaji Nagar",
@@ -11036,6 +11369,24 @@
    "den": 5100.0
   },
   {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1475591.0,
+   "den": 1430000.0001
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1470883.0,
+   "den": 1558333.333
+  },
+  {
    "month": "2026-12",
    "status": "Final",
    "property": "Ilh Aissms - Shivaji Nagar",
@@ -11043,6 +11394,15 @@
    "metric": "OCCR",
    "num": 3720.0,
    "den": 4080.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Aissms - Shivaji Nagar",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1470883.0,
+   "den": 1420833.3334
   },
   {
    "month": "2026-09",
@@ -11220,9 +11580,36 @@
    "status": "Final",
    "property": "Ilh Aissms - Sahakar Nagar",
    "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1223852.0,
+   "den": 1160000.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
    "metric": "OCCR",
    "num": 2850.0,
    "den": 2880.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1223852.0,
+   "den": 1147916.6663
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1223852.0,
+   "den": 1160000.0
   },
   {
    "month": "2026-10",
@@ -11234,6 +11621,24 @@
    "den": 2976.0
   },
   {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1223852.0,
+   "den": 1147916.6663
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1223852.0,
+   "den": 1160000.0
+  },
+  {
    "month": "2026-11",
    "status": "Final",
    "property": "Ilh Aissms - Sahakar Nagar",
@@ -11243,6 +11648,24 @@
    "den": 2880.0
   },
   {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1223852.0,
+   "den": 1147916.6663
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1223852.0,
+   "den": 1160000.0
+  },
+  {
    "month": "2026-12",
    "status": "Final",
    "property": "Ilh Aissms - Sahakar Nagar",
@@ -11250,6 +11673,15 @@
    "metric": "OCCR",
    "num": 2280.0,
    "den": 2304.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Ilh Aissms - Sahakar Nagar",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1223852.0,
+   "den": 1147916.6663
   },
   {
    "month": "2026-09",
@@ -11499,9 +11931,36 @@
    "status": "Final",
    "property": "Allen - Hyderabad",
    "brand": "ILH",
+   "metric": "REVACH",
+   "num": 9078501.0,
+   "den": 8892000.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
    "metric": "OCCR",
    "num": 16378.0,
    "den": 20520.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 9078501.0,
+   "den": 7097133.3333
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 9078501.0,
+   "den": 8892000.0
   },
   {
    "month": "2026-10",
@@ -11513,6 +11972,24 @@
    "den": 21204.0
   },
   {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 9078501.0,
+   "den": 7098000.0
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 9078501.0,
+   "den": 8892000.0
+  },
+  {
    "month": "2026-11",
    "status": "Final",
    "property": "Allen - Hyderabad",
@@ -11522,6 +11999,24 @@
    "den": 20520.0
   },
   {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 9078501.0,
+   "den": 7098000.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 9078501.0,
+   "den": 8892000.0
+  },
+  {
    "month": "2026-12",
    "status": "Final",
    "property": "Allen - Hyderabad",
@@ -11529,6 +12024,15 @@
    "metric": "OCCR",
    "num": 13104.0,
    "den": 16416.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Allen - Hyderabad",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 9078501.0,
+   "den": 7098000.0
   },
   {
    "month": "2026-09",
@@ -11670,9 +12174,36 @@
    "status": "Final",
    "property": "Allen Madapur",
    "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1145818.0,
+   "den": 1248000.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
    "metric": "OCCR",
    "num": 270.0,
    "den": 2880.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1145818.0,
+   "den": 117000.0
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1145818.0,
+   "den": 1248000.0
   },
   {
    "month": "2026-10",
@@ -11684,6 +12215,24 @@
    "den": 2976.0
   },
   {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1145818.0,
+   "den": 117000.0
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1145818.0,
+   "den": 1248000.0
+  },
+  {
    "month": "2026-11",
    "status": "Final",
    "property": "Allen Madapur",
@@ -11693,6 +12242,24 @@
    "den": 2880.0
   },
   {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1145818.0,
+   "den": 117000.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 1165818.0,
+   "den": 1248000.0
+  },
+  {
    "month": "2026-12",
    "status": "Final",
    "property": "Allen Madapur",
@@ -11700,6 +12267,15 @@
    "metric": "OCCR",
    "num": 216.0,
    "den": 2304.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Allen Madapur",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 1165818.0,
+   "den": 117000.0
   },
   {
    "month": "2026-09",
@@ -11877,9 +12453,36 @@
    "status": "Final",
    "property": "Allen Coimbatore",
    "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2288071.0,
+   "den": 3985600.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
    "metric": "OCCR",
    "num": 4749.0,
    "den": 8496.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2288071.0,
+   "den": 2227826.5537
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2295689.0,
+   "den": 3985600.0
   },
   {
    "month": "2026-10",
@@ -11891,6 +12494,24 @@
    "den": 8779.2
   },
   {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2295689.0,
+   "den": 2249935.4839
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2283767.0,
+   "den": 3985600.0
+  },
+  {
    "month": "2026-11",
    "status": "Final",
    "property": "Allen Coimbatore",
@@ -11900,6 +12521,24 @@
    "den": 8496.0
   },
   {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2283767.0,
+   "den": 2251751.4124
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2327567.0,
+   "den": 3985600.0
+  },
+  {
    "month": "2026-12",
    "status": "Final",
    "property": "Allen Coimbatore",
@@ -11907,6 +12546,15 @@
    "metric": "OCCR",
    "num": 3840.0,
    "den": 6796.8
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Allen Coimbatore",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2327567.0,
+   "den": 2251751.4124
   },
   {
    "month": "2026-09",
@@ -12084,9 +12732,36 @@
    "status": "Final",
    "property": "Allen Hubli",
    "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2905735.0,
+   "den": 4239233.333
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
    "metric": "OCCR",
    "num": 1920.0,
    "den": 10914.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2905735.0,
+   "den": 745769.4703
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2905735.0,
+   "den": 4239233.333
   },
   {
    "month": "2026-10",
@@ -12098,6 +12773,24 @@
    "den": 11277.8
   },
   {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2905735.0,
+   "den": 745769.4703
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2905735.0,
+   "den": 4239233.333
+  },
+  {
    "month": "2026-11",
    "status": "Final",
    "property": "Allen Hubli",
@@ -12107,6 +12800,24 @@
    "den": 10914.0
   },
   {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2905735.0,
+   "den": 745769.4703
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 2905735.0,
+   "den": 4239233.333
+  },
+  {
    "month": "2026-12",
    "status": "Final",
    "property": "Allen Hubli",
@@ -12114,6 +12825,15 @@
    "metric": "OCCR",
    "num": 1536.0,
    "den": 8731.2
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Allen Hubli",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 2905735.0,
+   "den": 745769.4703
   },
   {
    "month": "2026-09",
@@ -12291,9 +13011,36 @@
    "status": "Final",
    "property": "Polaris",
    "brand": "ILH",
+   "metric": "REVACH",
+   "num": 8652402.0,
+   "den": 8930333.333
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
    "metric": "OCCR",
    "num": 13380.0,
    "den": 14910.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 8652402.0,
+   "den": 8013940.9789
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 8652402.0,
+   "den": 8930333.333
   },
   {
    "month": "2026-10",
@@ -12305,6 +13052,24 @@
    "den": 15407.0
   },
   {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 8652402.0,
+   "den": 8013940.9789
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 11546402.0,
+   "den": 8930333.333
+  },
+  {
    "month": "2026-11",
    "status": "Final",
    "property": "Polaris",
@@ -12314,6 +13079,24 @@
    "den": 14910.0
   },
   {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 11546402.0,
+   "den": 8013940.9789
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "REVACH",
+   "num": 11632402.0,
+   "den": 8930333.333
+  },
+  {
    "month": "2026-12",
    "status": "Final",
    "property": "Polaris",
@@ -12321,6 +13104,15 @@
    "metric": "OCCR",
    "num": 10704.0,
    "den": 11928.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Polaris",
+   "brand": "ILH",
+   "metric": "RPB",
+   "num": 11632402.0,
+   "den": 8013940.9789
   },
   {
    "month": "2026-09",
@@ -12498,9 +13290,36 @@
    "status": "Final",
    "property": "Local Bellandur",
    "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 1540341.0,
+   "den": 2836531.5
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
    "metric": "OCCR",
    "num": 2055.0,
    "den": 5076.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 1540341.0,
+   "den": 1148359.3839
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 1513699.0,
+   "den": 2523328.0
   },
   {
    "month": "2026-10",
@@ -12512,6 +13331,24 @@
    "den": 4662.4
   },
   {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 1513699.0,
+   "den": 1167385.5731
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 1356677.0,
+   "den": 2523328.0
+  },
+  {
    "month": "2026-11",
    "status": "Final",
    "property": "Local Bellandur",
@@ -12521,6 +13358,24 @@
    "den": 4512.0
   },
   {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 1356677.0,
+   "den": 1216364.8936
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 1313504.0,
+   "den": 2523328.0
+  },
+  {
    "month": "2026-12",
    "status": "Final",
    "property": "Local Bellandur",
@@ -12528,6 +13383,15 @@
    "metric": "OCCR",
    "num": 1625.0,
    "den": 3609.6
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Bellandur",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 1313504.0,
+   "den": 1135972.961
   },
   {
    "month": "2026-09",
@@ -12705,9 +13569,36 @@
    "status": "Final",
    "property": "Local Koramangala",
    "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 292965.0,
+   "den": 425550.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
    "metric": "OCCR",
    "num": 287.0,
    "den": 810.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 292965.0,
+   "den": 150781.2963
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 298906.0,
+   "den": 425550.0
   },
   {
    "month": "2026-10",
@@ -12719,6 +13610,24 @@
    "den": 837.0
   },
   {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 298906.0,
+   "den": 245059.8566
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 308334.0,
+   "den": 425550.0
+  },
+  {
    "month": "2026-11",
    "status": "Final",
    "property": "Local Koramangala",
@@ -12728,6 +13637,24 @@
    "den": 810.0
   },
   {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 308334.0,
+   "den": 299461.1111
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 328010.0,
+   "den": 425550.0
+  },
+  {
    "month": "2026-12",
    "status": "Final",
    "property": "Local Koramangala",
@@ -12735,6 +13662,15 @@
    "metric": "OCCR",
    "num": 470.0,
    "den": 648.0
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Koramangala",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 328010.0,
+   "den": 308655.0926
   },
   {
    "month": "2026-09",
@@ -12921,9 +13857,36 @@
    "status": "Final",
    "property": "Local Square Karle Town",
    "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 319757.0,
+   "den": 3003701.0
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
    "metric": "OCCR",
    "num": 403.0,
    "den": 5803.2
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 319757.0,
+   "den": 208590.3472
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 322004.0,
+   "den": 3003701.0
   },
   {
    "month": "2026-11",
@@ -12935,6 +13898,24 @@
    "den": 5616.0
   },
   {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 322004.0,
+   "den": 208590.3472
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 309556.0,
+   "den": 3003701.0
+  },
+  {
    "month": "2026-12",
    "status": "Final",
    "property": "Local Square Karle Town",
@@ -12942,6 +13923,15 @@
    "metric": "OCCR",
    "num": 312.0,
    "den": 4492.8
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Square Karle Town",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 309556.0,
+   "den": 208590.3472
   },
   {
    "month": "2026-10",
@@ -13083,9 +14073,36 @@
    "status": "Final",
    "property": "Local Square Manyata",
    "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 937477.0,
+   "den": 4613235.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
    "metric": "OCCR",
    "num": 862.0,
    "den": 5427.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 937477.0,
+   "den": 732745.2681
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 939342.0,
+   "den": 4357927.5
   },
   {
    "month": "2026-10",
@@ -13097,6 +14114,24 @@
    "den": 5296.35
   },
   {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 939342.0,
+   "den": 765219.9298
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 985828.0,
+   "den": 4357927.5
+  },
+  {
    "month": "2026-11",
    "status": "Final",
    "property": "Local Square Manyata",
@@ -13106,6 +14141,24 @@
    "den": 5125.5
   },
   {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 985828.0,
+   "den": 841741.9227
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 839317.0,
+   "den": 4357927.5
+  },
+  {
    "month": "2026-12",
    "status": "Final",
    "property": "Local Square Manyata",
@@ -13113,6 +14166,15 @@
    "metric": "OCCR",
    "num": 768.0,
    "den": 4100.4
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Square Manyata",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 839317.0,
+   "den": 816234.5917
   },
   {
    "month": "2026-09",
@@ -13290,9 +14352,36 @@
    "status": "Final",
    "property": "Local Square Whitefield",
    "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 69590.0,
+   "den": 4174510.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
    "metric": "OCCR",
    "num": 3404.0,
    "den": 6264.0
+  },
+  {
+   "month": "2026-09",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 69590.0,
+   "den": 2268523.6335
+  },
+  {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 2596604.0,
+   "den": 3944035.0
   },
   {
    "month": "2026-10",
@@ -13304,6 +14393,24 @@
    "den": 6113.2
   },
   {
+   "month": "2026-10",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 2596604.0,
+   "den": 2280020.2333
+  },
+  {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 2267093.0,
+   "den": 3944035.0
+  },
+  {
    "month": "2026-11",
    "status": "Final",
    "property": "Local Square Whitefield",
@@ -13313,6 +14420,24 @@
    "den": 5916.0
   },
   {
+   "month": "2026-11",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 2267093.0,
+   "den": 2240019.8783
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "REVACH",
+   "num": 2127726.0,
+   "den": 3944035.0
+  },
+  {
    "month": "2026-12",
    "status": "Final",
    "property": "Local Square Whitefield",
@@ -13320,6 +14445,15 @@
    "metric": "OCCR",
    "num": 2640.0,
    "den": 4732.8
+  },
+  {
+   "month": "2026-12",
+   "status": "Final",
+   "property": "Local Square Whitefield",
+   "brand": "LOCAL",
+   "metric": "RPB",
+   "num": 2127726.0,
+   "den": 2200019.5233
   },
   {
    "month": "2026-09",
