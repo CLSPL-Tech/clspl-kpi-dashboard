@@ -804,293 +804,6 @@
   ]
  },
  {
-  "key": "ALPS",
-  "sheet": "Alps",
-  "name": "Alps (HDFC Capital JV)",
-  "metrics": [
-   {
-    "outcome": "Revenue",
-    "kpi": "Revenue Achievement",
-    "formula": "Actual / Target Revenue",
-    "type": "KPI",
-    "inv": false,
-    "target": "100%",
-    "qualifier": "75%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Revenue",
-    "kpi": "Occupancy Rate",
-    "formula": "Occupied / Available Beds",
-    "type": "",
-    "inv": false,
-    "target": "85%",
-    "qualifier": "65%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Revenue",
-    "kpi": "Revenue per Available Bed",
-    "formula": "Revenue / Available Beds (vs Target)",
-    "type": "",
-    "inv": false,
-    "target": "100%",
-    "qualifier": "75%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Revenue",
-    "kpi": "Conversion Rate",
-    "formula": "Bookings / Enquiries",
-    "type": "",
-    "inv": false,
-    "target": "35%",
-    "qualifier": "20%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Revenue",
-    "kpi": "Lead Response Time",
-    "formula": "% Responded <2hrs",
-    "type": "",
-    "inv": false,
-    "target": "95%",
-    "qualifier": "80%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Financial",
-    "kpi": "EBITDA %",
-    "formula": "EBITDA / Revenue",
-    "type": "",
-    "inv": false,
-    "target": "18%",
-    "qualifier": "10%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Financial",
-    "kpi": "Cost Efficiency",
-    "formula": "Actual OpEx / Budget (Lower Better)",
-    "type": "",
-    "inv": true,
-    "target": "100%",
-    "qualifier": "110%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Financial",
-    "kpi": "Utility Cost Adherence",
-    "formula": "Actual / Budget (Lower Better)",
-    "type": "",
-    "inv": true,
-    "target": "100%",
-    "qualifier": "115%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Cash Flow",
-    "kpi": "Collection Efficiency",
-    "formula": "Collected / Dues",
-    "type": "",
-    "inv": false,
-    "target": "92%",
-    "qualifier": "78%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Cash Flow",
-    "kpi": "Security Deposit Coverage",
-    "formula": "With SD / Occupied",
-    "type": "",
-    "inv": false,
-    "target": "100%",
-    "qualifier": "90%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Cash Flow",
-    "kpi": "Payment Follow-up",
-    "formula": "% Overdue Contacted / Total",
-    "type": "",
-    "inv": false,
-    "target": "100%",
-    "qualifier": "85%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Cash Flow",
-    "kpi": "Daily Collection Accuracy",
-    "formula": "Entries Matched / Total",
-    "type": "",
-    "inv": false,
-    "target": "99%",
-    "qualifier": "95%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Partner Compliance",
-    "kpi": "HDFC Reporting",
-    "formula": "Reports On Time / Due",
-    "type": "",
-    "inv": false,
-    "target": "100%",
-    "qualifier": "90%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Partner Compliance",
-    "kpi": "Audit Compliance",
-    "formula": "Observations Closed / Raised",
-    "type": "",
-    "inv": false,
-    "target": "95%",
-    "qualifier": "80%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Partner Compliance",
-    "kpi": "SLA Adherence",
-    "formula": "SLAs Met / Total",
-    "type": "",
-    "inv": false,
-    "target": "95%",
-    "qualifier": "85%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Customer",
-    "kpi": "CSAT",
-    "formula": "Avg Rating / 5",
-    "type": "",
-    "inv": false,
-    "target": "4.0",
-    "qualifier": "3.5",
-    "erp": "N"
-   },
-   {
-    "outcome": "Customer",
-    "kpi": "Ticket Resolution TAT",
-    "formula": "% Within SLA",
-    "type": "",
-    "inv": false,
-    "target": "85%",
-    "qualifier": "65%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Customer",
-    "kpi": "Complaint Logging Rate",
-    "formula": "% Logged <1hr",
-    "type": "",
-    "inv": false,
-    "target": "100%",
-    "qualifier": "85%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Customer",
-    "kpi": "Check-in/Check-out TAT",
-    "formula": "% Within SLA",
-    "type": "",
-    "inv": false,
-    "target": "95%",
-    "qualifier": "80%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Expansion",
-    "kpi": "Growth Achievement",
-    "formula": "New Beds / Target",
-    "type": "",
-    "inv": false,
-    "target": "100%",
-    "qualifier": "70%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Expansion",
-    "kpi": "Pipeline Conversion",
-    "formula": "On-Track / Pipeline",
-    "type": "",
-    "inv": false,
-    "target": "90%",
-    "qualifier": "70%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Compliance",
-    "kpi": "Institutional Reporting",
-    "formula": "Timely MIS + Zero Exceptions",
-    "type": "",
-    "inv": false,
-    "target": "100%",
-    "qualifier": "85%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Compliance",
-    "kpi": "Safety & Security",
-    "formula": "All Properties Compliant",
-    "type": "",
-    "inv": false,
-    "target": "100%",
-    "qualifier": "90%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Compliance",
-    "kpi": "ERP Data Entry",
-    "formula": "% Mandatory Fields Correct",
-    "type": "",
-    "inv": false,
-    "target": "98%",
-    "qualifier": "90%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Property Operations",
-    "kpi": "Room Readiness",
-    "formula": "Ready by Check-in / Expected",
-    "type": "",
-    "inv": false,
-    "target": "98%",
-    "qualifier": "90%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Property Operations",
-    "kpi": "HK Audit Score",
-    "formula": "Monthly Quality Audit",
-    "type": "",
-    "inv": false,
-    "target": "90%",
-    "qualifier": "75%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Property Operations",
-    "kpi": "Maintenance Closure",
-    "formula": "Closed <48hrs / Total",
-    "type": "",
-    "inv": false,
-    "target": "85%",
-    "qualifier": "65%",
-    "erp": "N"
-   },
-   {
-    "outcome": "Property Operations",
-    "kpi": "Daily Report Submission",
-    "formula": "% Days MIS On Time",
-    "type": "",
-    "inv": false,
-    "target": "100%",
-    "qualifier": "90%",
-    "erp": "N"
-   }
-  ]
- },
- {
   "key": "STRATA",
   "sheet": "Strata",
   "name": "Strata (Real Estate)",
@@ -2809,6 +2522,263 @@
     "kpi": "Data Confidentiality",
     "formula": "Zero NDA Breaches + Compliance Audit Score",
     "type": "No",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   }
+  ]
+ },
+ {
+  "key": "STRATEGY",
+  "sheet": "Strategy",
+  "name": "Strategy",
+  "metrics": [
+   {
+    "outcome": "Investment & JV",
+    "kpi": "JV / Investment Deals Closed",
+    "formula": "Deals Closed / Annual Target",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "60%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Investment & JV",
+    "kpi": "Capital Committed",
+    "formula": "Capital Secured via JVs & Investors / Annual Target",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "60%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Investment & JV",
+    "kpi": "Investor Pipeline Value",
+    "formula": "Active Investor Pipeline / Target",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "50%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Investment & JV",
+    "kpi": "Investor Conversion Rate",
+    "formula": "Investors Signed / Total Qualified Investor Leads",
+    "type": "",
+    "inv": false,
+    "target": "20%",
+    "qualifier": "8%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Investment & JV",
+    "kpi": "Investor Reporting Compliance",
+    "formula": "Reports to Existing Investors On Time / Due",
+    "type": "KPI",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Acquisition",
+    "kpi": "Land / Lease Deals Signed",
+    "formula": "Deals Signed / Annual Pipeline Target",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "60%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Acquisition",
+    "kpi": "Acquisition Cost vs Benchmark",
+    "formula": "Actual Cost / Benchmark Cost (Lower Better)",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "115%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Acquisition",
+    "kpi": "Due Diligence TAT",
+    "formula": "DDs Completed within Target Days / Total",
+    "type": "",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Acquisition",
+    "kpi": "Title & Legal Clearance",
+    "formula": "Properties with Clean Title / Total Evaluated",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "85%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Financial Modelling",
+    "kpi": "Model Accuracy",
+    "formula": "Actual Outcomes within ±10% of Model Projections / Total Models",
+    "type": "KPI",
+    "inv": false,
+    "target": "85%",
+    "qualifier": "60%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Financial Modelling",
+    "kpi": "Model Delivery TAT",
+    "formula": "Models Delivered within SLA / Total Requested by CEO",
+    "type": "KRA",
+    "inv": false,
+    "target": "95%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Financial Modelling",
+    "kpi": "Scenario Coverage",
+    "formula": "Models with ≥3 Scenarios (Base/Bull/Bear) / Total",
+    "type": "KRA",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Financial Modelling",
+    "kpi": "IRR / Yield Projection Accuracy",
+    "formula": "Projected vs Actual IRR Variance within ±2% / Total Deals",
+    "type": "KPI",
+    "inv": false,
+    "target": "80%",
+    "qualifier": "55%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Strategic Planning",
+    "kpi": "5-Year Plan Milestone Adherence",
+    "formula": "Strategic Milestones On-Track / Total Milestones",
+    "type": "",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Strategic Planning",
+    "kpi": "Board / CEO Deck Timeliness",
+    "formula": "Strategic Decks Delivered on Time / Total Due",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "85%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Strategic Planning",
+    "kpi": "New Market Feasibility Reports",
+    "formula": "Feasibilities Completed / Target (Quarterly)",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Strategic Planning",
+    "kpi": "Cross-BU Initiative Completion",
+    "formula": "Transformation / Synergy Initiatives Completed / Planned",
+    "type": "",
+    "inv": false,
+    "target": "85%",
+    "qualifier": "60%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Data & Analytics",
+    "kpi": "MIS Dashboard Availability",
+    "formula": "Automated Dashboards Live & Current / Total Planned",
+    "type": "",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "65%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Data & Analytics",
+    "kpi": "Data Accuracy (Strategic MIS)",
+    "formula": "KPI Data Validated & Correct / Total KPIs Tracked",
+    "type": "KRA",
+    "inv": false,
+    "target": "97%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Data & Analytics",
+    "kpi": "Ad-hoc Analysis TAT",
+    "formula": "Analyses Delivered within 48hrs of Request / Total",
+    "type": "",
+    "inv": false,
+    "target": "90%",
+    "qualifier": "70%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Execution",
+    "kpi": "Deal Room / Data Room Maintenance",
+    "formula": "% Deal Rooms Up-to-Date / Total Active",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "85%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Execution",
+    "kpi": "Research & Benchmarking",
+    "formula": "Market/Competitor Benchmarks Updated on Schedule / Due",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "80%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Execution",
+    "kpi": "Document & Presentation Quality",
+    "formula": "Revisions Required <2 per Deliverable / Total",
+    "type": "",
+    "inv": false,
+    "target": "80%",
+    "qualifier": "60%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "NDA & Confidentiality",
+    "formula": "Zero Breaches + Compliance Score",
+    "type": "",
+    "inv": false,
+    "target": "100%",
+    "qualifier": "90%",
+    "erp": "N"
+   },
+   {
+    "outcome": "Compliance",
+    "kpi": "Regulatory & SEBI Compliance",
+    "formula": "All Filings / Disclosures On Time (for JVs/Investments)",
+    "type": "",
     "inv": false,
     "target": "100%",
     "qualifier": "90%",
