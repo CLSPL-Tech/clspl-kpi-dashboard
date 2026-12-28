@@ -1861,7 +1861,7 @@
  {
   "key": "PROC",
   "sheet": "Procurement_1",
-  "name": "Admin & Procurement",
+  "name": "Procurement",
   "metrics": [
    {
     "outcome": "Cost",
