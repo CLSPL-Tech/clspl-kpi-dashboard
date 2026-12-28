@@ -130,6 +130,10 @@
   #viewBU .sub2{display:flex;gap:16px;border-bottom:1px solid #e6ebf2}
   #viewBU .sub2 button{border:0;background:transparent;font:500 14px inherit;padding:8px 0;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
   #viewBU .sub2 button.on{border-bottom-color:var(--brand,#1f4e78)}
+  .bubar button.bu{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border-radius:10px;padding:7px 12px;text-align:left;min-width:150px}
+  .bubar .bn{font-weight:600;font-size:13px}.bubar .bm{font-size:11px;opacity:.8}
+  .bubar .bs{font-size:10px;padding:1px 7px;border-radius:9px;font-weight:600}
+  .bubar .bs.live{background:#dff3e8;color:#14683f}.bubar .bs.wait{background:#eceff3;color:#5b6b7d}
 </style>
 </head>
 <body>
@@ -721,19 +725,29 @@ document.getElementById("tabs").addEventListener("click", e=>{
 let GOALS=[], buSel="ALL", buSub="dash";
 const ERPTXT={Y:["In ERP","y"],P:["Partly in ERP","p"],N:["Manual / other source","n"],"":["Source not marked","n"]};
 async function loadGoals(){ try{ GOALS=await (await fetch("goals.json",{cache:"no-cache"})).json(); }catch(e){ GOALS=[]; } buildBuBar(); }
+function fmtWhen(iso){ if(!iso) return null; const d=new Date(iso); if(isNaN(d)) return null;
+  return d.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true}); }
+function buStatus(g){                                   // live = metrics with figures on the dashboard (ILH and LOCAL only so far)
+  const live=(g.key==="ILH"||g.key==="LOCAL")? MET.filter(m=>(m.brands||Object.keys(m.target||{})).includes(g.key)).length : 0;
+  const when=live? fmtWhen(D.generated) : fmtWhen(g.refreshed);
+  return {live, total:g.metrics.length, when};
+}
 function buildBuBar(){
   const bar=document.getElementById("bubar"); if(!GOALS.length){bar.hidden=true;return;}
-  bar.innerHTML=`<button data-b="ALL" class="on">ILH + LOCAL overview</button>`+GOALS.map(g=>`<button data-b="${g.key}" title="${esc(g.name)}">${esc(g.name)}</button>`).join("");
+  bar.innerHTML=GOALS.map(g=>{const s=buStatus(g), tag=s.live? "Live":"Waiting for data";
+    return `<button data-b="${g.key}" class="bu" title="${esc(g.name)}"><span class="bn">${esc(g.name)}</span>
+      <span class="bs ${s.live?"live":"wait"}">${tag}</span><span class="bm">${s.live? s.live+" of "+s.total+" metrics live":"0 of "+s.total+" metrics live"}</span>
+      <span class="bm">${s.when? "Refreshed "+esc(s.when) : "No data yet"}</span></button>`;}).join("");
   bar.addEventListener("click",e=>{const b=e.target.closest("button[data-b]"); if(b) selectBU(b.dataset.b);});
 }
 function selectBU(k){
   buSel=k; buSub="dash";
   document.querySelectorAll("#bubar button").forEach(x=>x.classList.toggle("on",x.dataset.b===k));
-  const live=(k==="ALL"||k==="ILH"||k==="LOCAL");                 // ILH and LOCAL use the live dashboard below
+  const live=(k==="ILH"||k==="LOCAL");                 // ILH and LOCAL use the live dashboard below
   document.getElementById("tabs").hidden=!live;
   document.getElementById("viewBU").hidden=live;
   if(live){
-    state.sel.brand=new Set(k==="ALL"?[]:[k]);
+    state.sel.brand=new Set([k]);
     if(typeof refreshFilters==="function") refreshFilters();
     showTab(state.tab); 
   } else {
@@ -771,7 +785,7 @@ function renderBU(){
     document.getElementById("xlsBtn").onclick=downloadExcel;
     buildFilters(); state.metric=(MET.find(m=>m.kind==="KPI")||MET[0]).key; state.cmp=new Set([state.metric]);
     state.sel.month.add(allMonths().slice(-1)[0]);               // start on the latest month
-    render(); renderReadme(); loadGoals();
+    render(); renderReadme(); await loadGoals(); selectBU("ILH");
   }catch(e){const er=document.getElementById("err");er.style.display="block";er.textContent="Could not load the data: "+e.message;
     document.getElementById("refreshed").textContent="not loaded";}
 })();
