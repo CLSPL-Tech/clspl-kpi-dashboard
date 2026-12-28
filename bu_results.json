@@ -1,0 +1,1529 @@
+{
+ "generated": "2026-12-28T18:21:03",
+ "units": {
+  "MKT": {
+   "name": "Marketing",
+   "source": "Marketing monthly report (Local Report, Sheet4, Roshan KPI Tracker, Engagement Data)",
+   "months": [
+    "2026-10",
+    "2026-11"
+   ],
+   "metrics": [
+    {
+     "n": 1,
+     "outcome": "",
+     "kpi": "Marketing Qualified Leads (MQLs)",
+     "basis": "Local + ILH Pune (combined)",
+     "better": "Higher",
+     "how": "Total MQLs / target. Target number used: 700 MQL a month (dashboard Consolidated block)",
+     "src": "Local Report + Sheet4",
+     "values": {
+      "2026-10": {
+       "s": "Between qualifier and target",
+       "r": "A",
+       "v": 0.838571428571429,
+       "a": 587.0
+      },
+      "2026-11": {
+       "s": "Between qualifier and target",
+       "r": "A",
+       "v": 0.938571428571429,
+       "a": 657.0
+      }
+     },
+     "fmt": "pct",
+     "target": "100%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 2,
+     "outcome": "",
+     "kpi": "Sales Qualified Leads (SQLs)",
+     "basis": "Local + ILH Pune (combined)",
+     "better": "Higher",
+     "how": "Total SQLs / target. Target number used: 315 SQL a month (dashboard Consolidated block)",
+     "src": "Local Report + Sheet4",
+     "values": {
+      "2026-10": {
+       "s": "Between qualifier and target",
+       "r": "A",
+       "v": 0.765079365079365,
+       "a": 241.0
+      },
+      "2026-11": {
+       "s": "Between qualifier and target",
+       "r": "A",
+       "v": 0.844444444444444,
+       "a": 266.0
+      }
+     },
+     "fmt": "pct",
+     "target": "100%",
+     "qualifier": "50%"
+    },
+    {
+     "n": 3,
+     "outcome": "",
+     "kpi": "Cost per Lead (CPL)",
+     "basis": "Local + ILH Pune (combined)",
+     "better": "Lower",
+     "how": "Combined spend / combined leads. Target used: Rs 250 (dashboard Consolidated block)",
+     "src": "Local Report + Sheet4",
+     "values": {
+      "2026-10": {
+       "s": "Within qualifier",
+       "r": "A",
+       "v": 1.13483495741056,
+       "a": 283.708739352641
+      },
+      "2026-11": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.970769497716895,
+       "a": 242.692374429224
+      }
+     },
+     "fmt": "pct",
+     "target": "Target amount",
+     "qualifier": "130%"
+    },
+    {
+     "n": 4,
+     "outcome": "",
+     "kpi": "Cost per Acquisition (CPA)",
+     "basis": "Local + ILH Pune (combined)",
+     "better": "Lower",
+     "how": "Combined spend / combined bookings. Target used: Rs 4,000 (dashboard Consolidated block)",
+     "src": "Local Report + Sheet4",
+     "values": {
+      "2026-10": {
+       "s": "Beyond qualifier",
+       "r": "R",
+       "v": 3.20263519230769,
+       "a": 12810.5407692308
+      },
+      "2026-11": {
+       "s": "Beyond qualifier",
+       "r": "R",
+       "v": 2.34483661764706,
+       "a": 9379.34647058824
+      }
+     },
+     "fmt": "pct",
+     "target": "Target amount",
+     "qualifier": "140%"
+    },
+    {
+     "n": 5,
+     "outcome": "",
+     "kpi": "Website Traffic Growth",
+     "basis": "Local + ILH + Mumbai",
+     "better": "Higher",
+     "how": "Monthly unique visitors growth vs baseline",
+     "src": "Roshan KPI Tracker",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": -0.4677786668308,
+       "a": 8647.0
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": -0.479657782975318,
+       "a": 8454.0
+      }
+     },
+     "fmt": "pct",
+     "target": "15% YoY",
+     "qualifier": "5%"
+    },
+    {
+     "n": 6,
+     "outcome": "",
+     "kpi": "Social Media Engagement Rate",
+     "basis": "Local + ILH, all platforms",
+     "better": "Higher",
+     "how": "Engagements / impressions (impressions = views)",
+     "src": "Roshan KPI Tracker + Engagement Data sheets",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.00223861304995902,
+       "a": 1628.0
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.00189447171413975,
+       "a": 2440.0
+      }
+     },
+     "fmt": "pct",
+     "target": "6% (goal sheet)",
+     "qualifier": "3% (goal sheet)"
+    },
+    {
+     "n": 7,
+     "outcome": "",
+     "kpi": "SEO Performance",
+     "basis": "Tracked keywords (29 rows)",
+     "better": "Higher",
+     "how": "Target keywords in top 10 / total tracked keywords",
+     "src": "Roshan KPI Tracker",
+     "values": {
+      "2026-10": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.655172413793103,
+       "a": 19.0
+      },
+      "2026-11": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.655172413793103,
+       "a": 19.0
+      }
+     },
+     "fmt": "pct",
+     "target": "60%",
+     "qualifier": "30%"
+    },
+    {
+     "n": 8,
+     "outcome": "",
+     "kpi": "Content Calendar Adherence",
+     "basis": "All platforms",
+     "better": "Higher",
+     "how": "Posts published on schedule / planned",
+     "src": "Roshan KPI Tracker",
+     "values": {
+      "2026-10": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 1.0,
+       "a": 19.0
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.6,
+       "a": 12.0
+      }
+     },
+     "fmt": "pct",
+     "target": "95%",
+     "qualifier": "80%"
+    },
+    {
+     "n": 9,
+     "outcome": "",
+     "kpi": "Campaign ROI",
+     "basis": "-",
+     "better": "Higher",
+     "how": "Revenue attributed / campaign spend",
+     "src": "CLSPL Dashboard > KPIs",
+     "values": {
+      "2026-10": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-11": {
+       "s": "No data",
+       "r": "N"
+      }
+     },
+     "fmt": "pct",
+     "target": "5x",
+     "qualifier": "2x"
+    },
+    {
+     "n": 10,
+     "outcome": "",
+     "kpi": "Marketing Spend vs Budget",
+     "basis": "Local + ILH Pune (combined)",
+     "better": "Higher",
+     "how": "Combined actual / approved budget. Budget used: Rs 1,81,899 a month (KPIs tab Rs 12,73,291 / 7)",
+     "src": "Local Report + Sheet4 + Consolidated benchmark",
+     "values": {
+      "2026-10": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.915548142569138,
+       "a": 166537.03
+      },
+      "2026-11": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.876580632392752,
+       "a": 159448.89
+      }
+     },
+     "fmt": "pct",
+     "target": "100%",
+     "qualifier": "110%"
+    },
+    {
+     "n": 11,
+     "outcome": "",
+     "kpi": "Lead Data Quality",
+     "basis": "-",
+     "better": "Higher",
+     "how": "% leads with complete name, phone, source / total",
+     "src": "CLSPL Dashboard > KPIs",
+     "values": {
+      "2026-10": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-11": {
+       "s": "No data",
+       "r": "N"
+      }
+     },
+     "fmt": "pct",
+     "target": "95%",
+     "qualifier": "85%"
+    },
+    {
+     "n": 12,
+     "outcome": "",
+     "kpi": "Campaign Delivery on Time",
+     "basis": "-",
+     "better": "Higher",
+     "how": "Campaigns launched on schedule / planned",
+     "src": "None",
+     "values": {
+      "2026-10": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-11": {
+       "s": "No data",
+       "r": "N"
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 13,
+     "outcome": "",
+     "kpi": "Daily Social Media Posting",
+     "basis": "All platforms",
+     "better": "Higher",
+     "how": "Days with scheduled posts published / total days in month",
+     "src": "Roshan KPI Tracker",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.612903225806452,
+       "a": 19.0
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.566666666666667,
+       "a": 17.0
+      }
+     },
+     "fmt": "pct",
+     "target": "100%",
+     "qualifier": "90%"
+    }
+   ],
+   "refreshed": "2026-12-28T18:21:03"
+  },
+  "FNB": {
+   "name": "Food & Beverage",
+   "source": "F&B monthly report (F1-F5 forms, CSAT file, Petty Cash, Invoice Tracking, control sheet, budget files)",
+   "months": [
+    "2026-10",
+    "2026-11"
+   ],
+   "metrics": [
+    {
+     "n": 1,
+     "outcome": "Revenue",
+     "kpi": "Revenue Achievement",
+     "basis": "Aggregate Achieved vs Targeted Revenue",
+     "better": "Higher",
+     "how": "Revenue achieved ÷ budgeted revenue.",
+     "src": "Property-wise budget files",
+     "values": {
+      "2026-10": {
+       "s": "Budget n/a",
+       "r": "N",
+       "t": "Budget n/a"
+      },
+      "2026-11": {
+       "s": "Budget n/a",
+       "r": "N",
+       "t": "Budget n/a"
+      }
+     },
+     "fmt": "pct",
+     "target": "100%",
+     "qualifier": "95%"
+    },
+    {
+     "n": 2,
+     "outcome": "Operating Margin",
+     "kpi": "Profitability (EBITDA)",
+     "basis": "EBITDA Achieved / Budgeted  (Inhouse business)",
+     "better": "Higher",
+     "how": "EBITDA achieved ÷ budgeted EBITDA.",
+     "src": "Property-wise budget files",
+     "values": {
+      "2026-10": {
+       "s": "Budget n/a",
+       "r": "N",
+       "t": "Budget n/a"
+      },
+      "2026-11": {
+       "s": "Budget n/a",
+       "r": "N",
+       "t": "Budget n/a"
+      }
+     },
+     "fmt": "pct",
+     "target": "100%",
+     "qualifier": "95%"
+    },
+    {
+     "n": 3,
+     "outcome": "Quality",
+     "kpi": "CSAT Pan India",
+     "basis": "Aggregate CSAT Score",
+     "better": "Higher",
+     "how": "Weighted average CSAT score ÷ 5, pooled over all responses in the site tabs plus raw QR responses (\"Overall F&B Experience\").",
+     "src": "CSAT Score File PAN India (site tabs + \"CSAT QR Res\" tab)",
+     "values": {
+      "2026-10": {
+       "s": "Target met",
+       "r": "G",
+       "v": 0.81
+      },
+      "2026-11": {
+       "s": "Target met",
+       "r": "G",
+       "v": 0.789
+      }
+     },
+     "fmt": "pct",
+     "target": "65%",
+     "qualifier": "50%"
+    },
+    {
+     "n": 4,
+     "outcome": "Operating Margin",
+     "kpi": "MM Regularity Score",
+     "basis": "% D-2 Values available for all sites daily",
+     "better": "Higher",
+     "how": "F3 site-days answered Yes for the Material Management sheet AND filed within 2 days of the form date, ÷ (22 sites × days in month: 682 Oct / 660 Nov).",
+     "src": "F3 responses (F1–F5 Responses sheet)",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.067
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.112
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 5,
+     "outcome": "Compliance",
+     "kpi": "Process Regularity",
+     "basis": "Process Regularity Score",
+     "better": "Higher",
+     "how": "Σ Y-form submissions ÷ Σ F-form submissions, matched on site and corresponding date. F1–F3 on 22 sites × days; F4 and F5 on 2 fleets × days, both matched against Y4. Pooled.",
+     "src": "F1–F5 and Y1–Y4 responses",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.076
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.176
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 6,
+     "outcome": "Quality",
+     "kpi": "Hygiene Score (Kitchens)",
+     "basis": "% Kitchens Avg Hygiene Score of XXX",
+     "better": "Higher",
+     "how": "Not calculated: logic not defined in the meeting.",
+     "src": "—",
+     "values": {
+      "2026-10": {
+       "s": "Need to check",
+       "r": "N",
+       "t": "Need to check"
+      },
+      "2026-11": {
+       "s": "Need to check",
+       "r": "N",
+       "t": "Need to check"
+      }
+     },
+     "fmt": "pct",
+     "target": "95%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 7,
+     "outcome": "Compliance",
+     "kpi": "Fire Safety Score (Kitchens)",
+     "basis": "% Kitchens Fire Safety Score",
+     "better": "Higher",
+     "how": "Latest \"sufficient fire extinguishers\" answer per site (F1) = Yes ÷ 22 sites. 8 of 22 in Oct, 9 of 22 in Nov.",
+     "src": "F1 responses",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.3636363636363636
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.4090909090909091
+      }
+     },
+     "fmt": "pct",
+     "target": "95%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 8,
+     "outcome": "Operating Margin",
+     "kpi": "Up-to-date Costing",
+     "basis": "D-2 Costing ready for all sites",
+     "better": "Higher",
+     "how": "Site-days with a \"Material Cost per Day\" value ÷ (22 sites × days). 400 of 682 Oct, 488 of 660 Nov.",
+     "src": "Daily Report (tabs \"Oct 26\", \"Nov 26\")",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.5865102639296188
+      },
+      "2026-11": {
+       "s": "Qualifier met",
+       "r": "A",
+       "v": 0.7393939393939394
+      }
+     },
+     "fmt": "pct",
+     "target": "80%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 9,
+     "outcome": "Operating Margin",
+     "kpi": "Wastage Control",
+     "basis": "Avg Wastage % (Lower Better)",
+     "better": "Lower",
+     "how": "Pooled wastage % = Σ total wastage ÷ Σ quantity sent, all item rows of the month, over sites with a tab. Zero entries kept as 0 (assumed no waste). 14 sites in Oct, 15 in Nov. Simple site average: 3.2% Oct / 3.6% Nov.",
+     "src": "New Control Sheet 2025-2026 (one tab per site)",
+     "values": {
+      "2026-10": {
+       "s": "Target met",
+       "r": "G",
+       "v": 0.044
+      },
+      "2026-11": {
+       "s": "Target met",
+       "r": "G",
+       "v": 0.044
+      }
+     },
+     "fmt": "pct",
+     "target": "5%",
+     "qualifier": "8%"
+    },
+    {
+     "n": 10,
+     "outcome": "Revenue",
+     "kpi": "Subscription Growth on Occupied Bed Count",
+     "basis": "% Increase with March 31 Baseline",
+     "better": "Higher",
+     "how": "(Σ current subscribers ÷ Σ March-31 subscribers) − 1 on the 7 sites that have both: Allen Hyderabad, NSHM, Mumbai, VNR, Roshnara, Sona, Allen Coimbatore (2,699 vs 2,129). Secondary line: Central Kitchen sites on an April baseline = −3.8% Oct, −8.3% Nov.",
+     "src": "Daily Report \"Subscribers\" row (Oct 26 / Nov 26 vs March 26); Master F&B for the April-baseline line",
+     "values": {
+      "2026-10": {
+       "s": "Target met",
+       "r": "G",
+       "v": 0.268
+      },
+      "2026-11": {
+       "s": "Target met",
+       "r": "G",
+       "v": 0.268
+      }
+     },
+     "fmt": "pct",
+     "target": "20%",
+     "qualifier": "10%"
+    },
+    {
+     "n": 11,
+     "outcome": "Revenue",
+     "kpi": "Inorganic Revenue Growth",
+     "basis": "% Incremental Revenue",
+     "better": "Higher",
+     "how": "(Gala dinner + Other revenue + A la carte + Events) ÷ March-31 revenue. March base = ₹1,12,27,177 (March-tab sites excluding Pune and Nalanda). Numerator ₹7,87,100 Oct, ₹4,96,056 Nov. Mumbai \"New Trust Revenue\" excluded. All-10-site base would give 4.7% / 3.0%.",
+     "src": "Master F&B 26-27 site tabs (numerator); Daily Report \"March 26\" (denominator)",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.07
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.044
+      }
+     },
+     "fmt": "pct",
+     "target": "25%",
+     "qualifier": "15%"
+    },
+    {
+     "n": 12,
+     "outcome": "Expansion",
+     "kpi": "Plan Submission Timeliness",
+     "basis": "% Submission on time",
+     "better": "Higher",
+     "how": "Not calculated.",
+     "src": "—",
+     "values": {
+      "2026-10": {
+       "s": "Need to check",
+       "r": "N",
+       "t": "Need to check"
+      },
+      "2026-11": {
+       "s": "Need to check",
+       "r": "N",
+       "t": "Need to check"
+      }
+     },
+     "fmt": "pct",
+     "target": "100%",
+     "qualifier": "80%"
+    },
+    {
+     "n": 13,
+     "outcome": "Expansion",
+     "kpi": "Manning Efficiency",
+     "basis": "% Adequate manning before start date",
+     "better": "Higher",
+     "how": "Not calculated.",
+     "src": "—",
+     "values": {
+      "2026-10": {
+       "s": "Need to check",
+       "r": "N",
+       "t": "Need to check"
+      },
+      "2026-11": {
+       "s": "Need to check",
+       "r": "N",
+       "t": "Need to check"
+      }
+     },
+     "fmt": "pct",
+     "target": "100%",
+     "qualifier": "80%"
+    },
+    {
+     "n": 14,
+     "outcome": "Expansion",
+     "kpi": "Project Delivery Accuracy",
+     "basis": "% Starting on time",
+     "better": "Higher",
+     "how": "Not calculated.",
+     "src": "—",
+     "values": {
+      "2026-10": {
+       "s": "Need to check",
+       "r": "N",
+       "t": "Need to check"
+      },
+      "2026-11": {
+       "s": "Need to check",
+       "r": "N",
+       "t": "Need to check"
+      }
+     },
+     "fmt": "pct",
+     "target": "100%",
+     "qualifier": "80%"
+    },
+    {
+     "n": 15,
+     "outcome": "Operating Margin",
+     "kpi": "Unit Profitability",
+     "basis": "Profit vs Budget (EBITDA)",
+     "better": "Higher",
+     "how": "Profit vs budget per unit.",
+     "src": "Property-wise budget files",
+     "values": {
+      "2026-10": {
+       "s": "Budget n/a",
+       "r": "N",
+       "t": "Budget n/a"
+      },
+      "2026-11": {
+       "s": "Budget n/a",
+       "r": "N",
+       "t": "Budget n/a"
+      }
+     },
+     "fmt": "pct",
+     "target": "100%",
+     "qualifier": "80%"
+    },
+    {
+     "n": 16,
+     "outcome": "Quality",
+     "kpi": "Guest Satisfaction (CSAT)",
+     "basis": "CSAT Score (scale of 5)",
+     "better": "Higher",
+     "how": "Same data as #3 on a 5-point scale: pooled score (= #3 × 5). Per-site table on the \"Raw data - sites\" tab.",
+     "src": "CSAT Score File PAN India",
+     "values": {
+      "2026-10": {
+       "s": "Target met",
+       "r": "G",
+       "v": 4.05
+      },
+      "2026-11": {
+       "s": "Qualifier met",
+       "r": "A",
+       "v": 3.95
+      }
+     },
+     "fmt": "num",
+     "target": "4",
+     "qualifier": "2.5"
+    },
+    {
+     "n": 17,
+     "outcome": "Quality",
+     "kpi": "Feedback Action Rate",
+     "basis": "% Feedback actioned / Total",
+     "better": "Higher",
+     "how": "Need to check. Indicative figure: latest cumulative F1 answer per site; averaged over all 22 sites = 23.0% Oct, 25.0% Nov (63.2% / 55.1% over reporting sites).",
+     "src": "F1 responses (actionable feedback actioned %)",
+     "values": {
+      "2026-10": {
+       "s": "Need to check",
+       "r": "N",
+       "t": "Need to check"
+      },
+      "2026-11": {
+       "s": "Need to check",
+       "r": "N",
+       "t": "Need to check"
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 18,
+     "outcome": "Kitchen Operations",
+     "kpi": "Kitchen Checklist Compliance",
+     "basis": "100% Daily Submission Score",
+     "better": "Higher",
+     "how": "Score = 10 × (site-days with at least one F1 form) ÷ (22 sites × days). 180 of 682 Oct, 195 of 660 Nov. Several forms for the same site-day count once.",
+     "src": "F1 responses",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 2.64
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 2.95
+      }
+     },
+     "fmt": "num",
+     "target": "10",
+     "qualifier": "9"
+    },
+    {
+     "n": 19,
+     "outcome": "Operating Margin",
+     "kpi": "Production Variance",
+     "basis": "% Variance (Lower Better)",
+     "better": "Lower",
+     "how": "Pooled absolute variance = Σ|produced − forecast| ÷ Σ forecast over all item rows, 13 sites with a forecast entered (6,720 rows Oct, 8,487 Nov). Same calculation as #33.",
+     "src": "New Control Sheet 2025-2026 (Forecast and quantity columns)",
+     "values": {
+      "2026-10": {
+       "s": "Target met",
+       "r": "G",
+       "v": 0.036
+      },
+      "2026-11": {
+       "s": "Qualifier met",
+       "r": "A",
+       "v": 0.069
+      }
+     },
+     "fmt": "pct",
+     "target": "5%",
+     "qualifier": "8%"
+    },
+    {
+     "n": 20,
+     "outcome": "Compliance",
+     "kpi": "Invoice Recording",
+     "basis": "% times invoice shared on date of receipt/DC",
+     "better": "Higher",
+     "how": "F3 site-days where \"all DCs/Challans/Invoices till date shared with F&B Controls\" = Yes AND filed within 2 days, ÷ (22 sites × days). 52 of 682 Oct, 85 of 660 Nov. (Any-lag version: 13.8% / 23.3%.)",
+     "src": "F3 responses",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.076
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.129
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 21,
+     "outcome": "Operating Margin",
+     "kpi": "Issue Recording Accuracy",
+     "basis": "% difference in system c/s and physical inventory (Lower Better)",
+     "better": "Lower",
+     "how": "Each F3 inventory spot-check answer converted to a midpoint (<±1% = 0.5%, ±2% = 1.5%, >±2% = 3%), then averaged: 495 answers Oct, 704 Nov. Ceiling basis (1/2/3%) gives 1.26% / 1.32%. Same as #41.",
+     "src": "F3 responses (\"Pick any 5 random items. Check inventory value against physical value\")",
+     "values": {
+      "2026-10": {
+       "s": "Target met",
+       "r": "G",
+       "v": 0.0076
+      },
+      "2026-11": {
+       "s": "Target met",
+       "r": "G",
+       "v": 0.0082
+      }
+     },
+     "fmt": "pct",
+     "target": "3%",
+     "qualifier": "5%"
+    },
+    {
+     "n": 22,
+     "outcome": "Compliance",
+     "kpi": "Fire Safety & Entity Documentation",
+     "basis": "100% valid fire extinguisher; % valid legal licence",
+     "better": "Higher",
+     "how": "Average over 6 licences (FSSAI, Health, Fire Safety Licence, Leave & Licence, Trade, GSTN) of sites with Yes ÷ 22, latest F1 answer. Fire-extinguisher part is #7 (36.4% / 40.9%). Per-licence table on the \"Raw data - sites\" tab.",
+     "src": "F1 responses (Safety & Legal block)",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.205
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.167
+      }
+     },
+     "fmt": "pct",
+     "target": "100%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 23,
+     "outcome": "Compliance",
+     "kpi": "HO Invoice Timeliness",
+     "basis": "% (≤D+4) Dispatch time period",
+     "better": "Higher",
+     "how": "Invoices with \"Date Inv sent to HO\" within 4 days of \"Date Inv received\" ÷ invoices received. Oct 0 of 525 (only 2 have a sent date); Nov 2 of 656.",
+     "src": "Invoice Tracking F&B 2026 (\"Credit Invoice 26\" tab)",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.0
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.003048780487804878
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 24,
+     "outcome": "Compliance",
+     "kpi": "Petty Cash Compliance",
+     "basis": "Petty cash updated on daily basis",
+     "better": "Higher",
+     "how": "Site-days with at least one petty-cash expense entry ÷ (22 sites × days). 134 of 682 Oct, 146 of 660 Nov.",
+     "src": "Petty Cash Pan India (expense-date column per site tab)",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.1964809384164223
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.2212121212121212
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 25,
+     "outcome": "Quality",
+     "kpi": "Foreign Particle Complaints",
+     "basis": "DPMO (Lower Better)",
+     "better": "Lower",
+     "how": "DPMO = incidents (year to date) ÷ opportunities (meal items served, YTD) × 1,000,000. Target 1/60,000 = 16.7; qualifier 1/30,000 = 33.3. Nov pooled over AMTZ (88.6), Allen Hyd (212) and Fortuna (0).",
+     "src": "F1 responses (incidents, opportunities)",
+     "values": {
+      "2026-10": {
+       "s": "No data",
+       "r": "N",
+       "t": "No data"
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 108.0
+      }
+     },
+     "fmt": "num",
+     "target": "16.7",
+     "qualifier": "33.3"
+    },
+    {
+     "n": 26,
+     "outcome": "Quality",
+     "kpi": "Readiness Evidence Compliance",
+     "basis": "% Timely sharing pics & videos in group",
+     "better": "Higher",
+     "how": "Site-days with the F2 proof upload (counters/readiness photo) ÷ (22 sites × days).",
+     "src": "F2 responses",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.15
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.274
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 27,
+     "outcome": "Quality",
+     "kpi": "Cleaning Compliance",
+     "basis": "Cleaning compliance score (twice daily)",
+     "better": "Higher",
+     "how": "F1 \"cleaning as per schedule\" answered Yes, site-days ÷ (22 sites × days).",
+     "src": "F1 responses",
+     "values": {
+      "2026-10": {
+       "s": "No data",
+       "r": "N",
+       "t": "No data"
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.279
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 28,
+     "outcome": "Kitchen Operations",
+     "kpi": "Kitchen Process Checklist",
+     "basis": "100% Daily Submission Score",
+     "better": "Higher",
+     "how": "Score = 10 × (site-days with at least one F2 form) ÷ (22 sites × days). 102 of 682 Oct, 181 of 660 Nov.",
+     "src": "F2 responses",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 1.5
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 2.74
+      }
+     },
+     "fmt": "num",
+     "target": "9",
+     "qualifier": "7"
+    },
+    {
+     "n": 29,
+     "outcome": "Quality",
+     "kpi": "Food Taste Score",
+     "basis": "Average taste score",
+     "better": "Higher",
+     "how": "Average of all item taste scores (up to 5 items per meal) from F2, converted from the form's 1–5 scale to the 10-point scale of the target (score × 2). Raw 1–5 average: 4.81 Oct, 4.77 Nov. 1,975 scores Oct, 3,636 Nov.",
+     "src": "F2 responses",
+     "values": {
+      "2026-10": {
+       "s": "Target met",
+       "r": "G",
+       "v": 9.62
+      },
+      "2026-11": {
+       "s": "Target met",
+       "r": "G",
+       "v": 9.54
+      }
+     },
+     "fmt": "num",
+     "target": "7",
+     "qualifier": "5.5"
+    },
+    {
+     "n": 30,
+     "outcome": "Quality",
+     "kpi": "Tasting Evidence Compliance",
+     "basis": "% tasting videos / Opportunities",
+     "better": "Higher",
+     "how": "Site-days with the F2 proof upload (tasting video) ÷ (22 sites × days).",
+     "src": "F2 responses",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.15
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.274
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 31,
+     "outcome": "Compliance",
+     "kpi": "Food Safety (Sample Storage)",
+     "basis": "Sample storage retention as per policy",
+     "better": "Higher",
+     "how": "Site-days with the F2 proof upload (sample-storage photo) ÷ (22 sites × days).",
+     "src": "F2 responses",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.15
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.274
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 32,
+     "outcome": "Kitchen Operations",
+     "kpi": "Production Timeline Compliance",
+     "basis": "% meals ready on time",
+     "better": "Higher",
+     "how": "Meals with \"buffet counters started on time\" = Yes ÷ (22 sites × days × 4 meals). 400 of 2,728 Oct, 720 of 2,640 Nov.",
+     "src": "F2 responses",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.1466275659824047
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.2727272727272727
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 33,
+     "outcome": "Operating Margin",
+     "kpi": "Forecast Compliance",
+     "basis": "Variation of production from forecast (Lower Better)",
+     "better": "Lower",
+     "how": "Same calculation and data as #19 (pooled absolute variance of production vs forecast).",
+     "src": "New Control Sheet 2025-2026",
+     "values": {
+      "2026-10": {
+       "s": "Target met",
+       "r": "G",
+       "v": 0.036
+      },
+      "2026-11": {
+       "s": "Qualifier met",
+       "r": "A",
+       "v": 0.069
+      }
+     },
+     "fmt": "pct",
+     "target": "4%",
+     "qualifier": "7%"
+    },
+    {
+     "n": 34,
+     "outcome": "Compliance",
+     "kpi": "Invoice Submission",
+     "basis": "% times invoice/DC shared on date of receipt",
+     "better": "Higher",
+     "how": "Same calculation and data as #20.",
+     "src": "F3 responses",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.076
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.129
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 35,
+     "outcome": "Quality",
+     "kpi": "Store Cleanliness",
+     "basis": "Daily store audit score",
+     "better": "Higher",
+     "how": "Score = 10 × (site-days with the store-room cleaning photo ÷ (22 sites × days)). 94 of 682 Oct, 156 of 660 Nov (13.8% / 23.6% of site-days).",
+     "src": "F3 responses (\"Has the store room been cleaned? Share pics\")",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 1.378299120234604
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 2.363636363636364
+      }
+     },
+     "fmt": "num",
+     "target": "8.5",
+     "qualifier": "7"
+    },
+    {
+     "n": 36,
+     "outcome": "Compliance",
+     "kpi": "Pest Control Compliance",
+     "basis": "% schedule compliance",
+     "better": "Higher",
+     "how": "Site-days where \"Is Pest control overdue?\" = No ÷ (22 sites × days). 24 of 99 filed days Oct and 51 of 165 Nov say overdue.",
+     "src": "F3 responses",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.107
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.164
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 37,
+     "outcome": "Quality",
+     "kpi": "Raw Material Quality Check",
+     "basis": "% times done / times received",
+     "better": "Higher",
+     "how": "Site-days with the F3 store inspection form uploaded ÷ (22 sites × days): 146 of 660 in Nov. That is 93.6% of the 156 days F3 reported DCs received. F2 \"Product Quality Check form\" uploads for comparison: 163 days (24.7%).",
+     "src": "F3 responses (store inspection form image); F2 (product quality check form)",
+     "values": {
+      "2026-10": {
+       "s": "No data",
+       "r": "N",
+       "t": "No data"
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.221
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 38,
+     "outcome": "Quality",
+     "kpi": "Receiving Quantity Check",
+     "basis": "% times done / times received",
+     "better": "Higher",
+     "how": "Not calculated.",
+     "src": "—",
+     "values": {
+      "2026-10": {
+       "s": "No data",
+       "r": "N",
+       "t": "No data"
+      },
+      "2026-11": {
+       "s": "No data",
+       "r": "N",
+       "t": "No data"
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 39,
+     "outcome": "Kitchen Operations",
+     "kpi": "Stored Items Inspection",
+     "basis": "% times inspected daily (damp/spoilage/insects)",
+     "better": "Higher",
+     "how": "Site-days where sieving, cleanliness, damp, spoilage and insect inspections are all Yes ÷ (22 sites × days). 66 days Oct, 56 Nov. First-question-only basis: 13.6% / 23.2%.",
+     "src": "F3 responses (\"Inspecting stored items\")",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.097
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.085
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "70%"
+    },
+    {
+     "n": 40,
+     "outcome": "Operating Margin",
+     "kpi": "Material Utilisation",
+     "basis": "% expired items EOM (Lower Better)",
+     "better": "Lower",
+     "how": "Not calculated.",
+     "src": "F1 to F5 checked",
+     "values": {
+      "2026-10": {
+       "s": "No data",
+       "r": "N",
+       "t": "No data"
+      },
+      "2026-11": {
+       "s": "No data",
+       "r": "N",
+       "t": "No data"
+      }
+     },
+     "fmt": "pct",
+     "target": "0.1%",
+     "qualifier": "0.3%"
+    },
+    {
+     "n": 41,
+     "outcome": "Operating Margin",
+     "kpi": "Issue Entry Accuracy",
+     "basis": "% difference in system c/s and physical inventory value (Lower Better)",
+     "better": "Lower",
+     "how": "Same calculation and data as #21.",
+     "src": "F3 responses",
+     "values": {
+      "2026-10": {
+       "s": "Target met",
+       "r": "G",
+       "v": 0.0076
+      },
+      "2026-11": {
+       "s": "Target met",
+       "r": "G",
+       "v": 0.0082
+      }
+     },
+     "fmt": "pct",
+     "target": "2%",
+     "qualifier": "5%"
+    },
+    {
+     "n": 42,
+     "outcome": "Kitchen Operations",
+     "kpi": "Labeling Dispatch Compliance",
+     "basis": "% labelling done / Opportunities",
+     "better": "Higher",
+     "how": "Fleet-days with labelling compliance \">90%\" ÷ (2 fleets × days: 62 Oct, 60 Nov). 27 and 40 fleet-days.",
+     "src": "F4 responses",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.4354838709677419
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.6666666666666666
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "75%"
+    },
+    {
+     "n": 43,
+     "outcome": "Compliance",
+     "kpi": "Driver Checklist Compliance",
+     "basis": "Driver's checklist maintained %",
+     "better": "Higher",
+     "how": "Fleet-days with driver checklist upload ÷ (2 × days). 32 and 45 fleet-days.",
+     "src": "F4 responses",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.5161290322580645
+      },
+      "2026-11": {
+       "s": "Qualifier met",
+       "r": "A",
+       "v": 0.75
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "75%"
+    },
+    {
+     "n": 44,
+     "outcome": "Kitchen Operations",
+     "kpi": "Dispatch Time Compliance",
+     "basis": "% on time dispatch",
+     "better": "Higher",
+     "how": "Fleet-days where dispatches on time = \"All\" ÷ (2 × days). 30 and 43 fleet-days.",
+     "src": "F4 responses",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.4838709677419355
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.7166666666666667
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "75%"
+    },
+    {
+     "n": 45,
+     "outcome": "Kitchen Operations",
+     "kpi": "Service / Delivery Timeliness",
+     "basis": "% on time service",
+     "better": "Higher",
+     "how": "Fleet-days where deliveries on time = \"All\" ÷ (2 × days). 31 and 42 fleet-days.",
+     "src": "F4 responses",
+     "values": {
+      "2026-10": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.5
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.7
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "75%"
+    },
+    {
+     "n": 46,
+     "outcome": "Kitchen Operations",
+     "kpi": "Driver Availability",
+     "basis": "% planned for",
+     "better": "Higher",
+     "how": "Not calculated.",
+     "src": "—",
+     "values": {
+      "2026-10": {
+       "s": "Need to check",
+       "r": "N",
+       "t": "Need to check"
+      },
+      "2026-11": {
+       "s": "Need to check",
+       "r": "N",
+       "t": "Need to check"
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "75%"
+    },
+    {
+     "n": 47,
+     "outcome": "Kitchen Operations",
+     "kpi": "Vehicle Readiness",
+     "basis": "% days alternate vehicles needed (Lower Better)",
+     "better": "Lower",
+     "how": "Fleet-days with a \"Porter\" expense in petty cash ÷ (2 × days). Bengaluru ledger: 9 days Oct, 22 Nov; Allen Hyd: 1 day Nov. F4 form \"additional transport\" for comparison: 3.2% Oct / 5.0% Nov.",
+     "src": "Petty Cash Pan India ; F4 responses for comparison",
+     "values": {
+      "2026-10": {
+       "s": "Qualifier met",
+       "r": "A",
+       "v": 0.1451612903225807
+      },
+      "2026-11": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.3833333333333334
+      }
+     },
+     "fmt": "pct",
+     "target": "10%",
+     "qualifier": "17%"
+    },
+    {
+     "n": 48,
+     "outcome": "Compliance",
+     "kpi": "Vehicle Distance Logging",
+     "basis": "% Days logs maintained",
+     "better": "Higher",
+     "how": "Not calculated.",
+     "src": "—",
+     "values": {
+      "2026-10": {
+       "s": "No data",
+       "r": "N",
+       "t": "No data"
+      },
+      "2026-11": {
+       "s": "No data",
+       "r": "N",
+       "t": "No data"
+      }
+     },
+     "fmt": "pct",
+     "target": "90%",
+     "qualifier": "75%"
+    },
+    {
+     "n": 49,
+     "outcome": "Operating Margin",
+     "kpi": "Logistics Cost Control",
+     "basis": "Overall additional cost vs Baseline vs.Prev Yr Baseline (Lower Better)",
+     "better": "Lower",
+     "how": "Not calculated.",
+     "src": "—",
+     "values": {
+      "2026-10": {
+       "s": "Need to check",
+       "r": "N",
+       "t": "Need to check"
+      },
+      "2026-11": {
+       "s": "Need to check",
+       "r": "N",
+       "t": "Need to check"
+      }
+     },
+     "fmt": "pct",
+     "target": "105%",
+     "qualifier": "115%"
+    }
+   ],
+   "refreshed": "2026-12-28T18:21:03"
+  }
+ }
+}

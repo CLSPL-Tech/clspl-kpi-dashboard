@@ -125,6 +125,11 @@
   #viewBU .bucard h4{margin:0 0 4px;font-size:14px}
   #viewBU .bucard .m{font-size:12px;color:#5b6b7d}
   #viewBU .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:#eef2f7;margin-right:4px}
+  #viewBU .rag{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:10px}
+  #viewBU .rag.G{background:#dff3e8;color:#14683f}#viewBU .rag.A{background:#fdf1cf;color:#8a6200}#viewBU .rag.R{background:#fbe3e1;color:#a12a22}#viewBU .rag.N{background:#eceff3;color:#5b6b7d}
+  #viewBU .bucard.G{border-left:4px solid #2e9e63}#viewBU .bucard.A{border-left:4px solid #e0a400}#viewBU .bucard.R{border-left:4px solid #d6453d}#viewBU .bucard.N{border-left:4px solid #c3cad5}
+  #viewBU .mchips button{margin:0 6px 0 0;padding:4px 12px;border:1px solid #d9dfe8;border-radius:99px;background:#fff;cursor:pointer}#viewBU .mchips button.on{background:#1f4e78;color:#fff;border-color:#1f4e78}
+  #viewBU .sumstrip{display:flex;gap:10px;margin:10px 0;flex-wrap:wrap}#viewBU .sumstrip span{font-size:12px}
   #viewBU .tag.y{background:#dff3e8}#viewBU .tag.p{background:#fdf1cf}#viewBU .tag.n{background:#eceff3}
   #viewBU table{border-collapse:collapse;width:100%;font-size:13px}#viewBU td,#viewBU th{border-bottom:1px solid #e6ebf2;padding:6px 8px;text-align:left;vertical-align:top}
   #viewBU .sub2{display:flex;gap:16px;border-bottom:1px solid #e6ebf2}
@@ -313,7 +318,7 @@ function options(name){
   const f={brand:"Brand",region:"Region",segment:"Segment",property:"Property"}[name];
   return [...new Set(src.map(t=>t[f]))].sort().map(v=>[v,v]);
 }
-const FILTERS=[["month","Month"],["brand","Brand"],["region","Region"],["segment","Segment"],["property","Property"],["kind","Type"],["metric","Metric"]];
+const FILTERS=[["month","Month"],["region","Region"],["segment","Segment"],["property","Property"],["kind","Type"],["metric","Metric"]];
 function buildFilters(){
   const el=document.getElementById("filters"); el.innerHTML="";
   FILTERS.forEach(([name,label])=>{
@@ -324,7 +329,7 @@ function buildFilters(){
     w.append(b,p); el.append(w);
   });
   const clr=document.createElement("button"); clr.className="btn"; clr.classList.add("ghost"); clr.textContent="Clear filters";
-  clr.onclick=()=>{Object.values(state.sel).forEach(s=>s.clear()); render();}; el.append(clr);
+  clr.onclick=()=>{Object.entries(state.sel).forEach(([k,s])=>{ if(k!=="brand") s.clear(); }); render();}; el.append(clr);
 }
 function closePops(){document.querySelectorAll(".pop.open").forEach(p=>p.classList.remove("open"));}
 document.addEventListener("click",closePops);
@@ -533,10 +538,10 @@ document.getElementById("d_seg").addEventListener("click",e=>{const b=e.target.c
 function renderTable(props){
   const mets=visMet().filter(m=>m.brands.some(b=>brandsShown().includes(b)));
   const nK=mets.filter(m=>m.kind==="KPI").length, nR=mets.filter(m=>m.kind==="KRA").length;     // group heading row: KPIs then KRAs
-  let h=`<tr><th></th><th></th>${nK?`<th class="grp" colspan="${nK}">KPIs</th>`:""}${nR?`<th class="grp kra" colspan="${nR}">KRAs</th>`:""}</tr>`+
-        `<tr><th class="h2">Property</th><th class="h2">Brand</th>${mets.map(m=>`<th class="h2">${m.label}</th>`).join("")}</tr>`;
+  let h=`<tr><th></th>${nK?`<th class="grp" colspan="${nK}">KPIs</th>`:""}${nR?`<th class="grp kra" colspan="${nR}">KRAs</th>`:""}</tr>`+
+        `<tr><th class="h2">Property</th>${mets.map(m=>`<th class="h2">${m.label}</th>`).join("")}</tr>`;
   [...props].sort((a,b)=>a.Brand.localeCompare(b.Brand)||a.Property.localeCompare(b.Property)).forEach(t=>{
-    h+=`<tr><td>${t.Property}</td><td style="text-align:center">${t.Brand}</td>`+mets.map(m=>{
+    h+=`<tr><td>${t.Property}</td>`+mets.map(m=>{
       if(!m.brands.includes(t.Brand)) return `<td class="n">-</td>`;
       const a=agg(m.key,t.Brand,monthsSel(),[t]); return `<td class="${rag(m,t.Brand,a.value)}" data-k="${m.key}" data-p="${esc(t.Property)}" title="Open numerator and denominator">${a.value==null?"-":fmt(m,a.value)}</td>`; }).join("")+`</tr>`;
   });
@@ -582,14 +587,14 @@ function renderDetail(props){
     bs.map(b=>{ const [nl,dl]=ndFull(m,b); return `<div style="margin-top:8px"><b>${b}:</b> ${esc((m.definition||{})[b]||"")}`+
       (nl?`<div style="margin-top:3px"><b>Numerator</b> = ${esc(nl)}<br><b>Denominator</b> = ${esc(dl)}</div>`:"")+`<div class="tg">${tgtTxt(m,b)}</div></div>`; }).join("");
   const isCount=m.type==="count", val=a=>a.value==null?"-":fmt(m,a.value), nf=v=>Math.round(v).toLocaleString("en-IN");
-  let h=`<tr><th>Property</th><th>Brand</th><th>${isCount?"":"Numerator<small>"+esc(ndShort(m)[0])+"</small>"}</th><th>${isCount?"":"Denominator<small>"+esc(ndShort(m)[1])+"</small>"}</th><th>${isCount?"Average occupied beds":"Value"}</th><th>Status</th></tr>`;
+  let h=`<tr><th>Property</th><th>${isCount?"":"Numerator<small>"+esc(ndShort(m)[0])+"</small>"}</th><th>${isCount?"":"Denominator<small>"+esc(ndShort(m)[1])+"</small>"}</th><th>${isCount?"Average occupied beds":"Value"}</th><th>Status</th></tr>`;
   bs.forEach(b=>{                                                      // one total row per brand
     const ps=props.filter(t=>t.Brand===b), a=agg(m.key,b,selM,ps), c=rag(m,b,a.value);
-    h+=`<tr class="tot"><td>All ${b} properties (${a.n})</td><td style="text-align:center">${b}</td><td>${isCount?"":nf(a.num)}</td><td>${isCount?"":nf(a.den)}</td><td class="${c}">${val(a)}</td><td class="${c}">${pl(c,a.value)}</td></tr>`;
+    h+=`<tr class="tot"><td>All ${b} properties (${a.n})</td><td>${isCount?"":nf(a.num)}</td><td>${isCount?"":nf(a.den)}</td><td class="${c}">${val(a)}</td><td class="${c}">${pl(c,a.value)}</td></tr>`;
   });
   [...props].filter(t=>m.brands.includes(t.Brand)).sort((x,y)=>x.Brand.localeCompare(y.Brand)||x.Property.localeCompare(y.Property)).forEach(t=>{
     const a=agg(m.key,t.Brand,selM,[t]), c=rag(m,t.Brand,a.value);
-    h+=`<tr class="${t.Property===state.hlProp?"hl":""}" data-p="${esc(t.Property)}"><td>${esc(t.Property)}</td><td style="text-align:center">${t.Brand}</td>`+
+    h+=`<tr class="${t.Property===state.hlProp?"hl":""}" data-p="${esc(t.Property)}"><td>${esc(t.Property)}</td>`+
        `<td>${isCount||a.value==null?"-":nf(a.num)}</td><td>${isCount||a.value==null?"-":nf(a.den)}</td><td class="${c}">${val(a)}</td><td class="${c}">${a.n===0?"No data":pl(c,a.value)}</td></tr>`;
   });
   document.getElementById("dTable").innerHTML=h;
@@ -707,7 +712,7 @@ function renderReadme(){
       <p>Shows the numerator and the denominator behind every percentage, per property and as a total per brand, with the same Green / Amber / Red colours,
       trend line and by-property bars. Clicking a value in the property table on the Dashboard tab opens it on that metric and property.</p></div>
     <div class="rd"><h3>Filters</h3>
-      <p>Month, Brand, Region, Segment and Property can each take several values. Type narrows the page to KPIs, KRAs or both, and Metric narrows it to chosen metrics.
+      <p>Month, Region, Segment and Property can each take several values (the brand is chosen by the Ivy League House or Local tab at the top). Type narrows the page to KPIs, KRAs or both, and Metric narrows it to chosen metrics.
       All tabs and the Excel download follow the same selection. With exactly one property selected, the charts show that property month by month, with the
       average of its brand as a grey dashed line.</p></div>
     <div class="rd"><h3>Colours</h3>
@@ -727,9 +732,10 @@ document.getElementById("tabs").addEventListener("click", e=>{
 
 
 // ---------- Business unit tabs (goal sheet) ----------
-let GOALS=[], buSel="ALL", buSub="dash";
+let GOALS=[], buSel="ALL", buSub="dash", BUR={units:{}}, buMonth=null;
+async function loadBuResults(){ try{ BUR=await (await fetch("bu_results.json",{cache:"no-cache"})).json(); }catch(e){ BUR={units:{}}; } }
 const ERPTXT={Y:["In ERP","y"],P:["Partly in ERP","p"],N:["Manual / other source","n"],"":["Source not marked","n"]};
-async function loadGoals(){ try{ GOALS=await (await fetch("goals.json",{cache:"no-cache"})).json(); }catch(e){ GOALS=[]; } buildBuBar(); }
+async function loadGoals(){ try{ GOALS=await (await fetch("goals.json",{cache:"no-cache"})).json(); }catch(e){ GOALS=[]; } }
 function fmtWhen(iso){ if(!iso) return null; const d=new Date(iso); if(isNaN(d)) return null;
   return d.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true}); }
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -742,10 +748,15 @@ function monthRanges(list){                              // ["2026-04","2026-05"
     out.push(a===b? lab(a) : (a.slice(0,4)===b.slice(0,4)? MON[+a.slice(5)-1]+"-"+lab(b) : lab(a)+" - "+lab(b)));
     if(i<list.length){ a=b=list[i]; }
   }
-  const mtd=list.filter(m=>(D.months.find(x=>x.month===m)||{}).status!=="Final").map(m=>MON[+m.slice(5)-1]);
+  const mtd=list.filter(m=>{const mm=D.months.find(x=>x.month===m); return mm && mm.status!=="Final";}).map(m=>MON[+m.slice(5)-1]);
   return out.join(", ")+(mtd.length? " ("+mtd.join(", ")+": month to date)" : "");
 }
-function buStatus(g){                                   // live = metrics with figures on the dashboard (ILH and LOCAL only so far)
+function buStatus(g){                                   // live = metrics with figures on the dashboard
+  const u=BUR.units&&BUR.units[g.key];
+  if(u){                                                // Marketing / F&B: results loaded from the monthly report files
+    const live=u.metrics.filter(m=>Object.values(m.values).some(x=>x.v!=null)).length;
+    return {live, total:u.metrics.length, when:fmtWhen(u.refreshed), months:monthRanges(u.months), source:u.source};
+  }
   const live=(g.key==="ILH"||g.key==="LOCAL")? MET.filter(m=>(m.brands||Object.keys(m.target||{})).includes(g.key)).length : 0;
   const when=live? fmtWhen(D.generated) : fmtWhen(g.refreshed);
   const have=live? [...new Set(D.rows.filter(r=>r.brand===g.key && r.den>0).map(r=>r.month))].sort() : [];   // a month counts if the unit has at least one figure in it
@@ -775,16 +786,42 @@ function selectBU(k){
 }
 function renderStatus(){
   const el=document.getElementById("viewBU");
-  const rows=GOALS.map((g,i)=>{const s=buStatus(g), src=s.live? "Cribb raw report, budget files and P&L / MIS file" : "Not connected";
+  const rows=GOALS.map((g,i)=>{const s=buStatus(g), src=s.source||(s.live? "Cribb raw report, budget files and P&L / MIS file" : "Not connected");
     return `<tr class="strow" data-b="${g.key}"><td>${i+1}</td><td><b>${esc(g.name)}</b></td><td><span class="bs ${s.live?"live":"wait"}">${s.live?"Live":"Waiting for data"}</span></td>
-      <td>${s.live} of ${s.total}</td><td>${s.when?esc(s.when):"No data yet"}</td><td>${s.months?esc(s.months):"No data yet"}</td><td>${src}</td><td>${esc(g.note||"")}</td></tr>`;}).join("");
+      <td>${s.live} of ${s.total}</td><td>${s.when?esc(s.when):"No data yet"}</td><td>${s.months?esc(s.months):"No data yet"}</td><td>${esc(src)}</td><td>${esc(g.note||"")}</td></tr>`;}).join("");
   el.innerHTML=`<h2 style="margin:0 0 4px">Data status</h2><div class="m" style="color:#5b6b7d;font-size:13px">Which business units have figures connected, how many of their goal-sheet metrics are live, and when the data was last refreshed. Click a row to open that unit.</div>
     <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>#</th><th>Business unit</th><th>Status</th><th>Metrics live</th><th>Last refreshed</th><th>Data duration</th><th>Data source</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   el.querySelector("tbody").addEventListener("click",e=>{const r=e.target.closest("tr[data-b]"); if(r) selectBU(r.dataset.b);});
 }
+const nf2=v=>v.toLocaleString("en-IN",{maximumFractionDigits:2});
+function buFmt(m,x){ if(!x) return "No data"; if(x.v!=null) return m.fmt==="pct"? (x.v*100).toFixed(1)+"%" : nf2(x.v); return x.t||x.s||"No data"; }
+function renderBUResults(g,u,el){                       // Marketing / F&B: one card per metric for the chosen month
+  if(!buMonth||!u.months.includes(buMonth)) buMonth=u.months[u.months.length-1];
+  const label=mo=>MON[+mo.slice(5)-1]+" "+mo.slice(0,4), cnt={G:0,A:0,R:0,N:0};
+  u.metrics.forEach(m=>cnt[(m.values[buMonth]||{r:"N"}).r]++);
+  const head=`<h2 style="margin:0 0 4px">${esc(u.name)}</h2><div class="m" style="color:#5b6b7d;font-size:13px">${u.metrics.length} metrics &middot; ${esc(u.source)} &middot; Figures come from the finished monthly report and are refreshed when a new month's report is added (loaded ${esc(fmtWhen(u.refreshed)||"")})</div>
+   <div class="sub2" style="margin-top:10px"><button data-s="dash" class="${buSub==="dash"?"on":""}">Dashboard</button><button data-s="read" class="${buSub==="read"?"on":""}">Read me</button></div>`;
+  let body="";
+  if(buSub==="dash"){
+    body=`<div class="mchips" style="margin-top:10px">${u.months.map(mo=>`<button data-m="${mo}" class="${mo===buMonth?"on":""}">${label(mo)}</button>`).join("")}</div>
+      <div class="sumstrip"><span><span class="rag G">Target met</span> ${cnt.G}</span><span><span class="rag A">Between qualifier and target</span> ${cnt.A}</span><span><span class="rag R">Below qualifier</span> ${cnt.R}</span><span><span class="rag N">No result</span> ${cnt.N}</span></div>
+      <div class="bugrid">`+u.metrics.map(m=>{
+        const x=m.values[buMonth]||{r:"N"}, other=u.months.filter(mo=>mo!==buMonth).map(mo=>`${MON[+mo.slice(5)-1]}: ${esc(buFmt(m,m.values[mo]))}`).join(" &middot; ");
+        return `<div class="bucard ${x.r}"><h4>${m.n}. ${esc(m.kpi)}</h4><div class="m">${m.outcome?`<span class="tag">${esc(m.outcome)}</span>`:""}${m.better==="Lower"?'<span class="tag">lower is better</span>':""}</div>
+        <div style="font-size:22px;margin:8px 0;${x.r==="N"?"color:#9aa4b5":""}">${esc(buFmt(m,x))}</div><div><span class="rag ${x.r}">${esc(x.s||"No result")}</span></div>
+        <div class="m" style="margin-top:6px">Expected ${esc(m.target)} &middot; Qualifier ${esc(m.qualifier)}</div>${x.a!=null?`<div class="m">Actual: ${esc(nf2(x.a))}</div>`:""}${other?`<div class="m">${other}</div>`:""}</div>`;}).join("")+`</div>`;
+  } else {
+    body=`<table><thead><tr><th>#</th><th>Business outcome</th><th>Metric</th><th>Basis</th><th>Better when</th><th>Expected</th><th>Qualifier</th><th>How it is calculated</th><th>Data source</th></tr></thead><tbody>`+
+      u.metrics.map(m=>`<tr><td>${m.n}</td><td>${esc(m.outcome)}</td><td>${esc(m.kpi)}</td><td>${esc(m.basis)}</td><td>${esc(m.better)}</td><td>${esc(m.target)}</td><td>${esc(m.qualifier)}</td><td>${esc(m.how)}</td><td>${esc(m.src)}</td></tr>`).join("")+`</tbody></table>`;
+  }
+  el.innerHTML=head+body;
+  el.querySelector(".sub2").addEventListener("click",e=>{const b=e.target.closest("button[data-s]"); if(b){buSub=b.dataset.s; renderBU();}});
+  el.querySelectorAll(".mchips button").forEach(b=>b.onclick=()=>{buMonth=b.dataset.m; renderBU();});
+}
 function renderBU(){
   if(buSel==="STATUS") return renderStatus();
   const g=GOALS.find(x=>x.key===buSel), el=document.getElementById("viewBU"); if(!g) return;
+  if(BUR.units&&BUR.units[g.key]) return renderBUResults(g,BUR.units[g.key],el);
   const cnt={Y:0,P:0,N:0}; g.metrics.forEach(m=>cnt[m.erp in cnt?m.erp:"N"]++);
   const head=`<h2 style="margin:0 0 4px">${esc(g.name)}</h2><div class="m" style="color:#5b6b7d;font-size:13px">${g.metrics.length} goal-sheet metrics &middot; ${cnt.Y} in ERP &middot; ${cnt.P} partly in ERP &middot; ${cnt.N} manual or other source &middot; Targets and qualifiers from the CLSPL KPI Goal Sheet v4.1 (${esc(g.sheet)} tab)</div>
    <div class="sub2" style="margin-top:10px"><button data-s="dash" class="${buSub==="dash"?"on":""}">Dashboard</button><button data-s="read" class="${buSub==="read"?"on":""}">Read me</button></div>`;
@@ -812,7 +849,7 @@ function renderBU(){
     document.getElementById("xlsBtn").onclick=downloadExcel;
     buildFilters(); state.metric=(MET.find(m=>m.kind==="KPI")||MET[0]).key; state.cmp=new Set([state.metric]);
     state.sel.month.add(allMonths().slice(-1)[0]);               // start on the latest month
-    render(); renderReadme(); await loadGoals(); selectBU("ILH");
+    render(); renderReadme(); await Promise.all([loadGoals(),loadBuResults()]); buildBuBar(); selectBU("ILH");
   }catch(e){const er=document.getElementById("err");er.style.display="block";er.textContent="Could not load the data: "+e.message;
     document.getElementById("refreshed").textContent="not loaded";}
 })();
