@@ -134,6 +134,11 @@
   .bubar .bn{font-weight:600;font-size:13px}.bubar .bm{font-size:11px;opacity:.8}
   .bubar .bs{font-size:10px;padding:1px 7px;border-radius:9px;font-weight:600}
   .bubar .bs.live{background:#dff3e8;color:#14683f}.bubar .bs.wait{background:#eceff3;color:#5b6b7d}
+  .bubar .bs{font-size:11px;padding:1px 8px;border-radius:9px;font-weight:600}
+  .bubar button.statbtn{margin-left:auto;border-style:dashed}
+  #viewBU .bs{font-size:11px;padding:1px 8px;border-radius:9px;font-weight:600}
+  #viewBU .bs.live{background:#dff3e8;color:#14683f}#viewBU .bs.wait{background:#eceff3;color:#5b6b7d}
+  #viewBU .strow{cursor:pointer}#viewBU .strow:hover{background:#f4f7fb}
 </style>
 </head>
 <body>
@@ -734,10 +739,8 @@ function buStatus(g){                                   // live = metrics with f
 }
 function buildBuBar(){
   const bar=document.getElementById("bubar"); if(!GOALS.length){bar.hidden=true;return;}
-  bar.innerHTML=GOALS.map(g=>{const s=buStatus(g), tag=s.live? "Live":"Waiting for data";
-    return `<button data-b="${g.key}" class="bu" title="${esc(g.name)}"><span class="bn">${esc(g.name)}</span>
-      <span class="bs ${s.live?"live":"wait"}">${tag}</span><span class="bm">${s.live? s.live+" of "+s.total+" metrics live":"0 of "+s.total+" metrics live"}</span>
-      <span class="bm">${s.when? "Refreshed "+esc(s.when) : "No data yet"}</span></button>`;}).join("");
+  bar.innerHTML=GOALS.map(g=>`<button data-b="${g.key}" title="${esc(g.name)}">${esc(g.name)}</button>`).join("")+
+    `<button data-b="STATUS" class="statbtn" title="Which business units have data connected, and when it was last refreshed">Data status</button>`;
   bar.addEventListener("click",e=>{const b=e.target.closest("button[data-b]"); if(b) selectBU(b.dataset.b);});
 }
 function selectBU(k){
@@ -756,7 +759,17 @@ function selectBU(k){
   }
   document.getElementById("xlsBtn").hidden=!live;
 }
+function renderStatus(){
+  const el=document.getElementById("viewBU");
+  const rows=GOALS.map(g=>{const s=buStatus(g), src=s.live? "Cribb raw report, budget files and P&L / MIS file" : "Not connected";
+    return `<tr class="strow" data-b="${g.key}"><td><b>${esc(g.name)}</b></td><td><span class="bs ${s.live?"live":"wait"}">${s.live?"Live":"Waiting for data"}</span></td>
+      <td>${s.live} of ${s.total}</td><td>${s.when?esc(s.when):"No data yet"}</td><td>${src}</td><td>${esc(g.note||"")}</td></tr>`;}).join("");
+  el.innerHTML=`<h2 style="margin:0 0 4px">Data status</h2><div class="m" style="color:#5b6b7d;font-size:13px">Which business units have figures connected, how many of their goal-sheet metrics are live, and when the data was last refreshed. Click a row to open that unit.</div>
+    <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Business unit</th><th>Status</th><th>Metrics live</th><th>Last refreshed</th><th>Data source</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  el.querySelector("tbody").addEventListener("click",e=>{const r=e.target.closest("tr[data-b]"); if(r) selectBU(r.dataset.b);});
+}
 function renderBU(){
+  if(buSel==="STATUS") return renderStatus();
   const g=GOALS.find(x=>x.key===buSel), el=document.getElementById("viewBU"); if(!g) return;
   const cnt={Y:0,P:0,N:0}; g.metrics.forEach(m=>cnt[m.erp in cnt?m.erp:"N"]++);
   const head=`<h2 style="margin:0 0 4px">${esc(g.name)}</h2><div class="m" style="color:#5b6b7d;font-size:13px">${g.metrics.length} goal-sheet metrics &middot; ${cnt.Y} in ERP &middot; ${cnt.P} partly in ERP &middot; ${cnt.N} manual or other source &middot; Targets and qualifiers from the CLSPL KPI Goal Sheet v4.1 (${esc(g.sheet)} tab)</div>
