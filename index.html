@@ -643,13 +643,13 @@ async function downloadExcel(){
     const props=activeTags(), months=monthsSel(), wb=new ExcelJS.Workbook(); wb.creator="CLSPL KPI dashboard";
     const FILL={g:"FFC6EFCE",a:"FFFFEB9C",r:"FFFFC7CE",n:"FFEDEFF3"}, HEAD={type:"pattern",pattern:"solid",fgColor:{argb:"FF1F4E78"}};
     const head=(ws,row)=>{row.eachCell(c=>{c.fill=HEAD;c.font={bold:true,color:{argb:"FFFFFFFF"}};c.alignment={horizontal:"center",wrapText:true};});};
-    const xm=visMet(!state.sel.kind.size&&!state.sel.metric.size);        // Excel keeps Info metrics only when no Type / Metric filter is set
+    const xm=visMet();                                       // Excel has KPIs and KRAs only, no Info metrics (Average Occupied Beds)
     const metricRows=(list,brandOf)=>{ const out=[];
       xm.forEach(m=>{ const bs=brandOf? [brandOf].filter(b=>m.brands.includes(b)) : brandsShown().filter(b=>m.brands.includes(b));
         bs.forEach(b=>{const a=agg(m.key,b,months,list); if(a.n===0)return; const c=rag(m,b,a.value);
           out.push({m,b,a,c});});}); return out; };
     const fill=(ws,rows)=>{ ws.addRow(["Metric","Type","Brand","Value","Expected","Qualifier","Status","Numerator","Denominator"]); head(ws,ws.lastRow);
-      rows.forEach(({m,b,a,c})=>{ const r=ws.addRow([m.label,m.kind,b,a.value,m.target[b]??"",m.qualifier[b]??"",lab[c],m.type==="pct"?a.num:"",m.type==="pct"?a.den:""]);
+      rows.forEach(({m,b,a,c})=>{ const r=ws.addRow([m.label,m.kind,b,a.value,m.target[b]??"",m.qualifier[b]??"",a.value==null?"No data":lab[c],m.type==="pct"?a.num:"",m.type==="pct"?a.den:""]);
         r.getCell(4).numFmt=m.type==="pct"?"0.0%":"0.0"; if(m.type==="pct"){r.getCell(5).numFmt="0%";r.getCell(6).numFmt="0%";}
         r.getCell(7).fill={type:"pattern",pattern:"solid",fgColor:{argb:FILL[c]}}; });
       [34,8,9,11,11,11,18,16,16].forEach((w,i)=>ws.getColumn(i+1).width=w); };
@@ -670,7 +670,7 @@ async function downloadExcel(){
     dx.addRow(["Metric","Brand","Property","Numerator","Denominator","Value","Expected","Qualifier","Status","Numerator is","Denominator is"]); head(dx,dx.lastRow);
     xm.forEach(m=>{ [...props].filter(t=>m.brands.includes(t.Brand)).sort((x,y)=>x.Brand.localeCompare(y.Brand)||x.Property.localeCompare(y.Property)).forEach(t=>{
       const a=agg(m.key,t.Brand,months,[t]); if(a.n===0) return; const c=rag(m,t.Brand,a.value);
-      const r=dx.addRow([m.label,t.Brand,t.Property,m.type==="pct"?a.num:"",m.type==="pct"?a.den:"",a.value,m.target[t.Brand]??"",m.qualifier[t.Brand]??"",lab[c],ndFull(m,t.Brand)[0],ndFull(m,t.Brand)[1]]);
+      const r=dx.addRow([m.label,t.Brand,t.Property,m.type==="pct"?a.num:"",m.type==="pct"?a.den:"",a.value,m.target[t.Brand]??"",m.qualifier[t.Brand]??"",a.value==null?"No data":lab[c],ndFull(m,t.Brand)[0],ndFull(m,t.Brand)[1]]);
       r.getCell(6).numFmt=m.type==="pct"?"0.0%":"0.0"; if(m.type==="pct"){r.getCell(7).numFmt="0%";r.getCell(8).numFmt="0%";}
       r.getCell(9).fill={type:"pattern",pattern:"solid",fgColor:{argb:FILL[c]}}; }); });
     [32,8,34,14,14,11,11,11,18,52,44].forEach((w,i)=>dx.getColumn(i+1).width=w);
