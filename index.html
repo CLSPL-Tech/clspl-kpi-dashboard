@@ -732,10 +732,24 @@ const ERPTXT={Y:["In ERP","y"],P:["Partly in ERP","p"],N:["Manual / other source
 async function loadGoals(){ try{ GOALS=await (await fetch("goals.json",{cache:"no-cache"})).json(); }catch(e){ GOALS=[]; } buildBuBar(); }
 function fmtWhen(iso){ if(!iso) return null; const d=new Date(iso); if(isNaN(d)) return null;
   return d.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true}); }
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function monthRanges(list){                              // ["2026-04","2026-05","2026-09"] -> "Apr-May 2026, Sep 2026"
+  if(!list.length) return "";
+  const idx=m=>{const [y,n]=m.split("-").map(Number); return y*12+n-1;}, lab=m=>MON[+m.slice(5)-1]+" "+m.slice(0,4);
+  const out=[]; let a=list[0], b=list[0];
+  for(let i=1;i<=list.length;i++){
+    if(i<list.length && idx(list[i])===idx(b)+1){ b=list[i]; continue; }
+    out.push(a===b? lab(a) : (a.slice(0,4)===b.slice(0,4)? MON[+a.slice(5)-1]+"-"+lab(b) : lab(a)+" - "+lab(b)));
+    if(i<list.length){ a=b=list[i]; }
+  }
+  const mtd=list.filter(m=>(D.months.find(x=>x.month===m)||{}).status!=="Final").map(m=>MON[+m.slice(5)-1]);
+  return out.join(", ")+(mtd.length? " ("+mtd.join(", ")+": month to date)" : "");
+}
 function buStatus(g){                                   // live = metrics with figures on the dashboard (ILH and LOCAL only so far)
   const live=(g.key==="ILH"||g.key==="LOCAL")? MET.filter(m=>(m.brands||Object.keys(m.target||{})).includes(g.key)).length : 0;
   const when=live? fmtWhen(D.generated) : fmtWhen(g.refreshed);
-  return {live, total:g.metrics.length, when};
+  const have=live? [...new Set(D.rows.filter(r=>r.brand===g.key && r.den>0).map(r=>r.month))].sort() : [];   // a month counts if the unit has at least one figure in it
+  return {live, total:g.metrics.length, when, months:monthRanges(have)};
 }
 function buildBuBar(){
   const bar=document.getElementById("bubar"); if(!GOALS.length){bar.hidden=true;return;}
@@ -761,11 +775,11 @@ function selectBU(k){
 }
 function renderStatus(){
   const el=document.getElementById("viewBU");
-  const rows=GOALS.map(g=>{const s=buStatus(g), src=s.live? "Cribb raw report, budget files and P&L / MIS file" : "Not connected";
-    return `<tr class="strow" data-b="${g.key}"><td><b>${esc(g.name)}</b></td><td><span class="bs ${s.live?"live":"wait"}">${s.live?"Live":"Waiting for data"}</span></td>
-      <td>${s.live} of ${s.total}</td><td>${s.when?esc(s.when):"No data yet"}</td><td>${src}</td><td>${esc(g.note||"")}</td></tr>`;}).join("");
+  const rows=GOALS.map((g,i)=>{const s=buStatus(g), src=s.live? "Cribb raw report, budget files and P&L / MIS file" : "Not connected";
+    return `<tr class="strow" data-b="${g.key}"><td>${i+1}</td><td><b>${esc(g.name)}</b></td><td><span class="bs ${s.live?"live":"wait"}">${s.live?"Live":"Waiting for data"}</span></td>
+      <td>${s.live} of ${s.total}</td><td>${s.when?esc(s.when):"No data yet"}</td><td>${s.months?esc(s.months):"No data yet"}</td><td>${src}</td><td>${esc(g.note||"")}</td></tr>`;}).join("");
   el.innerHTML=`<h2 style="margin:0 0 4px">Data status</h2><div class="m" style="color:#5b6b7d;font-size:13px">Which business units have figures connected, how many of their goal-sheet metrics are live, and when the data was last refreshed. Click a row to open that unit.</div>
-    <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Business unit</th><th>Status</th><th>Metrics live</th><th>Last refreshed</th><th>Data source</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>#</th><th>Business unit</th><th>Status</th><th>Metrics live</th><th>Last refreshed</th><th>Data duration</th><th>Data source</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   el.querySelector("tbody").addEventListener("click",e=>{const r=e.target.closest("tr[data-b]"); if(r) selectBU(r.dataset.b);});
 }
 function renderBU(){
