@@ -134,6 +134,11 @@
   #viewBU .bucard .cmp{position:absolute;right:10px;top:8px;font-size:11px;color:#5b6b7d}
   #viewBU .bucard h4{padding-right:72px}
   @media(max-width:1100px){#viewBU .bulay{grid-template-columns:1fr}}
+  #viewBU .xt{max-height:520px;overflow:auto;border:1px solid #e3e8ef;border-radius:10px;margin:6px 0 16px}
+  #viewBU .xt table{width:100%;border-collapse:collapse;font-size:13px}
+  #viewBU .xt th{position:sticky;top:0;background:#1f4e78;color:#fff;padding:8px 10px;text-align:left;z-index:1}
+  #viewBU .xt td{padding:7px 10px;border-top:1px solid #eef1f5;vertical-align:top}
+  #viewBU .xt tr[data-row]{cursor:pointer}#viewBU .xt tr[data-row]:hover td{background:#f4f7fb}#viewBU .xt tr.sel td{background:#e8f0f9}
   #viewBU .rag{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:10px}
   #viewBU .rag.G{background:#dff3e8;color:#14683f}#viewBU .rag.A{background:#fdf1cf;color:#8a6200}#viewBU .rag.R{background:#fbe3e1;color:#a12a22}#viewBU .rag.N{background:#eceff3;color:#5b6b7d}
   #viewBU .bucard.G{border-left:4px solid #2e9e63}#viewBU .bucard.A{border-left:4px solid #e0a400}#viewBU .bucard.R{border-left:4px solid #d6453d}#viewBU .bucard.N{border-left:4px solid #c3cad5}
@@ -823,9 +828,9 @@ function renderBUResults(g,u,el){                       // Marketing / F&B: filt
               ...(hasOut?[["outcome","Business outcome",[...new Set(u.metrics.map(m=>m.outcome))].map(o=>[o,o])]]:[]),
               ["metric","Metric",u.metrics.map(m=>[String(m.n),m.n+". "+m.kpi])]];
   const head=`<h2 style="margin:0 0 4px">${esc(u.name)}</h2><div class="m" style="color:#5b6b7d;font-size:13px">${u.metrics.length} metrics &middot; ${esc(u.source)} &middot; Figures come from the monthly report and are refreshed when a new month is added (loaded ${esc(fmtWhen(u.refreshed)||"")}). With several months selected the cards show the latest selected month.</div>
-   <div class="sub2" style="margin-top:10px"><button data-s="dash" class="${buSub==="dash"?"on":""}">Dashboard</button><button data-s="read" class="${buSub==="read"?"on":""}">Read me</button></div>`;
+   <div class="sub2" style="margin-top:10px"><button data-s="dash" class="${buSub==="dash"?"on":""}">Dashboard</button><button data-s="det" class="${buSub==="det"?"on":""}">Details</button><button data-s="read" class="${buSub==="read"?"on":""}">Read me</button></div>`;
   let body="";
-  if(buSub==="dash"){
+  if(buSub!=="read"){
     const filt=`<div class="filters" id="buFilters">`+defs.map(([k,l,opts])=>{ const set=buF[k], t=set.size? (set.size<=2?opts.filter(o=>set.has(o[0])).map(o=>o[1]).join(", "):set.size+" selected") : "All";
       return `<div class="ms" data-k="${k}"><button>${l}: <b>${esc(t)}</b></button><div class="pop ${buOpen===k?"open":""}"><div class="tools"><a data-a="all">Select all</a><a data-a="none">Clear</a></div>`+
         opts.map(([v,t2])=>`<label><input type="checkbox" value="${esc(v)}" ${set.has(v)?"checked":""}> ${esc(t2)}</label>`).join("")+`</div></div>`; }).join("")+
@@ -836,17 +841,28 @@ function renderBUResults(g,u,el){                       // Marketing / F&B: filt
         <div style="font-size:22px;margin:8px 0;${x.r==="N"?"color:#9aa4b5":""}">${esc(buFmt(m,x))}</div><div><span class="rag ${x.r}">${esc(x.s||"No result")}</span></div>
         <div class="m" style="margin-top:6px">Expected ${esc(m.target)} &middot; Qualifier ${esc(m.qualifier)}</div>${x.a!=null?`<div class="m">Actual: ${esc(nf2(x.a))}</div>`:""}${other?`<div class="m">${other}</div>`:""}</div>`; };
     const sect=(k)=>{ const a=list.filter(m=>m.kind===k); return a.length?`<h3 class="bush">${k}s</h3><div class="bugrid">${a.map(card).join("")}</div>`:""; };
+const rv=(m,mo)=>`<td>${esc(buFmt(m,m.values[mo]))}</td>`;
+    const stCell=(m,mo)=>{const x=m.values[mo]||{r:"N"}; return `<span class="rag ${x.r}">${esc(x.s||"No result")}</span>`;};
+    const chartPanel=`<div class="buchart"><div class="bucht"><b id="buTitle"></b><span class="sub2" style="margin:0"><button data-t="line" class="${buChartType==="line"?"on":""}">Trend</button><button data-t="bar" class="${buChartType==="bar"?"on":""}">Bars</button></span></div>
+      <div class="m" style="margin:4px 0 8px">Tick compare on other cards to overlay them. Green dashed line = Expected, amber dotted line = Qualifier.</div><div style="height:300px"><canvas id="buCanvas"></canvas></div></div>`;
+    const endTable=`<h3 class="bush">All metrics</h3><div class="xt"><table><thead><tr><th>#</th><th>Type</th><th>Business outcome</th><th>Metric</th>${months.map(mo=>`<th>${buLabel(mo)}</th>`).join("")}<th>Expected</th><th>Qualifier</th><th>Status (${buLabel(last)})</th></tr></thead><tbody>`+
+      list.map(m=>`<tr class="${m.n===buPick?"sel":""}" data-row="${m.n}"><td>${m.n}</td><td>${m.kind}</td><td>${esc(m.outcome)}</td><td>${esc(m.kpi)}</td>${months.map(mo=>rv(m,mo)).join("")}<td>${esc(m.target)}</td><td>${esc(m.qualifier)}</td><td>${stCell(m,last)}</td></tr>`).join("")+`</tbody></table></div>`;
+    const detTable=`<h3 class="bush">Numerator and denominator</h3><div class="xt"><table><thead><tr><th>#</th><th>Type</th><th>Metric</th><th>Month</th><th>Numerator</th><th>Denominator</th><th>Value</th><th>Expected</th><th>Qualifier</th><th>Status</th></tr></thead><tbody>`+
+      list.map(m=>months.map(mo=>{ const x=m.values[mo]||{}, has=x.n!=null;
+        return `<tr class="${m.n===buPick?"sel":""}" data-row="${m.n}"><td>${m.n}</td><td>${m.kind}</td><td>${esc(m.kpi)}</td><td>${buLabel(mo)}</td>`+
+          (has? `<td>${nf2(x.n)}<div class="m">${esc(m.nl||"")}</div></td><td>${nf2(x.d)}<div class="m">${esc(m.dl||"")}</div></td>` : `<td colspan="2" class="m">Not available for this metric</td>`)+
+          `<td>${esc(buFmt(m,m.values[mo]))}</td><td>${esc(m.target)}</td><td>${esc(m.qualifier)}</td><td>${stCell(m,mo)}</td></tr>`; }).join("")).join("")+`</tbody></table></div>`;
+    if(buSub==="det"){ body=filt+`<div style="max-width:760px">${chartPanel}</div>`+detTable; } else
     body=filt+`<div class="sumstrip"><span><span class="rag G">Target met</span> ${cnt.G}</span><span><span class="rag A">Between qualifier and target</span> ${cnt.A}</span><span><span class="rag R">Below qualifier</span> ${cnt.R}</span><span><span class="rag N">No result</span> ${cnt.N}</span><span style="color:#5b6b7d">${buLabel(last)}</span></div>
       <div class="bulay"><div>${sect("KPI")}${sect("KRA")}${list.length?"":"<p>No metric matches the filters.</p>"}</div>
-      <div class="buchart"><div class="bucht"><b id="buTitle"></b><span class="sub2" style="margin:0"><button data-t="line" class="${buChartType==="line"?"on":""}">Trend</button><button data-t="bar" class="${buChartType==="bar"?"on":""}">Bars</button></span></div>
-      <div class="m" style="margin:4px 0 8px">Tick compare on other cards to overlay them. Green dashed line = Expected, amber dotted line = Qualifier.</div><div style="height:300px"><canvas id="buCanvas"></canvas></div></div></div>`;
+      ${chartPanel}</div>${endTable}`;
   } else {
     body=`<table><thead><tr><th>#</th><th>Type</th><th>Business outcome</th><th>Metric</th><th>Basis</th><th>Better when</th><th>Expected</th><th>Qualifier</th><th>How it is calculated</th><th>Data source</th></tr></thead><tbody>`+
       u.metrics.map(m=>`<tr><td>${m.n}</td><td>${m.kind}</td><td>${esc(m.outcome)}</td><td>${esc(m.kpi)}</td><td>${esc(m.basis)}</td><td>${esc(m.better)}</td><td>${esc(m.target)}</td><td>${esc(m.qualifier)}</td><td>${esc(m.how)}</td><td>${esc(m.src)}</td></tr>`).join("")+`</tbody></table>`;
   }
   el.innerHTML=head+body;
   el.querySelector(".sub2").addEventListener("click",e=>{const b=e.target.closest("button[data-s]"); if(b){buSub=b.dataset.s; renderBU();}});
-  if(buSub!=="dash") return;
+  if(buSub==="read") return;
   el.querySelectorAll("#buFilters .ms").forEach(w=>{ const k=w.dataset.k, p=w.querySelector(".pop");
     w.querySelector("button").onclick=e=>{e.stopPropagation(); const o=p.classList.contains("open"); document.querySelectorAll(".pop.open").forEach(x=>x.classList.remove("open")); buOpen=o?null:k; if(!o) p.classList.add("open");};
     p.onclick=e=>e.stopPropagation();
@@ -854,6 +870,7 @@ function renderBUResults(g,u,el){                       // Marketing / F&B: filt
     p.querySelectorAll(".tools a").forEach(a=>a.onclick=()=>{ buF[k].clear(); if(a.dataset.a==="all") defs.find(d=>d[0]===k)[2].forEach(o=>buF[k].add(o[0])); renderBU(); }); });
   document.getElementById("buClear").onclick=()=>{ Object.values(buF).forEach(s=>s.clear()); buOpen=null; renderBU(); };
   document.getElementById("buXls").onclick=()=>buExcel(u,list,months);
+  el.querySelectorAll("tr[data-row]").forEach(r=>r.onclick=()=>{ buPick=+r.dataset.row; buSub="det"; renderBU(); window.scrollTo(0,0); });
   el.querySelectorAll(".bucard").forEach(c=>c.onclick=e=>{ if(e.target.closest("label")) return; buPick=+c.dataset.n; renderBU(); });
   el.querySelectorAll(".bucard input[data-c]").forEach(i=>i.onchange=()=>{ const n=+i.dataset.c; i.checked? buCmp.add(n):buCmp.delete(n); renderBU(); });
   el.querySelectorAll(".buchart [data-t]").forEach(b=>b.onclick=()=>{ buChartType=b.dataset.t; renderBU(); });
@@ -878,6 +895,9 @@ async function buExcel(u,list,months){
   ws.addRow(["#","Type","Business outcome","Metric","Better when","Expected","Qualifier",...months.map(buLabel),...months.map(mo=>buLabel(mo)+" status")]).font={bold:true};
   list.forEach(m=>ws.addRow([m.n,m.kind,m.outcome,m.kpi,m.better,m.target,m.qualifier,...months.map(mo=>buFmt(m,m.values[mo])),...months.map(mo=>(m.values[mo]||{}).s||"")]));
   ws.columns.forEach(c=>c.width=18); ws.getColumn(4).width=42;
+  const dw=wb.addWorksheet("Details"); dw.addRow(["#","Type","Metric","Month","Numerator","Denominator","Numerator meaning","Denominator meaning","Value","Expected","Qualifier","Status"]).font={bold:true};
+  list.forEach(m=>months.forEach(mo=>{ const x=m.values[mo]||{}; dw.addRow([m.n,m.kind,m.kpi,buLabel(mo),x.n!=null?x.n:"Not available",x.d!=null?x.d:"Not available",m.nl||"",m.dl||"",buFmt(m,m.values[mo]),m.target,m.qualifier,x.s||""]); }));
+  dw.columns.forEach(c=>c.width=20); dw.getColumn(3).width=42;
   const b=new Blob([await wb.xlsx.writeBuffer()],{type:"application/octet-stream"}), a=document.createElement("a");
   a.href=URL.createObjectURL(b); a.download=u.name.replace(/[^A-Za-z0-9]+/g,"_")+"_KPI_KRA.xlsx"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }

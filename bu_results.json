@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T16:01:48",
+ "generated": "2026-12-29T17:37:51",
  "units": {
   "MKT": {
    "name": "Marketing",
@@ -22,18 +22,24 @@
        "s": "Between qualifier and target",
        "r": "A",
        "v": 0.838571428571429,
-       "a": 587.0
+       "a": 587.0,
+       "n": 587,
+       "d": 700
       },
       "2026-11": {
        "s": "Between qualifier and target",
        "r": "A",
        "v": 0.938571428571429,
-       "a": 657.0
+       "a": 657.0,
+       "n": 657,
+       "d": 700
       }
      },
      "fmt": "pct",
      "target": "100%",
-     "qualifier": "70%"
+     "qualifier": "70%",
+     "nl": "MQLs",
+     "dl": "MQL target"
     },
     {
      "n": 2,
@@ -48,18 +54,24 @@
        "s": "Between qualifier and target",
        "r": "A",
        "v": 0.765079365079365,
-       "a": 241.0
+       "a": 241.0,
+       "n": 241,
+       "d": 315
       },
       "2026-11": {
        "s": "Between qualifier and target",
        "r": "A",
        "v": 0.844444444444444,
-       "a": 266.0
+       "a": 266.0,
+       "n": 266,
+       "d": 315
       }
      },
      "fmt": "pct",
      "target": "100%",
-     "qualifier": "50%"
+     "qualifier": "50%",
+     "nl": "SQLs",
+     "dl": "SQL target"
     },
     {
      "n": 3,
@@ -148,18 +160,24 @@
        "s": "Below qualifier",
        "r": "R",
        "v": 0.00223861304995902,
-       "a": 1628.0
+       "a": 1628.0,
+       "n": 1628,
+       "d": 727236
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
        "v": 0.00189447171413975,
-       "a": 2440.0
+       "a": 2440.0,
+       "n": 2440,
+       "d": 1287958
       }
      },
      "fmt": "pct",
      "target": "6% (goal sheet)",
-     "qualifier": "3% (goal sheet)"
+     "qualifier": "3% (goal sheet)",
+     "nl": "Engagements",
+     "dl": "Impressions"
     },
     {
      "n": 7,
@@ -174,18 +192,24 @@
        "s": "Meets target",
        "r": "G",
        "v": 0.655172413793103,
-       "a": 19.0
+       "a": 19.0,
+       "n": 19,
+       "d": 29
       },
       "2026-11": {
        "s": "Meets target",
        "r": "G",
        "v": 0.655172413793103,
-       "a": 19.0
+       "a": 19.0,
+       "n": 19,
+       "d": 29
       }
      },
      "fmt": "pct",
      "target": "60%",
-     "qualifier": "30%"
+     "qualifier": "30%",
+     "nl": "Keywords in the top 10",
+     "dl": "Tracked keywords"
     },
     {
      "n": 8,
@@ -200,18 +224,24 @@
        "s": "Meets target",
        "r": "G",
        "v": 1.0,
-       "a": 19.0
+       "a": 19.0,
+       "n": 19,
+       "d": 19
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
        "v": 0.6,
-       "a": 12.0
+       "a": 12.0,
+       "n": 12,
+       "d": 20
       }
      },
      "fmt": "pct",
      "target": "95%",
-     "qualifier": "80%"
+     "qualifier": "80%",
+     "nl": "Posts published on schedule",
+     "dl": "Posts planned"
     },
     {
      "n": 9,
@@ -316,21 +346,27 @@
        "s": "Below qualifier",
        "r": "R",
        "v": 0.612903225806452,
-       "a": 19.0
+       "a": 19.0,
+       "n": 19,
+       "d": 31
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
        "v": 0.566666666666667,
-       "a": 17.0
+       "a": 17.0,
+       "n": 17,
+       "d": 30
       }
      },
      "fmt": "pct",
      "target": "100%",
-     "qualifier": "90%"
+     "qualifier": "90%",
+     "nl": "Days with scheduled posts published",
+     "dl": "Days in the month"
     }
    ],
-   "refreshed": "2026-12-28T18:23:16"
+   "refreshed": "2026-12-28T18:21:03"
   },
   "FNB": {
    "name": "Food & Beverage",
@@ -424,17 +460,23 @@
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.067
+       "v": 0.067,
+       "n": 46,
+       "d": 682
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.112
+       "v": 0.112,
+       "n": 74,
+       "d": 660
       }
      },
      "fmt": "pct",
      "target": "90%",
-     "qualifier": "70%"
+     "qualifier": "70%",
+     "nl": "Site-days answered and filed within 2 days",
+     "dl": "Site-days (22 sites x days)"
     },
     {
      "n": 5,
@@ -496,17 +538,23 @@
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.3636363636363636
+       "v": 0.3636363636363636,
+       "n": 8,
+       "d": 22
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.4090909090909091
+       "v": 0.4090909090909091,
+       "n": 9,
+       "d": 22
       }
      },
      "fmt": "pct",
      "target": "95%",
-     "qualifier": "70%"
+     "qualifier": "70%",
+     "nl": "Sites with extinguishers Yes",
+     "dl": "Sites"
     },
     {
      "n": 8,
@@ -520,17 +568,23 @@
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.5865102639296188
+       "v": 0.5865102639296188,
+       "n": 400,
+       "d": 682
       },
       "2026-11": {
        "s": "Qualifier met",
        "r": "A",
-       "v": 0.7393939393939394
+       "v": 0.7393939393939394,
+       "n": 488,
+       "d": 660
       }
      },
      "fmt": "pct",
      "target": "80%",
-     "qualifier": "70%"
+     "qualifier": "70%",
+     "nl": "Site-days with a cost value",
+     "dl": "Site-days (22 sites x days)"
     },
     {
      "n": 9,
@@ -760,17 +814,23 @@
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 2.64
+       "v": 2.64,
+       "n": 180,
+       "d": 682
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 2.95
+       "v": 2.95,
+       "n": 195,
+       "d": 660
       }
      },
      "fmt": "num",
      "target": "10",
-     "qualifier": "9"
+     "qualifier": "9",
+     "nl": "Site-days with a kitchen checklist form",
+     "dl": "Site-days (22 sites x days)"
     },
     {
      "n": 19,
@@ -808,17 +868,23 @@
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.076
+       "v": 0.076,
+       "n": 52,
+       "d": 682
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.129
+       "v": 0.129,
+       "n": 85,
+       "d": 660
       }
      },
      "fmt": "pct",
      "target": "90%",
-     "qualifier": "70%"
+     "qualifier": "70%",
+     "nl": "Site-days with invoices shared and filed in time",
+     "dl": "Site-days (22 sites x days)"
     },
     {
      "n": 21,
@@ -904,17 +970,23 @@
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.1964809384164223
+       "v": 0.1964809384164223,
+       "n": 134,
+       "d": 682
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.2212121212121212
+       "v": 0.2212121212121212,
+       "n": 146,
+       "d": 660
       }
      },
      "fmt": "pct",
      "target": "90%",
-     "qualifier": "70%"
+     "qualifier": "70%",
+     "nl": "Site-days with a petty cash entry",
+     "dl": "Site-days (22 sites x days)"
     },
     {
      "n": 25,
@@ -952,17 +1024,23 @@
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.15
+       "v": 0.15,
+       "n": 102,
+       "d": 682
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.274
+       "v": 0.274,
+       "n": 181,
+       "d": 660
       }
      },
      "fmt": "pct",
      "target": "90%",
-     "qualifier": "70%"
+     "qualifier": "70%",
+     "nl": "Site-days with readiness proof",
+     "dl": "Site-days (22 sites x days)"
     },
     {
      "n": 27,
@@ -981,12 +1059,16 @@
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.279
+       "v": 0.279,
+       "n": 184,
+       "d": 660
       }
      },
      "fmt": "pct",
      "target": "90%",
-     "qualifier": "70%"
+     "qualifier": "70%",
+     "nl": "Site-days cleaned as per schedule",
+     "dl": "Site-days (22 sites x days)"
     },
     {
      "n": 28,
@@ -1000,17 +1082,23 @@
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 1.5
+       "v": 1.5,
+       "n": 102,
+       "d": 682
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 2.74
+       "v": 2.74,
+       "n": 181,
+       "d": 660
       }
      },
      "fmt": "num",
      "target": "9",
-     "qualifier": "7"
+     "qualifier": "7",
+     "nl": "Site-days with a process checklist form",
+     "dl": "Site-days (22 sites x days)"
     },
     {
      "n": 29,
@@ -1048,17 +1136,23 @@
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.15
+       "v": 0.15,
+       "n": 102,
+       "d": 682
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.274
+       "v": 0.274,
+       "n": 181,
+       "d": 660
       }
      },
      "fmt": "pct",
      "target": "90%",
-     "qualifier": "70%"
+     "qualifier": "70%",
+     "nl": "Site-days with tasting evidence",
+     "dl": "Site-days (22 sites x days)"
     },
     {
      "n": 31,
@@ -1072,17 +1166,23 @@
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.15
+       "v": 0.15,
+       "n": 102,
+       "d": 682
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.274
+       "v": 0.274,
+       "n": 181,
+       "d": 660
       }
      },
      "fmt": "pct",
      "target": "90%",
-     "qualifier": "70%"
+     "qualifier": "70%",
+     "nl": "Site-days with sample storage proof",
+     "dl": "Site-days (22 sites x days)"
     },
     {
      "n": 32,
@@ -1096,17 +1196,23 @@
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.1466275659824047
+       "v": 0.1466275659824047,
+       "n": 400,
+       "d": 2728
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.2727272727272727
+       "v": 0.2727272727272727,
+       "n": 720,
+       "d": 2640
       }
      },
      "fmt": "pct",
      "target": "90%",
-     "qualifier": "70%"
+     "qualifier": "70%",
+     "nl": "Meals with counters started on time",
+     "dl": "Meals (22 sites x days x 4)"
     },
     {
      "n": 33,
@@ -1168,17 +1274,23 @@
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 1.378299120234604
+       "v": 1.378299120234604,
+       "n": 94,
+       "d": 682
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 2.363636363636364
+       "v": 2.363636363636364,
+       "n": 156,
+       "d": 660
       }
      },
      "fmt": "num",
      "target": "8.5",
-     "qualifier": "7"
+     "qualifier": "7",
+     "nl": "Site-days with store cleaning photo",
+     "dl": "Site-days (22 sites x days)"
     },
     {
      "n": 36,
@@ -1221,12 +1333,16 @@
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.221
+       "v": 0.221,
+       "n": 146,
+       "d": 660
       }
      },
      "fmt": "pct",
      "target": "90%",
-     "qualifier": "70%"
+     "qualifier": "70%",
+     "nl": "Site-days with store inspection form",
+     "dl": "Site-days (22 sites x days)"
     },
     {
      "n": 38,
@@ -1264,17 +1380,23 @@
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.097
+       "v": 0.097,
+       "n": 66,
+       "d": 682
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.085
+       "v": 0.085,
+       "n": 56,
+       "d": 660
       }
      },
      "fmt": "pct",
      "target": "90%",
-     "qualifier": "70%"
+     "qualifier": "70%",
+     "nl": "Site-days with all inspections Yes",
+     "dl": "Site-days (22 sites x days)"
     },
     {
      "n": 40,
@@ -1336,17 +1458,23 @@
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.4354838709677419
+       "v": 0.4354838709677419,
+       "n": 27,
+       "d": 62
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.6666666666666666
+       "v": 0.6666666666666666,
+       "n": 40,
+       "d": 60
       }
      },
      "fmt": "pct",
      "target": "90%",
-     "qualifier": "75%"
+     "qualifier": "75%",
+     "nl": "Fleet-days with labelling above 90%",
+     "dl": "Fleet-days (2 fleets x days)"
     },
     {
      "n": 43,
@@ -1360,17 +1488,23 @@
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.5161290322580645
+       "v": 0.5161290322580645,
+       "n": 32,
+       "d": 62
       },
       "2026-11": {
        "s": "Qualifier met",
        "r": "A",
-       "v": 0.75
+       "v": 0.75,
+       "n": 45,
+       "d": 60
       }
      },
      "fmt": "pct",
      "target": "90%",
-     "qualifier": "75%"
+     "qualifier": "75%",
+     "nl": "Fleet-days with driver checklist",
+     "dl": "Fleet-days (2 fleets x days)"
     },
     {
      "n": 44,
@@ -1384,17 +1518,23 @@
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.4838709677419355
+       "v": 0.4838709677419355,
+       "n": 30,
+       "d": 62
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.7166666666666667
+       "v": 0.7166666666666667,
+       "n": 43,
+       "d": 60
       }
      },
      "fmt": "pct",
      "target": "90%",
-     "qualifier": "75%"
+     "qualifier": "75%",
+     "nl": "Fleet-days with dispatches on time",
+     "dl": "Fleet-days (2 fleets x days)"
     },
     {
      "n": 45,
@@ -1408,17 +1548,23 @@
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.5
+       "v": 0.5,
+       "n": 31,
+       "d": 62
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.7
+       "v": 0.7,
+       "n": 42,
+       "d": 60
       }
      },
      "fmt": "pct",
      "target": "90%",
-     "qualifier": "75%"
+     "qualifier": "75%",
+     "nl": "Fleet-days with deliveries on time",
+     "dl": "Fleet-days (2 fleets x days)"
     },
     {
      "n": 46,
@@ -1456,17 +1602,23 @@
       "2026-10": {
        "s": "Qualifier met",
        "r": "A",
-       "v": 0.1451612903225807
+       "v": 0.1451612903225807,
+       "n": 9,
+       "d": 62
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.3833333333333334
+       "v": 0.3833333333333334,
+       "n": 23,
+       "d": 60
       }
      },
      "fmt": "pct",
      "target": "10%",
-     "qualifier": "17%"
+     "qualifier": "17%",
+     "nl": "Fleet-days with a vehicle expense",
+     "dl": "Fleet-days (2 fleets x days)"
     },
     {
      "n": 48,
@@ -1517,7 +1669,7 @@
      "qualifier": "115%"
     }
    ],
-   "refreshed": "2026-12-28T18:23:16"
+   "refreshed": "2026-12-28T18:21:03"
   }
  }
 }
