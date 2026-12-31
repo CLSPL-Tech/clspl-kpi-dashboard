@@ -1,12 +1,19 @@
 {
- "generated": "2026-12-30T16:00:28",
+ "generated": "2026-12-31T16:59:19",
  "units": {
   "MKT": {
    "name": "Marketing",
    "source": "Marketing monthly report (Local Report, Sheet4, Roshan KPI Tracker, Engagement Data)",
    "months": [
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
     "2026-10",
-    "2026-11"
+    "2026-11",
+    "2026-12"
    ],
    "metrics": [
     {
@@ -18,10 +25,58 @@
      "how": "Total MQLs / target. Target number used: 700 MQL a month (dashboard Consolidated block)",
      "src": "Local Report + Sheet4",
      "values": {
+      "2026-04": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 1.4028571428571428,
+       "a": 982.0,
+       "n": 982,
+       "d": 700
+      },
+      "2026-05": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 1.4714285714285715,
+       "a": 1030.0,
+       "n": 1030,
+       "d": 700
+      },
+      "2026-06": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 1.0471428571428572,
+       "a": 733.0,
+       "n": 733,
+       "d": 700
+      },
+      "2026-07": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.68,
+       "a": 476.0,
+       "n": 476,
+       "d": 700
+      },
+      "2026-08": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.6742857142857143,
+       "a": 472.0,
+       "n": 472,
+       "d": 700
+      },
+      "2026-09": {
+       "s": "Between qualifier and target",
+       "r": "A",
+       "v": 0.8342857142857143,
+       "a": 584.0,
+       "n": 584,
+       "d": 700
+      },
       "2026-10": {
        "s": "Between qualifier and target",
        "r": "A",
-       "v": 0.838571428571429,
+       "v": 0.8385714285714285,
        "a": 587.0,
        "n": 587,
        "d": 700
@@ -29,10 +84,18 @@
       "2026-11": {
        "s": "Between qualifier and target",
        "r": "A",
-       "v": 0.938571428571429,
+       "v": 0.9385714285714286,
        "a": 657.0,
        "n": 657,
        "d": 700
+      },
+      "2026-12": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.2775238095238095,
+       "a": 188.0,
+       "n": 188,
+       "d": 677
       }
      },
      "fmt": "pct",
@@ -50,6 +113,54 @@
      "how": "Total SQLs / target. Target number used: 315 SQL a month (dashboard Consolidated block)",
      "src": "Local Report + Sheet4",
      "values": {
+      "2026-04": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 1.457142857142857,
+       "a": 459.0,
+       "n": 459,
+       "d": 315
+      },
+      "2026-05": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 1.4285714285714286,
+       "a": 450.0,
+       "n": 450,
+       "d": 315
+      },
+      "2026-06": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 1.4476190476190476,
+       "a": 456.0,
+       "n": 456,
+       "d": 315
+      },
+      "2026-07": {
+       "s": "Between qualifier and target",
+       "r": "A",
+       "v": 0.9650793650793651,
+       "a": 304.0,
+       "n": 304,
+       "d": 315
+      },
+      "2026-08": {
+       "s": "Between qualifier and target",
+       "r": "A",
+       "v": 0.7841269841269841,
+       "a": 247.0,
+       "n": 247,
+       "d": 315
+      },
+      "2026-09": {
+       "s": "Between qualifier and target",
+       "r": "A",
+       "v": 0.7873015873015873,
+       "a": 248.0,
+       "n": 248,
+       "d": 315
+      },
       "2026-10": {
        "s": "Between qualifier and target",
        "r": "A",
@@ -61,10 +172,18 @@
       "2026-11": {
        "s": "Between qualifier and target",
        "r": "A",
-       "v": 0.844444444444444,
+       "v": 0.8444444444444444,
        "a": 266.0,
        "n": 266,
        "d": 315
+      },
+      "2026-12": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.30507936507936506,
+       "a": 93.0,
+       "n": 93,
+       "d": 305
       }
      },
      "fmt": "pct",
@@ -82,15 +201,50 @@
      "how": "Combined spend / combined leads. Target used: Rs 250 (dashboard Consolidated block)",
      "src": "Local Report + Sheet4",
      "values": {
+      "2026-04": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.8232662729124236
+      },
+      "2026-05": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.7711361941747573
+      },
+      "2026-06": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.4069199454297408
+      },
+      "2026-07": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.3532281512605042
+      },
+      "2026-08": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.9822828813559322
+      },
+      "2026-09": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.9212972602739727
+      },
       "2026-10": {
        "s": "Within qualifier",
        "r": "A",
-       "v": 1.13483495741056
+       "v": 1.134834957410562
       },
       "2026-11": {
        "s": "Meets target",
        "r": "G",
-       "v": 0.970769497716895
+       "v": 0.9707694977168951
+      },
+      "2026-12": {
+       "s": "Within qualifier",
+       "r": "A",
+       "v": 1.0911968085106383
       }
      },
      "fmt": "pct",
@@ -106,15 +260,50 @@
      "how": "Combined spend / combined bookings. Target used: Rs 4,000 (dashboard Consolidated block)",
      "src": "Local Report + Sheet4",
      "values": {
+      "2026-04": {
+       "s": "Beyond qualifier",
+       "r": "R",
+       "v": 2.2967257954545452
+      },
+      "2026-05": {
+       "s": "Beyond qualifier",
+       "r": "R",
+       "v": 1.5513091406250001
+      },
+      "2026-06": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.6214006666666667
+      },
+      "2026-07": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.8757114583333333
+      },
+      "2026-08": {
+       "s": "Beyond qualifier",
+       "r": "R",
+       "v": 4.8295575
+      },
+      "2026-09": {
+       "s": "Beyond qualifier",
+       "r": "R",
+       "v": 2.2418233333333335
+      },
       "2026-10": {
        "s": "Beyond qualifier",
        "r": "R",
-       "v": 3.20263519230769
+       "v": 3.2026351923076923
       },
       "2026-11": {
        "s": "Beyond qualifier",
        "r": "R",
-       "v": 2.34483661764706
+       "v": 2.344836617647059
+      },
+      "2026-12": {
+       "s": "Beyond qualifier",
+       "r": "R",
+       "v": 2.5643125
       }
      },
      "fmt": "pct",
@@ -130,17 +319,57 @@
      "how": "Monthly unique visitors growth vs baseline",
      "src": "Roshan KPI Tracker",
      "values": {
+      "2026-04": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": -0.4747953468332615,
+       "a": 8533.0
+      },
+      "2026-05": {
+       "s": "Between qualifier and target",
+       "r": "A",
+       "v": 0.1423031944358959,
+       "a": 18559.0
+      },
+      "2026-06": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.23813627131162685,
+       "a": 20116.0
+      },
+      "2026-07": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.4257401366406106,
+       "a": 23164.0
+      },
+      "2026-08": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.5155413307072074,
+       "a": 24623.0
+      },
+      "2026-09": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": -0.39847356435034165,
+       "a": 9773.0
+      },
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": -0.4677786668308,
+       "v": -0.4677786668307995,
        "a": 8647.0
       },
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": -0.479657782975318,
+       "v": -0.47965778297531847,
        "a": 8454.0
+      },
+      "2026-12": {
+       "s": "No data",
+       "r": "N"
       }
      },
      "fmt": "pct",
@@ -156,10 +385,58 @@
      "how": "Engagements / impressions (impressions = views)",
      "src": "Roshan KPI Tracker + Engagement Data sheets",
      "values": {
+      "2026-04": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.009509131385170188,
+       "a": 4720.0,
+       "n": 4720,
+       "d": 496365
+      },
+      "2026-05": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.005228540174245491,
+       "a": 7117.0,
+       "n": 7117,
+       "d": 1361183
+      },
+      "2026-06": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.0067221261485004334,
+       "a": 8369.0,
+       "n": 8369,
+       "d": 1244993
+      },
+      "2026-07": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.007184677117493233,
+       "a": 5624.0,
+       "n": 5624,
+       "d": 782777
+      },
+      "2026-08": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.006593864721549056,
+       "a": 4397.0,
+       "n": 4397,
+       "d": 666832
+      },
+      "2026-09": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.00861878453038674,
+       "a": 3783.0,
+       "n": 3783,
+       "d": 438925
+      },
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.00223861304995902,
+       "v": 0.002238613049959023,
        "a": 1628.0,
        "n": 1628,
        "d": 727236
@@ -167,10 +444,14 @@
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.00189447171413975,
+       "v": 0.0018944717141397467,
        "a": 2440.0,
        "n": 2440,
        "d": 1287958
+      },
+      "2026-12": {
+       "s": "No data",
+       "r": "N"
       }
      },
      "fmt": "pct",
@@ -188,10 +469,50 @@
      "how": "Target keywords in top 10 / total tracked keywords",
      "src": "Roshan KPI Tracker",
      "values": {
+      "2026-04": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-05": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-06": {
+       "s": "Between qualifier and target",
+       "r": "A",
+       "v": 0.5862068965517241,
+       "a": 17.0,
+       "n": 17,
+       "d": 29
+      },
+      "2026-07": {
+       "s": "Between qualifier and target",
+       "r": "A",
+       "v": 0.5517241379310345,
+       "a": 16.0,
+       "n": 16,
+       "d": 29
+      },
+      "2026-08": {
+       "s": "Between qualifier and target",
+       "r": "A",
+       "v": 0.5172413793103449,
+       "a": 15.0,
+       "n": 15,
+       "d": 29
+      },
+      "2026-09": {
+       "s": "Between qualifier and target",
+       "r": "A",
+       "v": 0.5517241379310345,
+       "a": 16.0,
+       "n": 16,
+       "d": 29
+      },
       "2026-10": {
        "s": "Meets target",
        "r": "G",
-       "v": 0.655172413793103,
+       "v": 0.6551724137931034,
        "a": 19.0,
        "n": 19,
        "d": 29
@@ -199,7 +520,15 @@
       "2026-11": {
        "s": "Meets target",
        "r": "G",
-       "v": 0.655172413793103,
+       "v": 0.6551724137931034,
+       "a": 19.0,
+       "n": 19,
+       "d": 29
+      },
+      "2026-12": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.6551724137931034,
        "a": 19.0,
        "n": 19,
        "d": 29
@@ -220,6 +549,42 @@
      "how": "Posts published on schedule / planned",
      "src": "Roshan KPI Tracker",
      "values": {
+      "2026-04": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-05": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-06": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-07": {
+       "s": "Between qualifier and target",
+       "r": "A",
+       "v": 0.9166666666666666,
+       "a": 22.0,
+       "n": 22,
+       "d": 24
+      },
+      "2026-08": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 1.0,
+       "a": 21.0,
+       "n": 21,
+       "d": 21
+      },
+      "2026-09": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 1.0,
+       "a": 17.0,
+       "n": 17,
+       "d": 17
+      },
       "2026-10": {
        "s": "Meets target",
        "r": "G",
@@ -235,6 +600,14 @@
        "a": 12.0,
        "n": 12,
        "d": 20
+      },
+      "2026-12": {
+       "s": "Between qualifier and target",
+       "r": "A",
+       "v": 0.8947368421052632,
+       "a": 17.0,
+       "n": 17,
+       "d": 19
       }
      },
      "fmt": "pct",
@@ -252,11 +625,39 @@
      "how": "Revenue attributed / campaign spend",
      "src": "CLSPL Dashboard > KPIs",
      "values": {
+      "2026-04": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-05": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-06": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-07": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-08": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-09": {
+       "s": "No data",
+       "r": "N"
+      },
       "2026-10": {
        "s": "No data",
        "r": "N"
       },
       "2026-11": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-12": {
        "s": "No data",
        "r": "N"
       }
@@ -274,15 +675,50 @@
      "how": "Combined actual / approved budget. Budget used: Rs 1,81,899 a month (KPIs tab Rs 12,73,291 / 7)",
      "src": "Local Report + Sheet4 + Consolidated benchmark",
      "values": {
+      "2026-04": {
+       "s": "Beyond qualifier",
+       "r": "R",
+       "v": 1.1111231368163286
+      },
+      "2026-05": {
+       "s": "Within qualifier",
+       "r": "A",
+       "v": 1.0916381172881926
+      },
+      "2026-06": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.40994286459261864
+      },
+      "2026-07": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.23108547064261037
+      },
+      "2026-08": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.6372193473447939
+      },
+      "2026-09": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.7394741657641498
+      },
       "2026-10": {
        "s": "Meets target",
        "r": "G",
-       "v": 0.915548142569138
+       "v": 0.9155481425691377
       },
       "2026-11": {
        "s": "Meets target",
        "r": "G",
-       "v": 0.876580632392752
+       "v": 0.8765806323927524
+      },
+      "2026-12": {
+       "s": "Meets target",
+       "r": "G",
+       "v": 0.2913478078983254
       }
      },
      "fmt": "pct",
@@ -298,11 +734,39 @@
      "how": "% leads with complete name, phone, source / total",
      "src": "CLSPL Dashboard > KPIs",
      "values": {
+      "2026-04": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-05": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-06": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-07": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-08": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-09": {
+       "s": "No data",
+       "r": "N"
+      },
       "2026-10": {
        "s": "No data",
        "r": "N"
       },
       "2026-11": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-12": {
        "s": "No data",
        "r": "N"
       }
@@ -320,11 +784,39 @@
      "how": "Campaigns launched on schedule / planned",
      "src": "None",
      "values": {
+      "2026-04": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-05": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-06": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-07": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-08": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-09": {
+       "s": "No data",
+       "r": "N"
+      },
       "2026-10": {
        "s": "No data",
        "r": "N"
       },
       "2026-11": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-12": {
        "s": "No data",
        "r": "N"
       }
@@ -342,10 +834,46 @@
      "how": "Days with scheduled posts published / total days in month",
      "src": "Roshan KPI Tracker",
      "values": {
+      "2026-04": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-05": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-06": {
+       "s": "No data",
+       "r": "N"
+      },
+      "2026-07": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.7741935483870968,
+       "a": 24.0,
+       "n": 24,
+       "d": 31
+      },
+      "2026-08": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.6774193548387096,
+       "a": 21.0,
+       "n": 21,
+       "d": 31
+      },
+      "2026-09": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.5666666666666667,
+       "a": 17.0,
+       "n": 17,
+       "d": 30
+      },
       "2026-10": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.612903225806452,
+       "v": 0.6129032258064516,
        "a": 19.0,
        "n": 19,
        "d": 31
@@ -353,10 +881,18 @@
       "2026-11": {
        "s": "Below qualifier",
        "r": "R",
-       "v": 0.566666666666667,
+       "v": 0.5666666666666667,
        "a": 17.0,
        "n": 17,
        "d": 30
+      },
+      "2026-12": {
+       "s": "Below qualifier",
+       "r": "R",
+       "v": 0.6129032258064516,
+       "a": 19.0,
+       "n": 19,
+       "d": 31
       }
      },
      "fmt": "pct",
@@ -366,7 +902,7 @@
      "dl": "Days in the month"
     }
    ],
-   "refreshed": "2026-12-28T18:23:16"
+   "refreshed": "2026-12-31T16:59:18"
   },
   "FNB": {
    "name": "Food & Beverage",
