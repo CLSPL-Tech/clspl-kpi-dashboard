@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T16:00:27",
+ "generated": "2026-12-31T16:59:10",
  "months": [
   {
    "month": "2026-04",
@@ -47,8 +47,8 @@
    "month": "2026-12",
    "status": "Month to date",
    "start": "2026-12-01",
-   "end": "2026-12-30",
-   "source": "clspl_tenant_level_raw_report_b916b881_7635_4986_95b7_451fab498d6d.csv"
+   "end": "2026-12-31",
+   "source": "clspl_tenant_level_raw_report_73c7d524_155e_42f2_9582_07963ae51717.csv"
   }
  ],
  "metrics": [
@@ -7829,7 +7829,7 @@
    "brand": "ILH",
    "metric": "OCCBEDS",
    "num": 0.0,
-   "den": 30.0
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -7846,8 +7846,8 @@
    "property": "Allen - Hyderabad",
    "brand": "ILH",
    "metric": "DIGI",
-   "num": 527.0,
-   "den": 552.0
+   "num": 545.0,
+   "den": 571.0
   },
   {
    "month": "2026-12",
@@ -7855,8 +7855,8 @@
    "property": "Allen - Hyderabad",
    "brand": "ILH",
    "metric": "SUB",
-   "num": 430.0,
-   "den": 546.0
+   "num": 429.0,
+   "den": 545.0
   },
   {
    "month": "2026-12",
@@ -7900,8 +7900,8 @@
    "property": "Allen - Hyderabad",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 16380.0,
-   "den": 30.0
+   "num": 16895.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -7918,8 +7918,8 @@
    "property": "Allen - Vinayak Nagar",
    "brand": "ILH",
    "metric": "DIGI",
-   "num": 84.0,
-   "den": 86.0
+   "num": 85.0,
+   "den": 87.0
   },
   {
    "month": "2026-12",
@@ -7973,7 +7973,7 @@
    "brand": "ILH",
    "metric": "OCCBEDS",
    "num": 0.0,
-   "den": 30.0
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -7981,8 +7981,8 @@
    "property": "Allen Coimbatore",
    "brand": "ILH",
    "metric": "COLL",
-   "num": 12000.0,
-   "den": 48000.0
+   "num": 0.0,
+   "den": 2500.0
   },
   {
    "month": "2026-12",
@@ -7990,8 +7990,8 @@
    "property": "Allen Coimbatore",
    "brand": "ILH",
    "metric": "DIGI",
-   "num": 60.0,
-   "den": 63.0
+   "num": 69.0,
+   "den": 72.0
   },
   {
    "month": "2026-12",
@@ -8000,7 +8000,7 @@
    "brand": "ILH",
    "metric": "SUB",
    "num": 0.0,
-   "den": 157.0
+   "den": 151.0
   },
   {
    "month": "2026-12",
@@ -8008,8 +8008,8 @@
    "property": "Allen Coimbatore",
    "brand": "ILH",
    "metric": "SD",
-   "num": 157.0,
-   "den": 157.0
+   "num": 151.0,
+   "den": 151.0
   },
   {
    "month": "2026-12",
@@ -8018,7 +8018,7 @@
    "brand": "ILH",
    "metric": "PDR",
    "num": 0.0,
-   "den": 48000.0
+   "den": 2500.0
   },
   {
    "month": "2026-12",
@@ -8044,8 +8044,8 @@
    "property": "Allen Coimbatore",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 4710.0,
-   "den": 30.0
+   "num": 4681.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -8072,7 +8072,7 @@
    "brand": "ILH",
    "metric": "SUB",
    "num": 0.0,
-   "den": 64.0
+   "den": 63.0
   },
   {
    "month": "2026-12",
@@ -8080,8 +8080,8 @@
    "property": "Allen Hubli",
    "brand": "ILH",
    "metric": "SD",
-   "num": 64.0,
-   "den": 64.0
+   "num": 63.0,
+   "den": 63.0
   },
   {
    "month": "2026-12",
@@ -8116,8 +8116,8 @@
    "property": "Allen Hubli",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 1920.0,
-   "den": 30.0
+   "num": 1953.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -8188,8 +8188,8 @@
    "property": "Allen Madapur",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 270.0,
-   "den": 30.0
+   "num": 279.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -8206,8 +8206,8 @@
    "property": "Allen Madapur 180",
    "brand": "ILH",
    "metric": "DIGI",
-   "num": 11.0,
-   "den": 11.0
+   "num": 12.0,
+   "den": 12.0
   },
   {
    "month": "2026-12",
@@ -8260,8 +8260,8 @@
    "property": "Allen Madapur 180",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 4410.0,
-   "den": 30.0
+   "num": 4557.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -8332,8 +8332,8 @@
    "property": "Allen Madhapur 170",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 1500.0,
-   "den": 30.0
+   "num": 1550.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -8404,8 +8404,8 @@
    "property": "Amtz Vishakapatnam",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 1306.0,
-   "den": 30.0
+   "num": 1350.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -8422,8 +8422,8 @@
    "property": "Edify Chikkabanavara Hostel",
    "brand": "ILH",
    "metric": "DIGI",
-   "num": 0.0,
-   "den": 0.0
+   "num": 1.0,
+   "den": 1.0
   },
   {
    "month": "2026-12",
@@ -8476,8 +8476,8 @@
    "property": "Edify Chikkabanavara Hostel",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 1170.0,
-   "den": 30.0
+   "num": 1209.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -8548,8 +8548,8 @@
    "property": "Ilh - Sunstone Iitm Sonipat",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 3570.0,
-   "den": 30.0
+   "num": 3689.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -8620,8 +8620,8 @@
    "property": "Ilh - Unsw",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 990.0,
-   "den": 30.0
+   "num": 1023.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -8674,8 +8674,8 @@
    "property": "Ilh Ahmedabad",
    "brand": "ILH",
    "metric": "TAT",
-   "num": 73.0,
-   "den": 78.0
+   "num": 74.0,
+   "den": 80.0
   },
   {
    "month": "2026-12",
@@ -8684,7 +8684,7 @@
    "brand": "ILH",
    "metric": "REPEAT",
    "num": 1.0,
-   "den": 78.0
+   "den": 80.0
   },
   {
    "month": "2026-12",
@@ -8692,8 +8692,8 @@
    "property": "Ilh Ahmedabad",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 31050.0,
-   "den": 30.0
+   "num": 32085.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -8764,8 +8764,8 @@
    "property": "Ilh Aissms - Sahakar Nagar",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 2850.0,
-   "den": 30.0
+   "num": 2945.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -8836,8 +8836,8 @@
    "property": "Ilh Aissms - Shivaji Nagar",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 4650.0,
-   "den": 30.0
+   "num": 4805.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -8863,8 +8863,8 @@
    "property": "Ilh Nenshi Mumbai",
    "brand": "ILH",
    "metric": "SUB",
-   "num": 216.0,
-   "den": 221.0
+   "num": 206.0,
+   "den": 210.0
   },
   {
    "month": "2026-12",
@@ -8872,8 +8872,8 @@
    "property": "Ilh Nenshi Mumbai",
    "brand": "ILH",
    "metric": "SD",
-   "num": 216.0,
-   "den": 220.0
+   "num": 206.0,
+   "den": 210.0
   },
   {
    "month": "2026-12",
@@ -8890,8 +8890,8 @@
    "property": "Ilh Nenshi Mumbai",
    "brand": "ILH",
    "metric": "TAT",
-   "num": 64.0,
-   "den": 76.0
+   "num": 67.0,
+   "den": 78.0
   },
   {
    "month": "2026-12",
@@ -8900,7 +8900,7 @@
    "brand": "ILH",
    "metric": "REPEAT",
    "num": 1.0,
-   "den": 76.0
+   "den": 78.0
   },
   {
    "month": "2026-12",
@@ -8908,8 +8908,8 @@
    "property": "Ilh Nenshi Mumbai",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 6630.0,
-   "den": 30.0
+   "num": 6510.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -8918,7 +8918,7 @@
    "brand": "ILH",
    "metric": "COLL",
    "num": 139506.0,
-   "den": 1690665.0
+   "den": 1754022.0
   },
   {
    "month": "2026-12",
@@ -8935,8 +8935,8 @@
    "property": "Ilh Pune",
    "brand": "ILH",
    "metric": "SUB",
-   "num": 513.0,
-   "den": 523.0
+   "num": 497.0,
+   "den": 507.0
   },
   {
    "month": "2026-12",
@@ -8944,8 +8944,8 @@
    "property": "Ilh Pune",
    "brand": "ILH",
    "metric": "SD",
-   "num": 417.0,
-   "den": 422.0
+   "num": 402.0,
+   "den": 407.0
   },
   {
    "month": "2026-12",
@@ -8954,7 +8954,7 @@
    "brand": "ILH",
    "metric": "PDR",
    "num": 34339.0,
-   "den": 1600720.0
+   "den": 1669320.0
   },
   {
    "month": "2026-12",
@@ -8962,8 +8962,8 @@
    "property": "Ilh Pune",
    "brand": "ILH",
    "metric": "TAT",
-   "num": 384.0,
-   "den": 660.0
+   "num": 388.0,
+   "den": 676.0
   },
   {
    "month": "2026-12",
@@ -8972,7 +8972,7 @@
    "brand": "ILH",
    "metric": "REPEAT",
    "num": 6.0,
-   "den": 660.0
+   "den": 676.0
   },
   {
    "month": "2026-12",
@@ -8980,8 +8980,8 @@
    "property": "Ilh Pune",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 15623.0,
-   "den": 30.0
+   "num": 15650.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -9008,7 +9008,7 @@
    "brand": "ILH",
    "metric": "SUB",
    "num": 0.0,
-   "den": 105.0
+   "den": 95.0
   },
   {
    "month": "2026-12",
@@ -9016,8 +9016,8 @@
    "property": "Ilh Sona Dehradun",
    "brand": "ILH",
    "metric": "SD",
-   "num": 94.0,
-   "den": 95.0
+   "num": 87.0,
+   "den": 88.0
   },
   {
    "month": "2026-12",
@@ -9052,8 +9052,8 @@
    "property": "Ilh Sona Dehradun",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 3150.0,
-   "den": 30.0
+   "num": 2945.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -9124,8 +9124,8 @@
    "property": "Ilh Sunstone Hi Tech College Ghaziabad",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 4260.0,
-   "den": 30.0
+   "num": 4402.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -9196,8 +9196,8 @@
    "property": "Ilh Trust Beds Mumbai",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 2490.0,
-   "den": 30.0
+   "num": 2573.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -9268,8 +9268,8 @@
    "property": "Ilh Vnrvjit Boys",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 3240.0,
-   "den": 30.0
+   "num": 3348.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -9278,7 +9278,7 @@
    "brand": "LOCAL",
    "metric": "COLL",
    "num": 1103700.0,
-   "den": 1419900.0
+   "den": 1421872.0
   },
   {
    "month": "2026-12",
@@ -9296,7 +9296,7 @@
    "brand": "LOCAL",
    "metric": "EXT",
    "num": 0.0,
-   "den": 2.0
+   "den": 6.0
   },
   {
    "month": "2026-12",
@@ -9323,7 +9323,7 @@
    "brand": "LOCAL",
    "metric": "PDR",
    "num": 866205.0,
-   "den": 1103316.0
+   "den": 1104108.0
   },
   {
    "month": "2026-12",
@@ -9349,8 +9349,8 @@
    "property": "Local Bellandur",
    "brand": "LOCAL",
    "metric": "OCCBEDS",
-   "num": 2033.0,
-   "den": 30.0
+   "num": 2101.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -9359,7 +9359,7 @@
    "brand": "LOCAL",
    "metric": "COLL",
    "num": 261358.0,
-   "den": 353356.0
+   "den": 353554.0
   },
   {
    "month": "2026-12",
@@ -9377,7 +9377,7 @@
    "brand": "LOCAL",
    "metric": "EXT",
    "num": 9.0,
-   "den": 9.0
+   "den": 10.0
   },
   {
    "month": "2026-12",
@@ -9386,7 +9386,7 @@
    "brand": "LOCAL",
    "metric": "SUB",
    "num": 0.0,
-   "den": 21.0
+   "den": 20.0
   },
   {
    "month": "2026-12",
@@ -9394,8 +9394,8 @@
    "property": "Local Koramangala",
    "brand": "LOCAL",
    "metric": "SD",
-   "num": 19.0,
-   "den": 20.0
+   "num": 18.0,
+   "den": 19.0
   },
   {
    "month": "2026-12",
@@ -9404,7 +9404,7 @@
    "brand": "LOCAL",
    "metric": "PDR",
    "num": 257807.0,
-   "den": 282316.0
+   "den": 282514.0
   },
   {
    "month": "2026-12",
@@ -9430,8 +9430,8 @@
    "property": "Local Koramangala",
    "brand": "LOCAL",
    "metric": "OCCBEDS",
-   "num": 596.0,
-   "den": 30.0
+   "num": 586.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -9493,7 +9493,7 @@
    "property": "Local Square Karle Town",
    "brand": "LOCAL",
    "metric": "TAT",
-   "num": 0.0,
+   "num": 1.0,
    "den": 1.0
   },
   {
@@ -9511,8 +9511,8 @@
    "property": "Local Square Karle Town",
    "brand": "LOCAL",
    "metric": "OCCBEDS",
-   "num": 270.0,
-   "den": 30.0
+   "num": 279.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -9538,8 +9538,8 @@
    "property": "Local Square Karle Town - Daily Sales",
    "brand": "LOCAL",
    "metric": "EXT",
-   "num": 0.0,
-   "den": 0.0
+   "num": 1.0,
+   "den": 1.0
   },
   {
    "month": "2026-12",
@@ -9592,8 +9592,8 @@
    "property": "Local Square Karle Town - Daily Sales",
    "brand": "LOCAL",
    "metric": "OCCBEDS",
-   "num": 120.0,
-   "den": 30.0
+   "num": 124.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -9602,7 +9602,7 @@
    "brand": "LOCAL",
    "metric": "COLL",
    "num": 871232.0,
-   "den": 872685.0
+   "den": 906125.0
   },
   {
    "month": "2026-12",
@@ -9619,8 +9619,8 @@
    "property": "Local Square Manyata",
    "brand": "LOCAL",
    "metric": "EXT",
-   "num": 0.0,
-   "den": 0.0
+   "num": 9.0,
+   "den": 9.0
   },
   {
    "month": "2026-12",
@@ -9629,7 +9629,7 @@
    "brand": "LOCAL",
    "metric": "SUB",
    "num": 0.0,
-   "den": 32.0
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -9637,8 +9637,8 @@
    "property": "Local Square Manyata",
    "brand": "LOCAL",
    "metric": "SD",
-   "num": 28.0,
-   "den": 28.0
+   "num": 27.0,
+   "den": 27.0
   },
   {
    "month": "2026-12",
@@ -9647,7 +9647,7 @@
    "brand": "LOCAL",
    "metric": "PDR",
    "num": 712454.0,
-   "den": 747975.0
+   "den": 781415.0
   },
   {
    "month": "2026-12",
@@ -9673,8 +9673,8 @@
    "property": "Local Square Manyata",
    "brand": "LOCAL",
    "metric": "OCCBEDS",
-   "num": 960.0,
-   "den": 30.0
+   "num": 961.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -9683,7 +9683,7 @@
    "brand": "LOCAL",
    "metric": "COLL",
    "num": 1245420.0,
-   "den": 1878875.0
+   "den": 1879271.0
   },
   {
    "month": "2026-12",
@@ -9700,8 +9700,8 @@
    "property": "Local Square Whitefield",
    "brand": "LOCAL",
    "metric": "EXT",
-   "num": 0.0,
-   "den": 0.0
+   "num": 3.0,
+   "den": 13.0
   },
   {
    "month": "2026-12",
@@ -9728,7 +9728,7 @@
    "brand": "LOCAL",
    "metric": "PDR",
    "num": 1476955.0,
-   "den": 1687527.0
+   "den": 1687923.0
   },
   {
    "month": "2026-12",
@@ -9754,8 +9754,8 @@
    "property": "Local Square Whitefield",
    "brand": "LOCAL",
    "metric": "OCCBEDS",
-   "num": 2580.0,
-   "den": 30.0
+   "num": 2666.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -9781,8 +9781,8 @@
    "property": "Local Square Whitefield - B Block",
    "brand": "LOCAL",
    "metric": "EXT",
-   "num": 0.0,
-   "den": 0.0
+   "num": 1.0,
+   "den": 6.0
   },
   {
    "month": "2026-12",
@@ -9835,8 +9835,8 @@
    "property": "Local Square Whitefield - B Block",
    "brand": "LOCAL",
    "metric": "OCCBEDS",
-   "num": 720.0,
-   "den": 30.0
+   "num": 744.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -9907,8 +9907,8 @@
    "property": "North Campus Delhi",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 90.0,
-   "den": 30.0
+   "num": 93.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -9917,7 +9917,7 @@
    "brand": "ILH",
    "metric": "COLL",
    "num": 1787872.0,
-   "den": 3715902.0
+   "den": 3706902.0
   },
   {
    "month": "2026-12",
@@ -9925,8 +9925,8 @@
    "property": "Nshm Durgapur",
    "brand": "ILH",
    "metric": "DIGI",
-   "num": 283.0,
-   "den": 316.0
+   "num": 295.0,
+   "den": 328.0
   },
   {
    "month": "2026-12",
@@ -9953,7 +9953,7 @@
    "brand": "ILH",
    "metric": "PDR",
    "num": 319469.0,
-   "den": 2501985.0
+   "den": 2492985.0
   },
   {
    "month": "2026-12",
@@ -9979,8 +9979,8 @@
    "property": "Nshm Durgapur",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 10260.0,
-   "den": 30.0
+   "num": 10602.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -9997,8 +9997,8 @@
    "property": "Polaris",
    "brand": "ILH",
    "metric": "DIGI",
-   "num": 156.0,
-   "den": 157.0
+   "num": 158.0,
+   "den": 159.0
   },
   {
    "month": "2026-12",
@@ -10033,8 +10033,8 @@
    "property": "Polaris",
    "brand": "ILH",
    "metric": "TAT",
-   "num": 92.0,
-   "den": 172.0
+   "num": 94.0,
+   "den": 173.0
   },
   {
    "month": "2026-12",
@@ -10043,7 +10043,7 @@
    "brand": "ILH",
    "metric": "REPEAT",
    "num": 2.0,
-   "den": 172.0
+   "den": 173.0
   },
   {
    "month": "2026-12",
@@ -10051,8 +10051,8 @@
    "property": "Polaris",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 13380.0,
-   "den": 30.0
+   "num": 13826.0,
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -10106,7 +10106,7 @@
    "brand": "ILH",
    "metric": "TAT",
    "num": 5.0,
-   "den": 8.0
+   "den": 9.0
   },
   {
    "month": "2026-12",
@@ -10115,7 +10115,7 @@
    "brand": "ILH",
    "metric": "REPEAT",
    "num": 0.0,
-   "den": 8.0
+   "den": 9.0
   },
   {
    "month": "2026-12",
@@ -10124,7 +10124,7 @@
    "brand": "ILH",
    "metric": "OCCBEDS",
    "num": 0.0,
-   "den": 30.0
+   "den": 31.0
   },
   {
    "month": "2026-12",
@@ -10195,8 +10195,8 @@
    "property": "Sunstone Bangalore",
    "brand": "ILH",
    "metric": "OCCBEDS",
-   "num": 1620.0,
-   "den": 30.0
+   "num": 1674.0,
+   "den": 31.0
   },
   {
    "month": "2026-04",
@@ -10420,7 +10420,7 @@
    "property": "Ilh Pune",
    "brand": "ILH",
    "metric": "REVACH",
-   "num": 8480760.0,
+   "num": 8557411.0,
    "den": 10544608.0
   },
   {
@@ -10429,8 +10429,8 @@
    "property": "Ilh Pune",
    "brand": "ILH",
    "metric": "OCCR",
-   "num": 15623.0,
-   "den": 19008.0
+   "num": 15650.0,
+   "den": 19641.6
   },
   {
    "month": "2026-12",
@@ -10438,8 +10438,8 @@
    "property": "Ilh Pune",
    "brand": "ILH",
    "metric": "RPB",
-   "num": 8480760.0,
-   "den": 8334633.7855
+   "num": 8557411.0,
+   "den": 8079714.074
   },
   {
    "month": "2026-09",
@@ -10474,8 +10474,8 @@
    "property": "Ilh Pune",
    "brand": "ILH",
    "metric": "PREM",
-   "num": 300,
-   "den": 523
+   "num": 288,
+   "den": 507
   },
   {
    "month": "2026-04",
@@ -10699,7 +10699,7 @@
    "property": "Ilh Nenshi Mumbai",
    "brand": "ILH",
    "metric": "REVACH",
-   "num": 19975995.0,
+   "num": 19928599.0,
    "den": 16300421.275
   },
   {
@@ -10708,8 +10708,8 @@
    "property": "Ilh Nenshi Mumbai",
    "brand": "ILH",
    "metric": "OCCR",
-   "num": 9120.0,
-   "den": 9187.2
+   "num": 9083.0,
+   "den": 9493.44
   },
   {
    "month": "2026-12",
@@ -10717,8 +10717,8 @@
    "property": "Ilh Nenshi Mumbai",
    "brand": "ILH",
    "metric": "RPB",
-   "num": 19975995.0,
-   "den": 16181191.4433
+   "num": 19928599.0,
+   "den": 15595687.8056
   },
   {
    "month": "2026-09",
@@ -10753,8 +10753,8 @@
    "property": "Ilh Nenshi Mumbai",
    "brand": "ILH",
    "metric": "PREM",
-   "num": 220,
-   "den": 304
+   "num": 209,
+   "den": 293
   },
   {
    "month": "2026-04",
@@ -10978,7 +10978,7 @@
    "property": "Ilh Sona Dehradun",
    "brand": "ILH",
    "metric": "REVACH",
-   "num": 1843500.0,
+   "num": 1843900.0,
    "den": 2394666.667
   },
   {
@@ -10987,8 +10987,8 @@
    "property": "Ilh Sona Dehradun",
    "brand": "ILH",
    "metric": "OCCR",
-   "num": 3150.0,
-   "den": 4992.0
+   "num": 2945.0,
+   "den": 5158.4
   },
   {
    "month": "2026-12",
@@ -10996,8 +10996,8 @@
    "property": "Ilh Sona Dehradun",
    "brand": "ILH",
    "metric": "RPB",
-   "num": 1843500.0,
-   "den": 1511057.6922
+   "num": 1843900.0,
+   "den": 1367147.4358
   },
   {
    "month": "2026-09",
@@ -11032,8 +11032,8 @@
    "property": "Ilh Sona Dehradun",
    "brand": "ILH",
    "metric": "PREM",
-   "num": 102,
-   "den": 105
+   "num": 92,
+   "den": 95
   },
   {
    "month": "2026-04",
@@ -11266,8 +11266,8 @@
    "property": "North Campus Delhi",
    "brand": "ILH",
    "metric": "OCCR",
-   "num": 90.0,
-   "den": 3351.6
+   "num": 93.0,
+   "den": 3463.32
   },
   {
    "month": "2026-12",
@@ -11518,8 +11518,8 @@
    "property": "Ilh Aissms - Shivaji Nagar",
    "brand": "ILH",
    "metric": "OCCR",
-   "num": 4650.0,
-   "den": 5100.0
+   "num": 4805.0,
+   "den": 5270.0
   },
   {
    "month": "2026-12",
@@ -11797,8 +11797,8 @@
    "property": "Ilh Aissms - Sahakar Nagar",
    "brand": "ILH",
    "metric": "OCCR",
-   "num": 2850.0,
-   "den": 2880.0
+   "num": 2945.0,
+   "den": 2976.0
   },
   {
    "month": "2026-12",
@@ -11932,8 +11932,8 @@
    "property": "Ilh Ahmedabad",
    "brand": "ILH",
    "metric": "OCCR",
-   "num": 31050.0,
-   "den": 30888.0
+   "num": 32085.0,
+   "den": 31917.6
   },
   {
    "month": "2026-04",
@@ -12139,7 +12139,7 @@
    "property": "Allen - Hyderabad",
    "brand": "ILH",
    "metric": "REVACH",
-   "num": 9078501.0,
+   "num": 9076078.0,
    "den": 8892000.0
   },
   {
@@ -12148,8 +12148,8 @@
    "property": "Allen - Hyderabad",
    "brand": "ILH",
    "metric": "OCCR",
-   "num": 16380.0,
-   "den": 20520.0
+   "num": 16895.0,
+   "den": 21204.0
   },
   {
    "month": "2026-12",
@@ -12157,8 +12157,8 @@
    "property": "Allen - Hyderabad",
    "brand": "ILH",
    "metric": "RPB",
-   "num": 9078501.0,
-   "den": 7098000.0
+   "num": 9076078.0,
+   "den": 7085000.0
   },
   {
    "month": "2026-09",
@@ -12194,7 +12194,7 @@
    "brand": "ILH",
    "metric": "PREM",
    "num": 14,
-   "den": 546
+   "den": 545
   },
   {
    "month": "2026-04",
@@ -12382,7 +12382,7 @@
    "property": "Allen Madapur",
    "brand": "ILH",
    "metric": "REVACH",
-   "num": 1165818.0,
+   "num": 1171818.0,
    "den": 1248000.0
   },
   {
@@ -12391,8 +12391,8 @@
    "property": "Allen Madapur",
    "brand": "ILH",
    "metric": "OCCR",
-   "num": 270.0,
-   "den": 2880.0
+   "num": 279.0,
+   "den": 2976.0
   },
   {
    "month": "2026-12",
@@ -12400,7 +12400,7 @@
    "property": "Allen Madapur",
    "brand": "ILH",
    "metric": "RPB",
-   "num": 1165818.0,
+   "num": 1171818.0,
    "den": 117000.0
   },
   {
@@ -12661,7 +12661,7 @@
    "property": "Allen Coimbatore",
    "brand": "ILH",
    "metric": "REVACH",
-   "num": 2268734.0,
+   "num": 2224030.0,
    "den": 3985600.0
   },
   {
@@ -12670,8 +12670,8 @@
    "property": "Allen Coimbatore",
    "brand": "ILH",
    "metric": "OCCR",
-   "num": 4710.0,
-   "den": 8496.0
+   "num": 4681.0,
+   "den": 8779.2
   },
   {
    "month": "2026-12",
@@ -12679,8 +12679,8 @@
    "property": "Allen Coimbatore",
    "brand": "ILH",
    "metric": "RPB",
-   "num": 2268734.0,
-   "den": 2209531.0734
+   "num": 2224030.0,
+   "den": 2125090.3955
   },
   {
    "month": "2026-09",
@@ -12715,8 +12715,8 @@
    "property": "Allen Coimbatore",
    "brand": "ILH",
    "metric": "PREM",
-   "num": 101,
-   "den": 157
+   "num": 99,
+   "den": 151
   },
   {
    "month": "2026-04",
@@ -12940,7 +12940,7 @@
    "property": "Allen Hubli",
    "brand": "ILH",
    "metric": "REVACH",
-   "num": 2905735.0,
+   "num": 2904277.0,
    "den": 4239233.333
   },
   {
@@ -12949,8 +12949,8 @@
    "property": "Allen Hubli",
    "brand": "ILH",
    "metric": "OCCR",
-   "num": 1920.0,
-   "den": 10914.0
+   "num": 1953.0,
+   "den": 11277.8
   },
   {
    "month": "2026-12",
@@ -12958,8 +12958,8 @@
    "property": "Allen Hubli",
    "brand": "ILH",
    "metric": "RPB",
-   "num": 2905735.0,
-   "den": 745769.4703
+   "num": 2904277.0,
+   "den": 734116.8224
   },
   {
    "month": "2026-09",
@@ -12994,8 +12994,8 @@
    "property": "Allen Hubli",
    "brand": "ILH",
    "metric": "PREM",
-   "num": 5,
-   "den": 64
+   "num": 6,
+   "den": 63
   },
   {
    "month": "2026-04",
@@ -13219,7 +13219,7 @@
    "property": "Polaris",
    "brand": "ILH",
    "metric": "REVACH",
-   "num": 11632402.0,
+   "num": 11615736.0,
    "den": 8930333.333
   },
   {
@@ -13228,8 +13228,8 @@
    "property": "Polaris",
    "brand": "ILH",
    "metric": "OCCR",
-   "num": 13380.0,
-   "den": 14910.0
+   "num": 13826.0,
+   "den": 15407.0
   },
   {
    "month": "2026-12",
@@ -13237,7 +13237,7 @@
    "property": "Polaris",
    "brand": "ILH",
    "metric": "RPB",
-   "num": 11632402.0,
+   "num": 11615736.0,
    "den": 8013940.9789
   },
   {
@@ -13498,7 +13498,7 @@
    "property": "Local Bellandur",
    "brand": "LOCAL",
    "metric": "REVACH",
-   "num": 1318040.0,
+   "num": 1307550.0,
    "den": 2523328.0
   },
   {
@@ -13507,8 +13507,8 @@
    "property": "Local Bellandur",
    "brand": "LOCAL",
    "metric": "OCCR",
-   "num": 2033.0,
-   "den": 4512.0
+   "num": 2101.0,
+   "den": 4662.4
   },
   {
    "month": "2026-12",
@@ -13516,8 +13516,8 @@
    "property": "Local Bellandur",
    "brand": "LOCAL",
    "metric": "RPB",
-   "num": 1318040.0,
-   "den": 1136951.6454
+   "num": 1307550.0,
+   "den": 1137077.9272
   },
   {
    "month": "2026-09",
@@ -13777,7 +13777,7 @@
    "property": "Local Koramangala",
    "brand": "LOCAL",
    "metric": "REVACH",
-   "num": 329017.0,
+   "num": 329185.0,
    "den": 425550.0
   },
   {
@@ -13786,8 +13786,8 @@
    "property": "Local Koramangala",
    "brand": "LOCAL",
    "metric": "OCCR",
-   "num": 596.0,
-   "den": 810.0
+   "num": 586.0,
+   "den": 837.0
   },
   {
    "month": "2026-12",
@@ -13795,8 +13795,8 @@
    "property": "Local Koramangala",
    "brand": "LOCAL",
    "metric": "RPB",
-   "num": 329017.0,
-   "den": 313120.7407
+   "num": 329185.0,
+   "den": 297935.8423
   },
   {
    "month": "2026-09",
@@ -13832,7 +13832,7 @@
    "brand": "LOCAL",
    "metric": "DISC",
    "num": 12,
-   "den": 21
+   "den": 20
   },
   {
    "month": "2026-04",
@@ -14047,8 +14047,8 @@
    "property": "Local Square Karle Town",
    "brand": "LOCAL",
    "metric": "OCCR",
-   "num": 390.0,
-   "den": 5616.0
+   "num": 403.0,
+   "den": 5803.2
   },
   {
    "month": "2026-12",
@@ -14281,7 +14281,7 @@
    "property": "Local Square Manyata",
    "brand": "LOCAL",
    "metric": "REVACH",
-   "num": 839821.0,
+   "num": 873345.0,
    "den": 4357927.5
   },
   {
@@ -14290,8 +14290,8 @@
    "property": "Local Square Manyata",
    "brand": "LOCAL",
    "metric": "OCCR",
-   "num": 960.0,
-   "den": 5125.5
+   "num": 961.0,
+   "den": 5296.35
   },
   {
    "month": "2026-12",
@@ -14299,8 +14299,8 @@
    "property": "Local Square Manyata",
    "brand": "LOCAL",
    "metric": "RPB",
-   "num": 839821.0,
-   "den": 816234.5917
+   "num": 873345.0,
+   "den": 790727.2608
   },
   {
    "month": "2026-09",
@@ -14336,7 +14336,7 @@
    "brand": "LOCAL",
    "metric": "DISC",
    "num": 14,
-   "den": 32
+   "den": 31
   },
   {
    "month": "2026-04",
@@ -14560,7 +14560,7 @@
    "property": "Local Square Whitefield",
    "brand": "LOCAL",
    "metric": "REVACH",
-   "num": 2129738.0,
+   "num": 2130074.0,
    "den": 3944035.0
   },
   {
@@ -14569,8 +14569,8 @@
    "property": "Local Square Whitefield",
    "brand": "LOCAL",
    "metric": "OCCR",
-   "num": 3300.0,
-   "den": 5916.0
+   "num": 3410.0,
+   "den": 6113.2
   },
   {
    "month": "2026-12",
@@ -14578,7 +14578,7 @@
    "property": "Local Square Whitefield",
    "brand": "LOCAL",
    "metric": "RPB",
-   "num": 2129738.0,
+   "num": 2130074.0,
    "den": 2200019.5233
   },
   {
